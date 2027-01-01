@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="text-scale" content="scale">
+  <meta name="theme-color" content="#f4efe6">
+  <title>Thẻ từ vựng | Tiếng Anh Lớp 9</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/speech.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-row">
+        <button type="button" id="btn-nav-toggle" class="header-nav-btn">
+          Bài học
+        </button>
+        <p id="header-lesson-title" class="header-title">Bài 1: Chào hỏi &amp; Lớp học</p>
+        <span id="header-counter" class="header-counter" aria-label="Vị trí thẻ hiện tại">1 / 6</span>
+      </div>
+      <div class="progress-wrap">
+        <label for="lesson-progress" class="visually-hidden">Tiến độ bài học</label>
+        <progress id="lesson-progress" class="lesson-progress" value="1" max="6"></progress>
+      </div>
+    </header>
+
+    <main id="app-main" class="app-main">
+      <!-- Màn hình chính: Thẻ từ vựng -->
+      <section id="view-flashcard" class="view view-flashcard" aria-label="Học từ vựng bằng thẻ">
+        <article class="flashcard" aria-labelledby="card-word">
+          <div class="card-meta">
+            <span id="card-learned-badge" class="status-badge">Từ mới</span>
+            <button
+              type="button"
+              id="btn-slow-mode"
+              class="pill-toggle"
+              aria-pressed="false"
+            >
+              Đọc chậm
+            </button>
+          </div>
+
+          <figure class="card-media">
+            <img
+              id="card-image"
+              src="assets/images/hello.svg"
+              alt="Bàn tay vẫy chào kèm bong bóng chữ Hi"
+              width="320"
+              height="200"
+              fetchpriority="high"
+            >
+          </figure>
+
+          <div class="card-word-row">
+            <h1 id="card-word" class="word-en" lang="en" tabindex="-1">hello</h1>
+            <button
+              type="button"
+              id="btn-card-speaker"
+              class="speaker-btn"
+              aria-label="Nghe phát âm từ hello"
+            >
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+                <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+                <path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"></path>
+              </svg>
+            </button>
+          </div>
+
+          <p id="card-phonetic" class="word-phonetic" lang="en">/həˈloʊ/</p>
+          <p id="card-meaning" class="word-vi">Xin chào</p>
+
+          <details id="card-example-details" class="example-disclosure">
+            <summary>Xem câu ví dụ</summary>
+            <div class="example-content">
+              <p id="card-example-en" class="example-en" lang="en">Hello! Nice to meet you.</p>
+              <p id="card-example-vi" class="example-vi">Xin chào! Rất vui được gặp bạn.</p>
+            </div>
+          </details>
+        </article>
+
+        <div id="speech-feedback" class="feedback-banner" role="status" aria-live="polite" hidden></div>
+
+        <div class="card-subnav">
+          <button type="button" id="btn-prev" class="text-btn" disabled>← Từ trước</button>
+          <button type="button" id="btn-start-quiz-inline" class="text-btn">Kiểm tra nhanh →</button>
+        </div>
+      </section>
+
+      <!-- Màn hình kiểm tra nhanh -->
+      <section id="view-quiz" class="view view-quiz" aria-labelledby="quiz-heading" hidden>
+        <div class="section-heading">
+          <h1 id="quiz-heading" tabindex="-1">Kiểm tra nhanh</h1>
+          <p id="quiz-counter" class="section-meta">Câu 1 / 4</p>
+        </div>
+
+        <article class="quiz-card">
+          <p class="quiz-prompt-label">Nghĩa tiếng Việt của từ này là gì?</p>
+          <div class="quiz-word-row">
+            <p id="quiz-word" class="word-en" lang="en">hello</p>
+            <button
+              type="button"
+              id="btn-quiz-speaker"
+              class="speaker-btn"
+              aria-label="Nghe phát âm từ câu hỏi"
+            >
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+                <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+                <path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"></path>
+              </svg>
+            </button>
+          </div>
+          <p id="quiz-phonetic" class="word-phonetic" lang="en">/həˈloʊ/</p>
+
+          <div id="quiz-options" class="quiz-options" role="group" aria-label="Chọn đáp án đúng"></div>
+        </article>
+
+        <div id="quiz-feedback" class="feedback-banner" role="status" aria-live="polite" hidden></div>
+
+        <button type="button" id="btn-quiz-next" class="action-btn action-btn--primary full-btn" hidden>
+          Câu tiếp theo
+        </button>
+      </section>
+
+      <!-- Màn hình tổng kết bài học -->
+      <section id="view-summary" class="view view-summary" aria-labelledby="summary-heading" hidden>
+        <article class="summary-card">
+          <div class="summary-icon" aria-hidden="true">★</div>
+          <h1 id="summary-heading" tabindex="-1">Hoàn thành bài học!</h1>
+          <p id="summary-subtitle" class="summary-subtitle">Làm tốt lắm! Em đã xem hết từ vựng trong bài.</p>
+
+          <dl class="summary-stats">
+            <div class="stat-item">
+              <dt>Từ đã học</dt>
+              <dd id="summary-learned">0 / 6</dd>
+            </div>
+            <div class="stat-item">
+              <dt>Điểm kiểm tra</dt>
+              <dd id="summary-score">Chưa làm</dd>
+            </div>
+          </dl>
+
+          <div class="summary-actions">
+            <button type="button" id="btn-summary-quiz" class="action-btn action-btn--primary full-btn">
+              Làm bài kiểm tra
+            </button>
+            <button type="button" id="btn-summary-next-lesson" class="action-btn action-btn--secondary full-btn">
+              Học bài tiếp theo
+            </button>
+            <button type="button" id="btn-summary-replay" class="text-btn">
+              Ôn lại bài này
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Màn hình danh sách bài học -->
+      <section id="view-lessons" class="view view-lessons" aria-labelledby="lessons-heading" hidden>
+        <div class="section-heading">
+          <h1 id="lessons-heading" tabindex="-1">Danh sách bài học</h1>
+          <p id="overall-progress-text" class="section-meta">Đã học: 0 / 10 từ</p>
+        </div>
+
+        <div class="overall-card">
+          <p class="overall-label">Tiến độ toàn bộ</p>
+          <p id="overall-count" class="overall-count">0 / 10 từ vựng</p>
+          <progress id="overall-progress" class="lesson-progress" value="0" max="10" aria-label="Tiến độ toàn bộ các bài học"></progress>
+        </div>
+
+        <ul id="lessons-list" class="lessons-list" role="list"></ul>
+
+        <div class="lessons-footer">
+          <button type="button" id="btn-open-reset" class="danger-link-btn">
+            Học lại từ đầu
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Thanh nút bấm cố định phía dưới cho màn hình thẻ từ -->
+    <nav id="flashcard-actions" class="bottom-bar" aria-label="Hành động thẻ từ vựng">
+      <button type="button" id="btn-listen" class="action-btn action-btn--secondary">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+        </svg>
+        <span>Nghe</span>
+      </button>
+
+      <button type="button" id="btn-speak" class="action-btn action-btn--secondary">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+          <path d="M5 10v1a7 7 0 0 0 14 0v-1"></path>
+          <line x1="12" y1="18" x2="12" y2="21"></line>
+          <line x1="8" y1="21" x2="16" y2="21"></line>
+        </svg>
+        <span id="btn-speak-label">Nói</span>
+      </button>
+
+      <button type="button" id="btn-next" class="action-btn action-btn--primary">
+        <span>Tiếp theo</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m13 6 6 6-6 6"></path>
+        </svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Hộp thoại xác nhận đặt lại tiến độ -->
+  <dialog id="reset-dialog" class="confirm-dialog" closedby="any" aria-labelledby="reset-dialog-title">
+    <form method="dialog" class="dialog-form">
+      <h2 id="reset-dialog-title">Xóa tiến độ học?</h2>
+      <p>Toàn bộ số từ đã học và điểm kiểm tra sẽ được đặt lại từ đầu.</p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="action-btn action-btn--secondary">Hủy</button>
+        <button type="submit" value="confirm" class="action-btn action-btn--danger">Xóa tiến độ</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

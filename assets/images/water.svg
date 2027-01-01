@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" fill="none">
+  <rect width="320" height="200" rx="20" fill="#eef6f8"/>
+  <circle cx="160" cy="104" r="68" fill="#dff1f6"/>
+  <!-- Surface line -->
+  <line x1="76" y1="172" x2="244" y2="172" stroke="#142033" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Glass body -->
+  <path d="M110 48 L124 166 C125 170 128 172 132 172 L188 172 C192 172 195 170 196 166 L210 48 Z" fill="#fffdf9" stroke="#142033" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Water fill -->
+  <path d="M116 86 C132 78 148 94 160 86 C174 76 190 92 204 86 L195 164 C194 167 191 169 188 169 L132 169 C129 169 126 167 125 164 Z" fill="#0e7490" fill-opacity="0.82"/>
+  <!-- Water top wave -->
+  <path d="M116 86 C132 78 148 94 160 86 C174 76 190 92 204 86" stroke="#bae6fd" stroke-width="4" stroke-linecap="round"/>
+  <!-- Glass rim -->
+  <ellipse cx="160" cy="48" rx="50" ry="9" fill="#dff1f6" stroke="#142033" stroke-width="3.5"/>
+  <!-- Bubbles & shine -->
+  <circle cx="144" cy="134" r="6" fill="#bae6fd" fill-opacity="0.7"/>
+  <circle cx="174" cy="116" r="4.5" fill="#bae6fd" fill-opacity="0.7"/>
+  <path d="M128 66 L136 146" stroke="#fffdf9" stroke-width="5" stroke-linecap="round" stroke-opacity="0.75"/>
+  <!-- Floating droplet -->
+  <path d="M238 42 C238 42 254 64 254 74 C254 83 247 90 238 90 C229 90 222 83 222 74 C222 64 238 42 238 42 Z" fill="#bae6fd" stroke="#142033" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M232 72 C232 77 235 81 239 81" stroke="#fffdf9" stroke-width="3" stroke-linecap="round"/>
+</svg>
