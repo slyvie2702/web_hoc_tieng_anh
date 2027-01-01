@@ -3,7 +3,7 @@
 
   // Dán URL Web app của Google Apps Script (kết thúc bằng /exec) vào đây.
   // Để trống = tắt theo dõi, web vẫn chạy bình thường.
-  const TRACKING_URL = '';
+  const TRACKING_URL = 'https://script.google.com/macros/s/AKfycbxyDSFzHGopWJlLmaxK_AxOoA1jx3mQ6uRXXuAWgP6WW2pDvVKYEy-BCv9L-TFYcwk_/exec';
 
   const NAME_KEY = 'grade9_english_student_name_v1';
   const DEVICE_KEY = 'grade9_english_device_id_v1';
