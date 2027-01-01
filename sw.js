@@ -1,7 +1,7 @@
 /* Service worker: lưu toàn bộ tài nguyên để học offline */
 'use strict';
 
-const CACHE_VERSION = 'ta9-v2';
+const CACHE_VERSION = 'ta9-v3';
 const PRECACHE = [
   './',
   './index.html',

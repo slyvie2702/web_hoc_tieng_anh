@@ -1491,3 +1491,5 @@ html {
     gap: 0.65rem;
   }
 }
+
+#home-heading:focus:not(:focus-visible) { outline: none; }
