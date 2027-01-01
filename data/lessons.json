@@ -1,116 +1,902 @@
 [
   {
-    "id": "lesson-1",
-    "title": "Bài 1: Chào hỏi & Lớp học",
-    "subtitle": "6 từ cơ bản mỗi ngày",
+    "id": "unit-1",
+    "unit": 1,
+    "title": "Unit 1: Local community",
+    "titleVi": "Cộng đồng địa phương",
+    "subtitle": "Cộng đồng địa phương · 8 từ",
     "words": [
       {
-        "id": "l1-hello",
-        "word": "hello",
-        "phonetic": "/həˈloʊ/",
-        "vietnamese": "Xin chào",
-        "exampleEn": "Hello! Nice to meet you.",
-        "exampleVi": "Xin chào! Rất vui được gặp bạn.",
-        "image": "assets/images/hello.svg",
-        "imageAlt": "Bàn tay vẫy chào kèm bong bóng chữ Hi"
+        "id": "u1-suburb",
+        "word": "suburb",
+        "phonetic": "/ˈsʌbɜːrb/",
+        "vietnamese": "vùng ngoại ô",
+        "exampleEn": "My grandparents live in a quiet suburb.",
+        "exampleVi": "Ông bà tôi sống ở một vùng ngoại ô yên tĩnh.",
+        "imageAlt": "Những ngôi nhà ở vùng ngoại ô",
+        "image": "assets/images/unit-1-suburb.webp"
       },
       {
-        "id": "l1-thank-you",
-        "word": "thank you",
-        "phonetic": "/ˈθæŋk juː/",
-        "vietnamese": "Cảm ơn",
-        "exampleEn": "Thank you for your help.",
-        "exampleVi": "Cảm ơn sự giúp đỡ của bạn.",
-        "image": "assets/images/thank-you.svg",
-        "imageAlt": "Đôi tay nâng trái tim ấm áp thể hiện lời cảm ơn"
+        "id": "u1-community",
+        "word": "community",
+        "phonetic": "/kəˈmjuːnəti/",
+        "vietnamese": "cộng đồng",
+        "exampleEn": "People in our community help each other.",
+        "exampleVi": "Mọi người trong cộng đồng chúng tôi giúp đỡ lẫn nhau.",
+        "imageAlt": "Người dân trong một cộng đồng",
+        "image": "assets/images/unit-1-community.webp"
       },
       {
-        "id": "l1-school",
-        "word": "school",
-        "phonetic": "/skuːl/",
-        "vietnamese": "Trường học",
-        "exampleEn": "I go to school every morning.",
-        "exampleVi": "Tôi đi học mỗi buổi sáng.",
-        "image": "assets/images/school.svg",
-        "imageAlt": "Ngôi trường có đồng hồ và hàng cây xanh"
+        "id": "u1-facilities",
+        "word": "facilities",
+        "phonetic": "/fəˈsɪlətiz/",
+        "vietnamese": "cơ sở vật chất, tiện ích",
+        "exampleEn": "Our town has good sports facilities.",
+        "exampleVi": "Thị trấn của chúng tôi có cơ sở thể thao tốt.",
+        "imageAlt": "Khu vui chơi công cộng",
+        "image": "assets/images/unit-1-facilities.webp"
       },
       {
-        "id": "l1-book",
-        "word": "book",
-        "phonetic": "/bʊk/",
-        "vietnamese": "Quyển sách",
-        "exampleEn": "This is my English book.",
-        "exampleVi": "Đây là quyển sách tiếng Anh của tôi.",
-        "image": "assets/images/book.svg",
-        "imageAlt": "Quyển sách đang mở với dải đánh dấu trang màu xanh"
+        "id": "u1-artisan",
+        "word": "artisan",
+        "phonetic": "/ˈɑːrtəzn/",
+        "vietnamese": "thợ thủ công",
+        "exampleEn": "The artisan makes beautiful bamboo baskets.",
+        "exampleVi": "Người thợ thủ công làm những chiếc giỏ tre đẹp.",
+        "imageAlt": "Người thợ thủ công đang làm việc",
+        "image": "assets/images/unit-1-artisan.webp"
       },
       {
-        "id": "l1-teacher",
-        "word": "teacher",
-        "phonetic": "/ˈtiːtʃər/",
-        "vietnamese": "Giáo viên",
-        "exampleEn": "My teacher is very kind.",
-        "exampleVi": "Thầy cô giáo của tôi rất tốt bụng.",
-        "image": "assets/images/teacher.svg",
-        "imageAlt": "Bảng lớp học viết chữ A B C và thước chỉ bảng"
+        "id": "u1-pottery",
+        "word": "pottery",
+        "phonetic": "/ˈpɑːtəri/",
+        "vietnamese": "đồ gốm",
+        "exampleEn": "Bat Trang is famous for its pottery.",
+        "exampleVi": "Bát Tràng nổi tiếng với đồ gốm.",
+        "imageAlt": "Những sản phẩm đồ gốm",
+        "image": "assets/images/unit-1-pottery.webp"
       },
       {
-        "id": "l1-friend",
-        "word": "friend",
-        "phonetic": "/frend/",
-        "vietnamese": "Bạn bè",
-        "exampleEn": "Lan is my best friend.",
-        "exampleVi": "Lan là người bạn thân nhất của tôi.",
-        "image": "assets/images/friend.svg",
-        "imageAlt": "Hai người bạn học sinh mỉm cười đứng cạnh nhau"
+        "id": "u1-handicraft",
+        "word": "handicraft",
+        "phonetic": "/ˈhændikræft/",
+        "vietnamese": "đồ thủ công mỹ nghệ",
+        "exampleEn": "We bought a handicraft as a gift.",
+        "exampleVi": "Chúng tôi đã mua một món đồ thủ công làm quà.",
+        "imageAlt": "Các sản phẩm thủ công mỹ nghệ",
+        "image": "assets/images/unit-1-handicraft.webp"
+      },
+      {
+        "id": "u1-playground",
+        "word": "playground",
+        "phonetic": "/ˈpleɪɡraʊnd/",
+        "vietnamese": "sân chơi",
+        "exampleEn": "The children are playing in the playground.",
+        "exampleVi": "Bọn trẻ đang chơi ở sân chơi.",
+        "imageAlt": "Sân chơi cho trẻ em",
+        "image": "assets/images/unit-1-playground.webp"
+      },
+      {
+        "id": "u1-electrician",
+        "word": "electrician",
+        "phonetic": "/ɪˌlekˈtrɪʃn/",
+        "vietnamese": "thợ điện",
+        "exampleEn": "The electrician repaired the lights in our street.",
+        "exampleVi": "Người thợ điện đã sửa đèn trên phố chúng tôi.",
+        "imageAlt": "Người thợ điện đang làm việc",
+        "image": "assets/images/unit-1-electrician.webp"
       }
-    ]
+    ],
+    "cover": "assets/images/unit-1-cover.webp"
   },
   {
-    "id": "lesson-2",
-    "title": "Bài 2: Cuộc sống hằng ngày",
-    "subtitle": "4 từ quen thuộc quanh em",
+    "id": "unit-2",
+    "unit": 2,
+    "title": "Unit 2: City life",
+    "titleVi": "Cuộc sống thành thị",
+    "subtitle": "Cuộc sống thành thị · 8 từ",
     "words": [
       {
-        "id": "l2-water",
-        "word": "water",
-        "phonetic": "/ˈwɔːtər/",
-        "vietnamese": "Nước uống",
-        "exampleEn": "I drink water every day.",
-        "exampleVi": "Tôi uống nước mỗi ngày.",
-        "image": "assets/images/water.svg",
-        "imageAlt": "Ly nước lọc trong mát kèm giọt nước"
+        "id": "u2-downtown",
+        "word": "downtown",
+        "phonetic": "/ˌdaʊnˈtaʊn/",
+        "vietnamese": "khu trung tâm thành phố",
+        "exampleEn": "There are many shops downtown.",
+        "exampleVi": "Có nhiều cửa hàng ở khu trung tâm thành phố.",
+        "imageAlt": "Khu trung tâm thành phố",
+        "image": "assets/images/unit-2-downtown.webp"
       },
       {
-        "id": "l2-family",
-        "word": "family",
-        "phonetic": "/ˈfæməli/",
-        "vietnamese": "Gia đình",
-        "exampleEn": "I love my family.",
-        "exampleVi": "Tôi yêu gia đình của tôi.",
-        "image": "assets/images/family.svg",
-        "imageAlt": "Mái ấm gia đình với các thành viên bên nhau"
+        "id": "u2-skyscraper",
+        "word": "skyscraper",
+        "phonetic": "/ˈskaɪskreɪpər/",
+        "vietnamese": "tòa nhà chọc trời",
+        "exampleEn": "That skyscraper has eighty floors.",
+        "exampleVi": "Tòa nhà chọc trời đó có tám mươi tầng.",
+        "imageAlt": "Những tòa nhà chọc trời",
+        "image": "assets/images/unit-2-skyscraper.webp"
       },
       {
-        "id": "l2-food",
-        "word": "food",
-        "phonetic": "/fuːd/",
-        "vietnamese": "Thức ăn",
-        "exampleEn": "Vietnamese food is delicious.",
-        "exampleVi": "Món ăn Việt Nam rất ngon.",
-        "image": "assets/images/food.svg",
-        "imageAlt": "Tô thức ăn nóng hổi bốc khói kèm đôi đũa"
+        "id": "u2-traffic-jam",
+        "word": "traffic jam",
+        "phonetic": "/ˈtræfɪk dʒæm/",
+        "vietnamese": "sự tắc đường",
+        "exampleEn": "We were late because of a traffic jam.",
+        "exampleVi": "Chúng tôi bị muộn vì tắc đường.",
+        "imageAlt": "Cảnh tắc đường",
+        "image": "assets/images/unit-2-traffic-jam.webp"
       },
       {
-        "id": "l2-home",
-        "word": "home",
-        "phonetic": "/hoʊm/",
-        "vietnamese": "Ngôi nhà",
-        "exampleEn": "I walk home after school.",
-        "exampleVi": "Tôi đi bộ về nhà sau giờ học.",
-        "image": "assets/images/home.svg",
-        "imageAlt": "Ngôi nhà ấm cúng với cửa sổ sáng đèn và lối đi"
+        "id": "u2-crowded",
+        "word": "crowded",
+        "phonetic": "/ˈkraʊdɪd/",
+        "vietnamese": "đông đúc",
+        "exampleEn": "The market is very crowded on Sundays.",
+        "exampleVi": "Khu chợ rất đông đúc vào Chủ nhật.",
+        "imageAlt": "Một con phố đông đúc",
+        "image": "assets/images/unit-2-crowded.webp"
+      },
+      {
+        "id": "u2-convenient",
+        "word": "convenient",
+        "phonetic": "/kənˈviːniənt/",
+        "vietnamese": "thuận tiện",
+        "exampleEn": "It is convenient to travel by bus in the city.",
+        "exampleVi": "Đi lại bằng xe buýt trong thành phố rất thuận tiện.",
+        "imageAlt": "Xe buýt trong thành phố",
+        "image": "assets/images/unit-2-convenient.webp"
+      },
+      {
+        "id": "u2-subway",
+        "word": "subway",
+        "phonetic": "/ˈsʌbweɪ/",
+        "vietnamese": "tàu điện ngầm",
+        "exampleEn": "The subway is fast and cheap.",
+        "exampleVi": "Tàu điện ngầm nhanh và rẻ.",
+        "imageAlt": "Tàu điện ngầm ở nhà ga",
+        "image": "assets/images/unit-2-subway.webp"
+      },
+      {
+        "id": "u2-pavement",
+        "word": "pavement",
+        "phonetic": "/ˈpeɪvmənt/",
+        "vietnamese": "vỉa hè",
+        "exampleEn": "Please walk on the pavement.",
+        "exampleVi": "Làm ơn hãy đi trên vỉa hè.",
+        "imageAlt": "Vỉa hè trong thành phố",
+        "image": "assets/images/unit-2-pavement.webp"
+      },
+      {
+        "id": "u2-nightlife",
+        "word": "nightlife",
+        "phonetic": "/ˈnaɪtlaɪf/",
+        "vietnamese": "cuộc sống về đêm",
+        "exampleEn": "The city has exciting nightlife.",
+        "exampleVi": "Thành phố có cuộc sống về đêm sôi động.",
+        "imageAlt": "Phố đêm nhộn nhịp",
+        "image": "assets/images/unit-2-nightlife.webp"
       }
-    ]
+    ],
+    "cover": "assets/images/unit-2-cover.webp"
+  },
+  {
+    "id": "unit-3",
+    "unit": 3,
+    "title": "Unit 3: Healthy living for teens",
+    "titleVi": "Sống khỏe cho tuổi teen",
+    "subtitle": "Sống khỏe cho tuổi teen · 8 từ",
+    "words": [
+      {
+        "id": "u3-diet",
+        "word": "diet",
+        "phonetic": "/ˈdaɪət/",
+        "vietnamese": "chế độ ăn uống",
+        "exampleEn": "A healthy diet keeps you strong.",
+        "exampleVi": "Một chế độ ăn uống lành mạnh giúp bạn khỏe mạnh.",
+        "imageAlt": "Các loại thực phẩm lành mạnh",
+        "image": "assets/images/unit-3-diet.webp"
+      },
+      {
+        "id": "u3-exercise",
+        "word": "exercise",
+        "phonetic": "/ˈeksərsaɪz/",
+        "vietnamese": "tập thể dục",
+        "exampleEn": "I do exercise every morning.",
+        "exampleVi": "Tôi tập thể dục mỗi buổi sáng.",
+        "imageAlt": "Mọi người đang tập thể dục",
+        "image": "assets/images/unit-3-exercise.webp"
+      },
+      {
+        "id": "u3-vegetable",
+        "word": "vegetable",
+        "phonetic": "/ˈvedʒtəbl/",
+        "vietnamese": "rau củ",
+        "exampleEn": "You should eat more vegetables.",
+        "exampleVi": "Bạn nên ăn nhiều rau củ hơn.",
+        "imageAlt": "Các loại rau củ",
+        "image": "assets/images/unit-3-vegetable.webp"
+      },
+      {
+        "id": "u3-vitamin",
+        "word": "vitamin",
+        "phonetic": "/ˈvaɪtəmɪn/",
+        "vietnamese": "vitamin",
+        "exampleEn": "Oranges are rich in vitamin C.",
+        "exampleVi": "Cam rất giàu vitamin C.",
+        "imageAlt": "Những quả cam giàu vitamin C",
+        "image": "assets/images/unit-3-vitamin.webp"
+      },
+      {
+        "id": "u3-stress",
+        "word": "stress",
+        "phonetic": "/stres/",
+        "vietnamese": "sự căng thẳng",
+        "exampleEn": "Listening to music helps me reduce stress.",
+        "exampleVi": "Nghe nhạc giúp tôi giảm căng thẳng.",
+        "imageAlt": "Học sinh căng thẳng khi học bài",
+        "image": "assets/images/unit-3-stress.webp"
+      },
+      {
+        "id": "u3-sleep",
+        "word": "sleep",
+        "phonetic": "/sliːp/",
+        "vietnamese": "giấc ngủ; ngủ",
+        "exampleEn": "Teenagers need about eight hours of sleep.",
+        "exampleVi": "Thanh thiếu niên cần khoảng tám tiếng ngủ.",
+        "imageAlt": "Một bạn trẻ đang ngủ",
+        "image": "assets/images/unit-3-sleep.webp"
+      },
+      {
+        "id": "u3-balanced",
+        "word": "balanced",
+        "phonetic": "/ˈbælənst/",
+        "vietnamese": "cân bằng",
+        "exampleEn": "Eat a balanced meal every day.",
+        "exampleVi": "Hãy ăn một bữa ăn cân bằng mỗi ngày.",
+        "imageAlt": "Một bữa ăn cân bằng",
+        "image": "assets/images/unit-3-balanced.webp"
+      },
+      {
+        "id": "u3-teenager",
+        "word": "teenager",
+        "phonetic": "/ˈtiːneɪdʒər/",
+        "vietnamese": "thiếu niên",
+        "exampleEn": "Many teenagers enjoy playing sports.",
+        "exampleVi": "Nhiều bạn thiếu niên thích chơi thể thao.",
+        "imageAlt": "Nhóm bạn thiếu niên",
+        "image": "assets/images/unit-3-teenager.webp"
+      }
+    ],
+    "cover": "assets/images/unit-3-cover.webp"
+  },
+  {
+    "id": "unit-4",
+    "unit": 4,
+    "title": "Unit 4: Remembering the past",
+    "titleVi": "Nhớ về quá khứ",
+    "subtitle": "Nhớ về quá khứ · 8 từ",
+    "words": [
+      {
+        "id": "u4-tradition",
+        "word": "tradition",
+        "phonetic": "/trəˈdɪʃn/",
+        "vietnamese": "truyền thống",
+        "exampleEn": "It is a tradition to visit family at Tet.",
+        "exampleVi": "Thăm gia đình vào dịp Tết là một truyền thống.",
+        "imageAlt": "Không khí Tết truyền thống",
+        "image": "assets/images/unit-4-tradition.webp"
+      },
+      {
+        "id": "u4-custom",
+        "word": "custom",
+        "phonetic": "/ˈkʌstəm/",
+        "vietnamese": "phong tục",
+        "exampleEn": "Giving lucky money is a custom at Tet.",
+        "exampleVi": "Lì xì là một phong tục vào dịp Tết.",
+        "imageAlt": "Bao lì xì ngày Tết",
+        "image": "assets/images/unit-4-custom.webp"
+      },
+      {
+        "id": "u4-ancestor",
+        "word": "ancestor",
+        "phonetic": "/ˈænsestər/",
+        "vietnamese": "tổ tiên",
+        "exampleEn": "We remember our ancestors on special days.",
+        "exampleVi": "Chúng tôi tưởng nhớ tổ tiên vào những ngày đặc biệt.",
+        "imageAlt": "Bàn thờ tổ tiên",
+        "image": "assets/images/unit-4-ancestor.webp"
+      },
+      {
+        "id": "u4-heritage",
+        "word": "heritage",
+        "phonetic": "/ˈherɪtɪdʒ/",
+        "vietnamese": "di sản",
+        "exampleEn": "Hoi An is a world heritage site.",
+        "exampleVi": "Hội An là một di sản thế giới.",
+        "imageAlt": "Phố cổ Hội An",
+        "image": "assets/images/unit-4-heritage.webp"
+      },
+      {
+        "id": "u4-memory",
+        "word": "memory",
+        "phonetic": "/ˈmeməri/",
+        "vietnamese": "kỷ niệm, ký ức",
+        "exampleEn": "I have happy memories of my childhood.",
+        "exampleVi": "Tôi có những kỷ niệm vui về tuổi thơ.",
+        "imageAlt": "Những bức ảnh cũ lưu giữ kỷ niệm",
+        "image": "assets/images/unit-4-memory.webp"
+      },
+      {
+        "id": "u4-festival",
+        "word": "festival",
+        "phonetic": "/ˈfestɪvl/",
+        "vietnamese": "lễ hội",
+        "exampleEn": "The lantern festival is very colourful.",
+        "exampleVi": "Lễ hội đèn lồng rất nhiều màu sắc.",
+        "imageAlt": "Lễ hội đèn lồng",
+        "image": "assets/images/unit-4-festival.webp"
+      },
+      {
+        "id": "u4-monument",
+        "word": "monument",
+        "phonetic": "/ˈmɑːnjumənt/",
+        "vietnamese": "đài tưởng niệm, công trình kỷ niệm",
+        "exampleEn": "The monument was built many years ago.",
+        "exampleVi": "Đài tưởng niệm được xây từ nhiều năm trước.",
+        "imageAlt": "Một đài tưởng niệm",
+        "image": "assets/images/unit-4-monument.webp"
+      },
+      {
+        "id": "u4-preserve",
+        "word": "preserve",
+        "phonetic": "/prɪˈzɜːrv/",
+        "vietnamese": "gìn giữ, bảo tồn",
+        "exampleEn": "We should preserve old traditions.",
+        "exampleVi": "Chúng ta nên gìn giữ các truyền thống xưa.",
+        "imageAlt": "Tu bổ một công trình cổ",
+        "image": "assets/images/unit-4-preserve.webp"
+      }
+    ],
+    "cover": "assets/images/unit-4-cover.webp"
+  },
+  {
+    "id": "unit-5",
+    "unit": 5,
+    "title": "Unit 5: Our experiences",
+    "titleVi": "Những trải nghiệm của chúng ta",
+    "subtitle": "Những trải nghiệm của chúng ta · 8 từ",
+    "words": [
+      {
+        "id": "u5-experience",
+        "word": "experience",
+        "phonetic": "/ɪkˈspɪriəns/",
+        "vietnamese": "trải nghiệm, kinh nghiệm",
+        "exampleEn": "Camping was a great experience for me.",
+        "exampleVi": "Cắm trại là một trải nghiệm tuyệt vời đối với tôi.",
+        "imageAlt": "Cắm trại ngoài trời",
+        "image": "assets/images/unit-5-experience.webp"
+      },
+      {
+        "id": "u5-adventure",
+        "word": "adventure",
+        "phonetic": "/ədˈventʃər/",
+        "vietnamese": "cuộc phiêu lưu",
+        "exampleEn": "We had an adventure in the forest.",
+        "exampleVi": "Chúng tôi đã có một cuộc phiêu lưu trong rừng.",
+        "imageAlt": "Chuyến phiêu lưu trên đường mòn trong rừng",
+        "image": "assets/images/unit-5-adventure.webp"
+      },
+      {
+        "id": "u5-explore",
+        "word": "explore",
+        "phonetic": "/ɪkˈsplɔːr/",
+        "vietnamese": "khám phá",
+        "exampleEn": "We love to explore new places.",
+        "exampleVi": "Chúng tôi thích khám phá những nơi mới.",
+        "imageAlt": "Du khách khám phá hang động",
+        "image": "assets/images/unit-5-explore.webp"
+      },
+      {
+        "id": "u5-volunteer",
+        "word": "volunteer",
+        "phonetic": "/ˌvɑːlənˈtɪr/",
+        "vietnamese": "tình nguyện viên; làm tình nguyện",
+        "exampleEn": "She works as a volunteer at the library.",
+        "exampleVi": "Cô ấy làm tình nguyện viên ở thư viện.",
+        "imageAlt": "Các tình nguyện viên đang giúp đỡ",
+        "image": "assets/images/unit-5-volunteer.webp"
+      },
+      {
+        "id": "u5-challenge",
+        "word": "challenge",
+        "phonetic": "/ˈtʃælɪndʒ/",
+        "vietnamese": "thử thách",
+        "exampleEn": "Climbing the mountain was a big challenge.",
+        "exampleVi": "Leo núi là một thử thách lớn.",
+        "imageAlt": "Người leo núi trên vách đá",
+        "image": "assets/images/unit-5-challenge.webp"
+      },
+      {
+        "id": "u5-journey",
+        "word": "journey",
+        "phonetic": "/ˈdʒɜːrni/",
+        "vietnamese": "hành trình, chuyến đi",
+        "exampleEn": "The journey by train took five hours.",
+        "exampleVi": "Hành trình bằng tàu hỏa mất năm tiếng.",
+        "imageAlt": "Chuyến đi bằng tàu hỏa",
+        "image": "assets/images/unit-5-journey.webp"
+      },
+      {
+        "id": "u5-discover",
+        "word": "discover",
+        "phonetic": "/dɪˈskʌvər/",
+        "vietnamese": "khám phá ra, phát hiện",
+        "exampleEn": "I discovered a small village near the river.",
+        "exampleVi": "Tôi đã khám phá ra một ngôi làng nhỏ gần sông.",
+        "imageAlt": "Một ngôi làng bên sông",
+        "image": "assets/images/unit-5-discover.webp"
+      },
+      {
+        "id": "u5-memorable",
+        "word": "memorable",
+        "phonetic": "/ˈmemərəbl/",
+        "vietnamese": "đáng nhớ",
+        "exampleEn": "Our school trip was really memorable.",
+        "exampleVi": "Chuyến đi của trường thật đáng nhớ.",
+        "imageAlt": "Chuyến đi dã ngoại của học sinh",
+        "image": "assets/images/unit-5-memorable.webp"
+      }
+    ],
+    "cover": "assets/images/unit-5-cover.webp"
+  },
+  {
+    "id": "unit-6",
+    "unit": 6,
+    "title": "Unit 6: Vietnamese lifestyle: Then and now",
+    "titleVi": "Lối sống của người Việt: xưa và nay",
+    "subtitle": "Lối sống của người Việt: xưa và nay · 8 từ",
+    "words": [
+      {
+        "id": "u6-lifestyle",
+        "word": "lifestyle",
+        "phonetic": "/ˈlaɪfstaɪl/",
+        "vietnamese": "lối sống",
+        "exampleEn": "City lifestyle is very different from the past.",
+        "exampleVi": "Lối sống thành thị rất khác so với trước đây.",
+        "imageAlt": "Cuộc sống hiện đại nơi thành thị",
+        "image": "assets/images/unit-6-lifestyle.webp"
+      },
+      {
+        "id": "u6-household",
+        "word": "household",
+        "phonetic": "/ˈhaʊshoʊld/",
+        "vietnamese": "hộ gia đình",
+        "exampleEn": "Most households have a television now.",
+        "exampleVi": "Hầu hết các hộ gia đình hiện nay đều có ti vi.",
+        "imageAlt": "Một gia đình trong phòng khách",
+        "image": "assets/images/unit-6-household.webp"
+      },
+      {
+        "id": "u6-generation",
+        "word": "generation",
+        "phonetic": "/ˌdʒenəˈreɪʃn/",
+        "vietnamese": "thế hệ",
+        "exampleEn": "The younger generation uses smartphones a lot.",
+        "exampleVi": "Thế hệ trẻ sử dụng điện thoại thông minh rất nhiều.",
+        "imageAlt": "Ba thế hệ trong một gia đình",
+        "image": "assets/images/unit-6-generation.webp"
+      },
+      {
+        "id": "u6-traditional",
+        "word": "traditional",
+        "phonetic": "/trəˈdɪʃənl/",
+        "vietnamese": "mang tính truyền thống",
+        "exampleEn": "My grandmother wears traditional clothes.",
+        "exampleVi": "Bà tôi mặc trang phục truyền thống.",
+        "imageAlt": "Trang phục áo dài truyền thống",
+        "image": "assets/images/unit-6-traditional.webp"
+      },
+      {
+        "id": "u6-modern",
+        "word": "modern",
+        "phonetic": "/ˈmɑːdərn/",
+        "vietnamese": "hiện đại",
+        "exampleEn": "They live in a modern apartment.",
+        "exampleVi": "Họ sống trong một căn hộ hiện đại.",
+        "imageAlt": "Tòa chung cư hiện đại",
+        "image": "assets/images/unit-6-modern.webp"
+      },
+      {
+        "id": "u6-countryside",
+        "word": "countryside",
+        "phonetic": "/ˈkʌntrisaɪd/",
+        "vietnamese": "vùng nông thôn, miền quê",
+        "exampleEn": "Life in the countryside is peaceful.",
+        "exampleVi": "Cuộc sống ở miền quê thật bình yên.",
+        "imageAlt": "Cánh đồng lúa ở miền quê",
+        "image": "assets/images/unit-6-countryside.webp"
+      },
+      {
+        "id": "u6-entertainment",
+        "word": "entertainment",
+        "phonetic": "/ˌentərˈteɪnmənt/",
+        "vietnamese": "sự giải trí",
+        "exampleEn": "Television is a popular form of entertainment.",
+        "exampleVi": "Ti vi là một hình thức giải trí phổ biến.",
+        "imageAlt": "Gia đình đang xem ti vi",
+        "image": "assets/images/unit-6-entertainment.webp"
+      },
+      {
+        "id": "u6-toy",
+        "word": "toy",
+        "phonetic": "/tɔɪ/",
+        "vietnamese": "đồ chơi",
+        "exampleEn": "Children in the past made toys from bamboo.",
+        "exampleVi": "Trẻ em ngày xưa làm đồ chơi từ tre.",
+        "imageAlt": "Đồ chơi bằng gỗ",
+        "image": "assets/images/unit-6-toy.webp"
+      }
+    ],
+    "cover": "assets/images/unit-6-cover.webp"
+  },
+  {
+    "id": "unit-7",
+    "unit": 7,
+    "title": "Unit 7: Natural wonders of the world",
+    "titleVi": "Các kỳ quan thiên nhiên thế giới",
+    "subtitle": "Các kỳ quan thiên nhiên thế giới · 8 từ",
+    "words": [
+      {
+        "id": "u7-wonder",
+        "word": "wonder",
+        "phonetic": "/ˈwʌndər/",
+        "vietnamese": "kỳ quan, điều kỳ diệu",
+        "exampleEn": "Ha Long Bay is a natural wonder of Viet Nam.",
+        "exampleVi": "Vịnh Hạ Long là một kỳ quan thiên nhiên của Việt Nam.",
+        "imageAlt": "Vịnh Hạ Long",
+        "image": "assets/images/unit-7-wonder.webp"
+      },
+      {
+        "id": "u7-canyon",
+        "word": "canyon",
+        "phonetic": "/ˈkænjən/",
+        "vietnamese": "hẻm núi",
+        "exampleEn": "The Grand Canyon is in the United States.",
+        "exampleVi": "Hẻm núi lớn Grand Canyon nằm ở Hoa Kỳ.",
+        "imageAlt": "Hẻm núi Grand Canyon",
+        "image": "assets/images/unit-7-canyon.webp"
+      },
+      {
+        "id": "u7-waterfall",
+        "word": "waterfall",
+        "phonetic": "/ˈwɔːtərfɔːl/",
+        "vietnamese": "thác nước",
+        "exampleEn": "The waterfall is very high and beautiful.",
+        "exampleVi": "Thác nước rất cao và đẹp.",
+        "imageAlt": "Một thác nước",
+        "image": "assets/images/unit-7-waterfall.webp"
+      },
+      {
+        "id": "u7-cave",
+        "word": "cave",
+        "phonetic": "/keɪv/",
+        "vietnamese": "hang động",
+        "exampleEn": "Son Doong is the largest cave in the world.",
+        "exampleVi": "Sơn Đoòng là hang động lớn nhất thế giới.",
+        "imageAlt": "Bên trong một hang động",
+        "image": "assets/images/unit-7-cave.webp"
+      },
+      {
+        "id": "u7-island",
+        "word": "island",
+        "phonetic": "/ˈaɪlənd/",
+        "vietnamese": "hòn đảo",
+        "exampleEn": "Phu Quoc is a famous island in Viet Nam.",
+        "exampleVi": "Phú Quốc là một hòn đảo nổi tiếng của Việt Nam.",
+        "imageAlt": "Một hòn đảo nhìn từ trên cao",
+        "image": "assets/images/unit-7-island.webp"
+      },
+      {
+        "id": "u7-mountain",
+        "word": "mountain",
+        "phonetic": "/ˈmaʊntn/",
+        "vietnamese": "ngọn núi",
+        "exampleEn": "Fansipan is the highest mountain in Viet Nam.",
+        "exampleVi": "Fansipan là ngọn núi cao nhất Việt Nam.",
+        "imageAlt": "Ngọn núi Fansipan",
+        "image": "assets/images/unit-7-mountain.webp"
+      },
+      {
+        "id": "u7-bay",
+        "word": "bay",
+        "phonetic": "/beɪ/",
+        "vietnamese": "vịnh",
+        "exampleEn": "There are many boats in the bay.",
+        "exampleVi": "Có nhiều thuyền trên vịnh.",
+        "imageAlt": "Một vịnh biển",
+        "image": "assets/images/unit-7-bay.webp"
+      },
+      {
+        "id": "u7-landscape",
+        "word": "landscape",
+        "phonetic": "/ˈlændskeɪp/",
+        "vietnamese": "phong cảnh",
+        "exampleEn": "The landscape of Sa Pa is amazing.",
+        "exampleVi": "Phong cảnh Sa Pa thật tuyệt vời.",
+        "imageAlt": "Ruộng bậc thang ở Sa Pa",
+        "image": "assets/images/unit-7-landscape.webp"
+      }
+    ],
+    "cover": "assets/images/unit-7-cover.webp"
+  },
+  {
+    "id": "unit-8",
+    "unit": 8,
+    "title": "Unit 8: Tourism",
+    "titleVi": "Du lịch",
+    "subtitle": "Du lịch · 8 từ",
+    "words": [
+      {
+        "id": "u8-tourism",
+        "word": "tourism",
+        "phonetic": "/ˈtʊrɪzəm/",
+        "vietnamese": "ngành du lịch",
+        "exampleEn": "Tourism brings many jobs to the town.",
+        "exampleVi": "Du lịch mang lại nhiều việc làm cho thị trấn.",
+        "imageAlt": "Khách du lịch tham quan",
+        "image": "assets/images/unit-8-tourism.webp"
+      },
+      {
+        "id": "u8-tourist",
+        "word": "tourist",
+        "phonetic": "/ˈtʊrɪst/",
+        "vietnamese": "khách du lịch",
+        "exampleEn": "Many tourists visit Da Nang in summer.",
+        "exampleVi": "Nhiều khách du lịch đến Đà Nẵng vào mùa hè.",
+        "imageAlt": "Khách du lịch đang chụp ảnh",
+        "image": "assets/images/unit-8-tourist.webp"
+      },
+      {
+        "id": "u8-destination",
+        "word": "destination",
+        "phonetic": "/ˌdestɪˈneɪʃn/",
+        "vietnamese": "điểm đến",
+        "exampleEn": "Da Lat is a popular destination for tourists.",
+        "exampleVi": "Đà Lạt là điểm đến phổ biến của khách du lịch.",
+        "imageAlt": "Đà Lạt",
+        "image": "assets/images/unit-8-destination.webp"
+      },
+      {
+        "id": "u8-souvenir",
+        "word": "souvenir",
+        "phonetic": "/ˌsuːvəˈnɪr/",
+        "vietnamese": "quà lưu niệm",
+        "exampleEn": "I bought a souvenir for my mother.",
+        "exampleVi": "Tôi đã mua một món quà lưu niệm cho mẹ.",
+        "imageAlt": "Cửa hàng quà lưu niệm",
+        "image": "assets/images/unit-8-souvenir.webp"
+      },
+      {
+        "id": "u8-accommodation",
+        "word": "accommodation",
+        "phonetic": "/əˌkɑːməˈdeɪʃn/",
+        "vietnamese": "chỗ ở, nơi lưu trú",
+        "exampleEn": "We booked accommodation near the beach.",
+        "exampleVi": "Chúng tôi đã đặt chỗ ở gần biển.",
+        "imageAlt": "Phòng khách sạn",
+        "image": "assets/images/unit-8-accommodation.webp"
+      },
+      {
+        "id": "u8-luggage",
+        "word": "luggage",
+        "phonetic": "/ˈlʌɡɪdʒ/",
+        "vietnamese": "hành lý",
+        "exampleEn": "Please don't leave your luggage here.",
+        "exampleVi": "Vui lòng không để hành lý ở đây.",
+        "imageAlt": "Những chiếc vali hành lý",
+        "image": "assets/images/unit-8-luggage.webp"
+      },
+      {
+        "id": "u8-passport",
+        "word": "passport",
+        "phonetic": "/ˈpæspɔːrt/",
+        "vietnamese": "hộ chiếu",
+        "exampleEn": "You need a passport to travel abroad.",
+        "exampleVi": "Bạn cần hộ chiếu để đi du lịch nước ngoài.",
+        "imageAlt": "Một cuốn hộ chiếu",
+        "image": "assets/images/unit-8-passport.webp"
+      },
+      {
+        "id": "u8-tour-guide",
+        "word": "tour guide",
+        "phonetic": "/ˈtʊr ɡaɪd/",
+        "vietnamese": "hướng dẫn viên du lịch",
+        "exampleEn": "The tour guide told us about the history of the city.",
+        "exampleVi": "Hướng dẫn viên du lịch kể cho chúng tôi về lịch sử thành phố.",
+        "imageAlt": "Hướng dẫn viên du lịch cùng đoàn khách",
+        "image": "assets/images/unit-8-tour-guide.webp"
+      }
+    ],
+    "cover": "assets/images/unit-8-cover.webp"
+  },
+  {
+    "id": "unit-9",
+    "unit": 9,
+    "title": "Unit 9: World Englishes",
+    "titleVi": "Tiếng Anh trên thế giới",
+    "subtitle": "Tiếng Anh trên thế giới · 8 từ",
+    "words": [
+      {
+        "id": "u9-accent",
+        "word": "accent",
+        "phonetic": "/ˈæksent/",
+        "vietnamese": "giọng, chất giọng",
+        "exampleEn": "She speaks English with a British accent.",
+        "exampleVi": "Cô ấy nói tiếng Anh với giọng Anh.",
+        "imageAlt": "Một người đang nói trước micro",
+        "image": "assets/images/unit-9-accent.webp"
+      },
+      {
+        "id": "u9-dialect",
+        "word": "dialect",
+        "phonetic": "/ˈdaɪəlekt/",
+        "vietnamese": "phương ngữ, tiếng địa phương",
+        "exampleEn": "People in different regions speak different dialects.",
+        "exampleVi": "Người ở các vùng khác nhau nói các phương ngữ khác nhau.",
+        "imageAlt": "Mọi người đang trò chuyện",
+        "image": "assets/images/unit-9-dialect.webp"
+      },
+      {
+        "id": "u9-vocabulary",
+        "word": "vocabulary",
+        "phonetic": "/voʊˈkæbjəleri/",
+        "vietnamese": "từ vựng",
+        "exampleEn": "Reading books helps me learn new vocabulary.",
+        "exampleVi": "Đọc sách giúp tôi học từ vựng mới.",
+        "imageAlt": "Vở ghi từ vựng",
+        "image": "assets/images/unit-9-vocabulary.webp"
+      },
+      {
+        "id": "u9-pronunciation",
+        "word": "pronunciation",
+        "phonetic": "/prəˌnʌnsiˈeɪʃn/",
+        "vietnamese": "cách phát âm",
+        "exampleEn": "Listen carefully to improve your pronunciation.",
+        "exampleVi": "Hãy nghe kỹ để cải thiện cách phát âm của bạn.",
+        "imageAlt": "Tai nghe để luyện nghe",
+        "image": "assets/images/unit-9-pronunciation.webp"
+      },
+      {
+        "id": "u9-fluent",
+        "word": "fluent",
+        "phonetic": "/ˈfluːənt/",
+        "vietnamese": "thông thạo, lưu loát",
+        "exampleEn": "He is fluent in English and French.",
+        "exampleVi": "Anh ấy thông thạo tiếng Anh và tiếng Pháp.",
+        "imageAlt": "Học sinh thảo luận bằng tiếng Anh",
+        "image": "assets/images/unit-9-fluent.webp"
+      },
+      {
+        "id": "u9-translate",
+        "word": "translate",
+        "phonetic": "/trænzˈleɪt/",
+        "vietnamese": "dịch",
+        "exampleEn": "Can you translate this sentence into Vietnamese?",
+        "exampleVi": "Bạn có thể dịch câu này sang tiếng Việt không?",
+        "imageAlt": "Từ điển dùng để dịch",
+        "image": "assets/images/unit-9-translate.webp"
+      },
+      {
+        "id": "u9-dictionary",
+        "word": "dictionary",
+        "phonetic": "/ˈdɪkʃəneri/",
+        "vietnamese": "từ điển",
+        "exampleEn": "Look up the new word in a dictionary.",
+        "exampleVi": "Hãy tra từ mới trong từ điển.",
+        "imageAlt": "Một cuốn từ điển",
+        "image": "assets/images/unit-9-dictionary.webp"
+      },
+      {
+        "id": "u9-communicate",
+        "word": "communicate",
+        "phonetic": "/kəˈmjuːnɪkeɪt/",
+        "vietnamese": "giao tiếp",
+        "exampleEn": "English helps us communicate with people around the world.",
+        "exampleVi": "Tiếng Anh giúp chúng ta giao tiếp với mọi người trên thế giới.",
+        "imageAlt": "Giao tiếp qua cuộc gọi video",
+        "image": "assets/images/unit-9-communicate.webp"
+      }
+    ],
+    "cover": "assets/images/unit-9-cover.webp"
+  },
+  {
+    "id": "unit-10",
+    "unit": 10,
+    "title": "Unit 10: Planet Earth",
+    "titleVi": "Hành tinh Trái Đất",
+    "subtitle": "Hành tinh Trái Đất · 8 từ",
+    "words": [
+      {
+        "id": "u10-planet",
+        "word": "planet",
+        "phonetic": "/ˈplænɪt/",
+        "vietnamese": "hành tinh",
+        "exampleEn": "Earth is the planet we live on.",
+        "exampleVi": "Trái Đất là hành tinh chúng ta đang sống.",
+        "imageAlt": "Hành tinh Trái Đất nhìn từ vũ trụ",
+        "image": "assets/images/unit-10-planet.webp"
+      },
+      {
+        "id": "u10-ecosystem",
+        "word": "ecosystem",
+        "phonetic": "/ˈiːkoʊsɪstəm/",
+        "vietnamese": "hệ sinh thái",
+        "exampleEn": "Mangrove forests are an important ecosystem.",
+        "exampleVi": "Rừng ngập mặn là một hệ sinh thái quan trọng.",
+        "imageAlt": "Rừng ngập mặn",
+        "image": "assets/images/unit-10-ecosystem.webp"
+      },
+      {
+        "id": "u10-wildlife",
+        "word": "wildlife",
+        "phonetic": "/ˈwaɪldlaɪf/",
+        "vietnamese": "động vật hoang dã",
+        "exampleEn": "The national park is home to many kinds of wildlife.",
+        "exampleVi": "Vườn quốc gia là nơi sinh sống của nhiều loài động vật hoang dã.",
+        "imageAlt": "Động vật hoang dã",
+        "image": "assets/images/unit-10-wildlife.webp"
+      },
+      {
+        "id": "u10-forest",
+        "word": "forest",
+        "phonetic": "/ˈfɔːrɪst/",
+        "vietnamese": "rừng",
+        "exampleEn": "We should protect the forest.",
+        "exampleVi": "Chúng ta nên bảo vệ rừng.",
+        "imageAlt": "Một khu rừng",
+        "image": "assets/images/unit-10-forest.webp"
+      },
+      {
+        "id": "u10-ocean",
+        "word": "ocean",
+        "phonetic": "/ˈoʊʃn/",
+        "vietnamese": "đại dương",
+        "exampleEn": "The ocean covers most of the Earth.",
+        "exampleVi": "Đại dương bao phủ phần lớn Trái Đất.",
+        "imageAlt": "Đại dương",
+        "image": "assets/images/unit-10-ocean.webp"
+      },
+      {
+        "id": "u10-pollution",
+        "word": "pollution",
+        "phonetic": "/pəˈluːʃn/",
+        "vietnamese": "sự ô nhiễm",
+        "exampleEn": "Plastic pollution is harmful to sea animals.",
+        "exampleVi": "Ô nhiễm nhựa gây hại cho động vật biển.",
+        "imageAlt": "Rác nhựa gây ô nhiễm",
+        "image": "assets/images/unit-10-pollution.webp"
+      },
+      {
+        "id": "u10-endangered",
+        "word": "endangered",
+        "phonetic": "/ɪnˈdeɪndʒərd/",
+        "vietnamese": "có nguy cơ tuyệt chủng",
+        "exampleEn": "The tiger is an endangered animal.",
+        "exampleVi": "Hổ là loài động vật có nguy cơ tuyệt chủng.",
+        "imageAlt": "Một con hổ",
+        "image": "assets/images/unit-10-endangered.webp"
+      },
+      {
+        "id": "u10-recycle",
+        "word": "recycle",
+        "phonetic": "/ˌriːˈsaɪkl/",
+        "vietnamese": "tái chế",
+        "exampleEn": "We recycle paper, glass and plastic.",
+        "exampleVi": "Chúng tôi tái chế giấy, thủy tinh và nhựa.",
+        "imageAlt": "Các thùng phân loại rác tái chế",
+        "image": "assets/images/unit-10-recycle.webp"
+      }
+    ],
+    "cover": "assets/images/unit-10-cover.webp"
   }
 ]

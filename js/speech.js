@@ -9,13 +9,13 @@
   let isRecognizing = false;
 
   function loadVoices() {
-    if (!('speechSynthesis' in window)) {
+    if (!window.speechSynthesis) {
       return;
     }
     cachedVoices = window.speechSynthesis.getVoices() || [];
   }
 
-  if ('speechSynthesis' in window) {
+  if (!!window.speechSynthesis) {
     loadVoices();
     if (typeof window.speechSynthesis.addEventListener === 'function') {
       window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
@@ -42,7 +42,7 @@
 
   function speakWord(text, options) {
     const opts = options || {};
-    if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance === 'undefined') {
+    if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance === 'undefined') {
       return {
         supported: false,
         message: 'Trình duyệt này chưa hỗ trợ đọc giọng nói tự động. Em hãy đọc theo phiên âm bên dưới nhé!'
@@ -98,7 +98,7 @@
   }
 
   function stopSpeaking() {
-    if ('speechSynthesis' in window) {
+    if (!!window.speechSynthesis) {
       try {
         window.speechSynthesis.cancel();
       } catch (_error) {
