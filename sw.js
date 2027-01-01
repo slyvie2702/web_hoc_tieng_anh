@@ -1,7 +1,7 @@
 /* Service worker: lưu toàn bộ tài nguyên để học offline */
 'use strict';
 
-const CACHE_VERSION = 'ta9-v3';
+const CACHE_VERSION = 'ta9-v4';
 const PRECACHE = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const PRECACHE = [
   './js/data.js',
   './js/storage.js',
   './js/speech.js',
+  './js/tracking.js',
   './js/app.js',
   './data/lessons.json',
   './assets/icons/favicon.svg',
@@ -140,11 +141,12 @@ self.addEventListener('activate', function (event) {
 
 self.addEventListener('fetch', function (event) {
   const request = event.request;
+  // Không can thiệp yêu cầu gửi dữ liệu (POST...) hay Google Apps Script.
   if (request.method !== 'GET') {
     return;
   }
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) {
+  if (url.origin !== self.location.origin || /(^|\.)script\.google\.com$/.test(url.hostname) || /(^|\.)googleusercontent\.com$/.test(url.hostname)) {
     return;
   }
 

@@ -20,6 +20,7 @@
   <script src="js/data.js" defer></script>
   <script src="js/storage.js" defer></script>
   <script src="js/speech.js" defer></script>
+  <script src="js/tracking.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -32,6 +33,11 @@
         </button>
         <p id="header-lesson-title" class="header-title">Tiếng Anh 9</p>
         <span id="header-counter" class="header-counter" aria-label="Vị trí hiện tại"></span>
+      </div>
+      <div class="student-row" id="student-row" hidden>
+        <button type="button" id="btn-student-name" class="student-chip" aria-label="Đổi tên của em">
+          <span aria-hidden="true">👤</span> <span id="student-name-label"></span> <span class="student-edit" aria-hidden="true">✎</span>
+        </button>
       </div>
       <div class="progress-wrap" id="progress-wrap">
         <label for="lesson-progress" class="visually-hidden">Tiến độ</label>
@@ -268,6 +274,19 @@
 
 
   <!-- Hộp thoại xác nhận đặt lại tiến độ -->
+  <dialog id="name-dialog" class="confirm-dialog name-dialog" aria-labelledby="name-dialog-title">
+    <form id="name-form" class="dialog-form" novalidate>
+      <h2 id="name-dialog-title">Tên em là gì?</h2>
+      <p id="name-dialog-hint">Thầy sẽ dùng tên này để theo dõi tiến độ học của em.</p>
+      <label for="student-name-input" class="visually-hidden">Tên của em</label>
+      <input id="student-name-input" class="quiz-input name-input" type="text" maxlength="40" autocomplete="name" enterkeyhint="done" placeholder="Ví dụ: Gia Linh">
+      <p id="name-error" class="name-error" role="alert" hidden>Em nhập tên của mình nhé.</p>
+      <div class="dialog-actions">
+        <button type="button" id="btn-name-cancel" class="action-btn action-btn--secondary" hidden>Hủy</button>
+        <button type="submit" id="btn-name-save" class="action-btn action-btn--primary">Lưu tên</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="reset-dialog" class="confirm-dialog" closedby="any" aria-labelledby="reset-dialog-title">
     <form method="dialog" class="dialog-form">
       <h2 id="reset-dialog-title">Xóa tiến độ học?</h2>

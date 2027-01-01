@@ -554,6 +554,7 @@
       if (!deck.isReview) {
         state.progress = window.AppStorage.markLessonCompleted(state.progress, deck.id);
       }
+      if (!deck.isReview) trackEvent('lesson_complete', deck, {});
       go('summary', deck.id);
     }
   }
@@ -942,6 +943,12 @@
       if (!state.deck.isReview) {
         state.progress = window.AppStorage.markLessonCompleted(state.progress, quiz.deckId);
       }
+      trackEvent('quiz_complete', state.deck, {
+        score: quiz.score,
+        total: quiz.total,
+        wrongWords: uniqueWrongWords(quiz.wrong),
+        quizTypes: quiz.questions.map(function (q) { return TYPE_INFO[q.type].badge; })
+      });
       go('summary', quiz.deckId, true);
     }
   }
@@ -1181,6 +1188,126 @@
     window.addEventListener('offline', function () { showToast('Đang offline. Em vẫn học được với dữ liệu đã lưu.'); });
   }
 
+
+  /* ---------- Tên học sinh + theo dõi tiến độ ---------- */
+
+  function uniqueWrongWords(wrong) {
+    const seen = [];
+    (wrong || []).forEach(function (item) {
+      if (item && item.word && seen.indexOf(item.word) < 0) seen.push(item.word);
+    });
+    return seen;
+  }
+
+  function lessonWords(deck) {
+    if (!deck) return [];
+    if (deck.isReview) return deck.words || [];
+    const lesson = findLesson(deck.id);
+    return lesson ? lesson.words : (deck.words || []);
+  }
+
+  function trackEvent(event, deck, extra) {
+    if (!window.AppTracking || !window.AppTracking.isEnabled()) return;
+    const words = lessonWords(deck);
+    const data = Object.assign({
+      unitId: deck ? deck.id : '',
+      lessonTitle: deck ? deck.title : '',
+      learnedCount: countLearned(words),
+      lessonWordCount: words.length,
+      totalLearned: state.progress.learnedWords.length,
+      completedLessons: state.progress.completedLessons.length,
+      hardWordsCount: state.progress.hardWords.length
+    }, extra || {});
+    window.AppTracking.track(event, data);
+  }
+
+  function renderStudentName() {
+    const row = document.getElementById('student-row');
+    const label = document.getElementById('student-name-label');
+    const name = window.AppTracking ? window.AppTracking.getName() : '';
+    if (!row || !label) return;
+    label.textContent = name;
+    row.hidden = !name;
+    const button = document.getElementById('btn-student-name');
+    if (button) button.setAttribute('aria-label', 'Tên của em: ' + name + '. Chạm để đổi tên');
+  }
+
+  function openNameDialog(changing) {
+    const dialog = document.getElementById('name-dialog');
+    const input = document.getElementById('student-name-input');
+    const cancel = document.getElementById('btn-name-cancel');
+    const error = document.getElementById('name-error');
+    if (!dialog || !input) return;
+    dialog.dataset.changing = changing ? 'yes' : 'no';
+    input.value = changing && window.AppTracking ? window.AppTracking.getName() : '';
+    if (cancel) cancel.hidden = !changing;
+    if (error) error.hidden = true;
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
+    window.setTimeout(function () { input.focus(); }, 50);
+  }
+
+  function closeNameDialog() {
+    const dialog = document.getElementById('name-dialog');
+    if (!dialog) return;
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+  }
+
+  function setupStudentName() {
+    if (!window.AppTracking) return;
+    const dialog = document.getElementById('name-dialog');
+    const form = document.getElementById('name-form');
+    const input = document.getElementById('student-name-input');
+    const cancel = document.getElementById('btn-name-cancel');
+    const changeBtn = document.getElementById('btn-student-name');
+    renderStudentName();
+
+    if (form) {
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const name = window.AppTracking.setName(input.value);
+        if (!name) {
+          const error = document.getElementById('name-error');
+          if (error) error.hidden = false;
+          input.focus();
+          return;
+        }
+        const firstTime = dialog.dataset.changing !== 'yes';
+        closeNameDialog();
+        renderStudentName();
+        if (firstTime) {
+          window.AppTracking.trackAppOpen({
+            totalLearned: state.progress.learnedWords.length,
+            completedLessons: state.progress.completedLessons.length,
+            hardWordsCount: state.progress.hardWords.length
+          });
+        }
+      });
+    }
+    if (cancel) cancel.addEventListener('click', closeNameDialog);
+    if (changeBtn) changeBtn.addEventListener('click', function () { openNameDialog(true); });
+    if (dialog) {
+      dialog.addEventListener('cancel', function (event) {
+        // Lần đầu phải nhập tên; khi đổi tên thì được hủy.
+        if (dialog.dataset.changing !== 'yes') event.preventDefault();
+      });
+    }
+
+    if (!window.AppTracking.getName()) {
+      openNameDialog(false);
+    } else {
+      window.AppTracking.trackAppOpen({
+        totalLearned: state.progress.learnedWords.length,
+        completedLessons: state.progress.completedLessons.length,
+        hardWordsCount: state.progress.hardWords.length
+      });
+    }
+  }
+
   async function initApp() {
     cacheElements();
     state.progress = window.AppStorage.loadProgress();
@@ -1195,6 +1322,7 @@
     }
     bindEvents();
     setupPwa();
+    setupStudentName();
     if (!location.hash) {
       history.replaceState(null, '', '#/');
     }
