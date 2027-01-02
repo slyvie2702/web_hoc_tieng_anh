@@ -95,4 +95,23 @@ Tất cả ảnh minh họa lấy từ Wikimedia Commons. Pexels và Unsplash kh
 | Unit 10 · endangered | [Sibirischer tiger de edit02.jpg](https://commons.wikimedia.org/wiki/File:Sibirischer_tiger_de_edit02.jpg) | S. Taheri, edited by Fir0002 | CC BY-SA 2.5 |
 | Unit 10 · recycle | [NEA recycling bins, Orchard Road.JPG](https://commons.wikimedia.org/wiki/File:NEA_recycling_bins,_Orchard_Road.JPG) | Terence Ong | CC BY 2.5 |
 
+| Unit 11: Electronic devices (ảnh bìa) | [Brelyon metaverse desk.jpg](https://commons.wikimedia.org/wiki/File:Brelyon_metaverse_desk.jpg) | Redo-sanchez | CC BY-SA 4.0 |
+| Unit 11 · smartphone | [Black smartphone in hand (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Black_smartphone_in_hand_(Unsplash).jpg) | Dennis Cortés cortes | CC0 |
+| Unit 11 · tablet | [12.9-inch iPad Pro (2020).jpg](https://commons.wikimedia.org/wiki/File:12.9-inch_iPad_Pro_(2020).jpg) | 茅野ふたば | CC BY-SA 4.0 |
+| Unit 11 · laptop | [Laptop computer.jpeg](https://commons.wikimedia.org/wiki/File:Laptop_computer.jpeg) | KK IN HK | CC BY-SA 4.0 |
+| Unit 11 · smartwatch | [Iwatch.png](https://commons.wikimedia.org/wiki/File:Iwatch.png) | KK IN HK | Public domain |
+| Unit 11 · headphones | [1970s or earlier Elega DR 243C stereo headphones made in Japan.jpg](https://commons.wikimedia.org/wiki/File:1970s_or_earlier_Elega_DR_243C_stereo_headphones_made_in_Japan.jpg) | R. Henrik Nilsson | CC BY 4.0 |
+| Unit 11 · printer | [23DPrinter-34.jpg](https://commons.wikimedia.org/wiki/File:23DPrinter-34.jpg) | ChristelmPeters | CC BY-SA 4.0 |
+| Unit 11 · camera | [2016 Sony DSLR-A700.jpg](https://commons.wikimedia.org/wiki/File:2016_Sony_DSLR-A700.jpg) | Jacek Halicki | CC BY-SA 4.0 |
+| Unit 11 · touchscreen | [Hear Music touchscreen.jpg](https://commons.wikimedia.org/wiki/File:Hear_Music_touchscreen.jpg) | Thomas Duesing from Austin, TX, USA (tfduesing) | CC BY 2.0 |
+| Unit 12: Career choices (ảnh bìa) | [Exhibitors at the Career Fair (30983205220).jpg](https://commons.wikimedia.org/wiki/File:Exhibitors_at_the_Career_Fair_(30983205220).jpg) | German Embassy London | CC BY 2.0 |
+| Unit 12 · career | [University graduation - geograph.org.uk - 886718.jpg](https://commons.wikimedia.org/wiki/File:University_graduation_-_geograph.org.uk_-_886718.jpg) | ceridwen | CC BY-SA 2.0 |
+| Unit 12 · architect | [Architecten ir. K. Polgár en architect Werner.jpg](https://commons.wikimedia.org/wiki/File:Architecten_ir._K._Polg%C3%A1r_en_architect_Werner.jpg) | Unknown authorUnknown author (Download by Agaath on 2021-01-26) | CC0 |
+| Unit 12 · mechanic | [Auto Mechanic.jpg](https://commons.wikimedia.org/wiki/File:Auto_Mechanic.jpg) | User Interiot on en.wikipedia | Public domain |
+| Unit 12 · surgeon | [Agus Ujianto Surgeon.jpg](https://commons.wikimedia.org/wiki/File:Agus_Ujianto_Surgeon.jpg) | Wikicommons | CC BY 4.0 |
+| Unit 12 · chef | ["Chef Rose".jpg](https://commons.wikimedia.org/wiki/File:%22Chef_Rose%22.jpg) | Todd Van Hoosear | CC BY-SA 2.0 |
+| Unit 12 · programmer | [IT researcher, Hanoi 2003.jpg](https://commons.wikimedia.org/wiki/File:IT_researcher,_Hanoi_2003.jpg) | Syced | CC0 |
+| Unit 12 · tailor | [A Tailor Sewing Clothes in Her Shop.jpg](https://commons.wikimedia.org/wiki/File:A_Tailor_Sewing_Clothes_in_Her_Shop.jpg) | Meritkosy | CC BY-SA 4.0 |
+| Unit 12 · designer | [A fashion designer fitting clothes in Tanzania...0.jpg](https://commons.wikimedia.org/wiki/File:A_fashion_designer_fitting_clothes_in_Tanzania...0.jpg) | Thukuk | CC BY-SA 4.0 |
+
 Các giấy phép CC BY / CC BY-SA yêu cầu ghi công tác giả; danh sách trên đáp ứng yêu cầu đó. Ảnh CC BY-SA được chỉnh sửa (cắt, đổi định dạng) và phần chỉnh sửa được chia sẻ theo cùng giấy phép của ảnh gốc.

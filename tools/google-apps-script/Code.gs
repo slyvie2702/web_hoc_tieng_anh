@@ -1,5 +1,5 @@
 /**
- * Nhận sự kiện học tập từ web học từ vựng Tiếng Anh 9 và ghi vào Google Sheets.
+ * Nhận sự kiện học tập từ web học Tiếng Anh 9 (Từ vựng & Ngữ pháp) và ghi vào Google Sheets.
  * Sheet "Nhật ký": mỗi sự kiện một dòng.
  * Sheet "Tổng hợp": mỗi học sinh một dòng.
  */
@@ -19,8 +19,8 @@ var LOG_HEADERS = [
   'Điểm',
   'Tổng điểm',
   'Tỷ lệ %',
-  'Từ sai',
-  'Dạng bài',
+  'Từ / câu sai',
+  'Dạng bài / Nhóm',
   'Số từ đã học trong bài',
   'Tổng từ đã học',
   'Số bài đã xong',
@@ -34,7 +34,9 @@ var SUMMARY_HEADERS = [
   'Số bài đã xong',
   'Số bài kiểm tra',
   'Điểm TB %',
-  'Tổng từ đã học'
+  'Tổng từ đã học',
+  'Số bài ngữ pháp đã xong',
+  'Điểm TB ngữ pháp %'
 ];
 
 function doGet() {
@@ -88,6 +90,11 @@ function getOrCreateSheet(ss, name, headers) {
   if (sheet.getLastRow() === 0) {
     sheet.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
     sheet.setFrozenRows(1);
+  } else if (sheet.getLastColumn() < headers.length) {
+    // Tự động bổ sung tiêu đề cột mới nếu sheet cũ ít cột hơn (tương thích ngược).
+    var existingCols = sheet.getLastColumn();
+    var extra = headers.slice(existingCols);
+    sheet.getRange(1, existingCols + 1, 1, extra.length).setValues([extra]).setFontWeight('bold');
   }
   return sheet;
 }
@@ -124,20 +131,21 @@ function percent(score, total) {
 
 function appendLog(ss, data) {
   var sheet = getOrCreateSheet(ss, LOG_SHEET, LOG_HEADERS);
-  var isQuiz = data.event === 'quiz_complete';
+  var isScored = data.event === 'quiz_complete' || data.event === 'grammar_complete';
+  var isGrammar = data.event === 'grammar_complete';
   sheet.appendRow([
     localTime(data),
     text(data.timestamp),
     text(data.studentName) || '(chưa có tên)',
     text(data.deviceId),
     text(data.event),
-    text(data.unitId),
-    text(data.lessonTitle),
-    isQuiz ? numberOrBlank(data.score) : '',
-    isQuiz ? numberOrBlank(data.total) : '',
-    isQuiz ? percent(data.score, data.total) : '',
-    joinList(data.wrongWords),
-    joinList(data.quizTypes),
+    text(isGrammar ? (data.lessonId || data.unitId) : data.unitId),
+    text(isGrammar ? (data.title || data.lessonTitle) : data.lessonTitle),
+    isScored ? numberOrBlank(data.score) : '',
+    isScored ? numberOrBlank(data.total) : '',
+    isScored ? percent(data.score, data.total) : '',
+    joinList(isGrammar ? data.wrongQuestions : data.wrongWords),
+    isGrammar ? text(data.group) : joinList(data.quizTypes),
     numberOrBlank(data.learnedCount),
     numberOrBlank(data.totalLearned),
     numberOrBlank(data.completedLessons),
@@ -162,6 +170,9 @@ function updateSummary(ss, data) {
   var percentSum = 0;
   var percentCount = 0;
   var totalLearned = '';
+  var grammarLessons = {};
+  var grammarPercentSum = 0;
+  var grammarPercentCount = 0;
 
   rows.forEach(function (row) {
     if (text(row[2]).trim() !== name) return;
@@ -177,14 +188,24 @@ function updateSummary(ss, data) {
         percentCount += 1;
       }
     }
+    if (event === 'grammar_complete') {
+      if (row[5] !== '') grammarLessons[text(row[5])] = true;
+      var gp = percent(row[7], row[8]);
+      if (gp !== '') {
+        grammarPercentSum += gp;
+        grammarPercentCount += 1;
+      }
+    }
     if (row[13] !== '' && row[13] !== null) totalLearned = row[13];
   });
 
-  // Nếu học sinh học xong bài qua bài kiểm tra mà không có lesson_complete riêng,
-  // vẫn dùng số bài đã xong mà web gửi lên nếu lớn hơn.
   var lessonCount = Object.keys(lessons).length;
   var reported = numberOrBlank(data.completedLessons);
   if (reported !== '' && reported > lessonCount) lessonCount = reported;
+
+  var grammarCount = Object.keys(grammarLessons).length;
+  var reportedGrammar = numberOrBlank(data.completedGrammar);
+  if (reportedGrammar !== '' && reportedGrammar > grammarCount) grammarCount = reportedGrammar;
 
   var values = [
     name,
@@ -192,7 +213,9 @@ function updateSummary(ss, data) {
     lessonCount,
     quizCount,
     percentCount ? Math.round((percentSum / percentCount) * 10) / 10 : '',
-    totalLearned
+    totalLearned,
+    grammarCount,
+    grammarPercentCount ? Math.round((grammarPercentSum / grammarPercentCount) * 10) / 10 : ''
   ];
 
   var target = -1;

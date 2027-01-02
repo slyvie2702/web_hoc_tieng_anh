@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#f4efe6">
-  <title>Học từ vựng Tiếng Anh 9 | Global Success</title>
-  <meta name="description" content="Web học từ vựng Tiếng Anh 9 theo chủ đề sách Global Success: thẻ từ vựng có ảnh thật, phát âm, luyện nói và 6 dạng bài kiểm tra. Học được cả khi offline.">
+  <title>Tiếng Anh 9 · Global Success | Ngữ pháp &amp; Từ vựng</title>
+  <meta name="description" content="Web học Tiếng Anh 9 theo sách Global Success cho học sinh lấy lại gốc: 24 bài ngữ pháp có bài tập 4 dạng và 12 chủ đề từ vựng có thẻ ảnh thật, phát âm và 6 dạng kiểm tra. Học được cả khi offline.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Học từ vựng Tiếng Anh 9 | Global Success">
-  <meta property="og:description" content="Thẻ từ vựng có ảnh thật, phát âm, luyện nói và 6 dạng bài kiểm tra theo 10 chủ đề Tiếng Anh 9.">
+  <meta property="og:title" content="Tiếng Anh 9 · Global Success | Ngữ pháp &amp; Từ vựng">
+  <meta property="og:description" content="Lấy lại gốc ngữ pháp và từ vựng Tiếng Anh 9 Global Success: 24 bài ngữ pháp thực hành và 12 chủ đề từ vựng có ảnh thật, phát âm, học offline.">
   <meta property="og:image" content="assets/icons/og-image.png">
   <meta property="og:locale" content="vi_VN">
   <meta name="twitter:card" content="summary_large_image">
@@ -46,38 +46,63 @@
     </header>
 
     <main id="app-main" class="app-main" tabindex="-1">
-  <div id="offline-toast" class="offline-toast" role="status" aria-live="polite" hidden></div>
+      <div id="offline-toast" class="offline-toast" role="status" aria-live="polite" hidden></div>
       <noscript>
-        <p class="feedback-banner is-info">Trang này cần bật JavaScript để học từ vựng.</p>
+        <p class="feedback-banner is-info">Trang này cần bật JavaScript để học ngữ pháp và từ vựng.</p>
       </noscript>
 
-      <!-- Trang chủ -->
+      <!-- Trang chủ: tối giản với 2 mục Ngữ pháp & Từ vựng -->
       <section id="view-home" class="view view-home" aria-labelledby="home-heading" hidden>
-        <div class="hero-card">
-          <p class="hero-eyebrow">Tiếng Anh 9 · Global Success</p>
-          <h1 id="home-heading" tabindex="-1">Học hành đàng hoàng nha Gia Linh :), thầy trả bài đó</h1>
-          <div class="hero-actions">
-            <button type="button" id="btn-home-continue" class="action-btn action-btn--primary full-btn">Bắt đầu học</button>
-            <button type="button" id="btn-home-review" class="action-btn action-btn--secondary full-btn">★ Ôn từ khó</button>
-          </div>
+        <div class="hero-card hero-card--home">
+          <h1 id="home-heading" tabindex="-1">Tiếng Anh 9 · Global Success</h1>
+          <p class="hero-subtitle">Lấy lại gốc ngữ pháp và từ vựng</p>
         </div>
 
-        <div class="overall-card">
-          <p class="overall-label">Tiến độ toàn bộ</p>
-          <p id="home-overall-count" class="overall-count">0 / 0 từ vựng</p>
-          <progress id="home-overall-progress" class="lesson-progress" value="0" max="1" aria-label="Tiến độ toàn bộ các bài học"></progress>
-          <p id="home-overall-extra" class="overall-extra"></p>
-        </div>
+        <div class="hub-grid" role="group" aria-label="Chọn phần học">
+          <button type="button" id="btn-open-grammar" class="hub-card hub-card--grammar">
+            <span class="hub-card-top">
+              <span class="hub-icon" aria-hidden="true">📘</span>
+              <span class="hub-badge" id="home-grammar-badge">0 / 24 bài</span>
+            </span>
+            <span class="hub-title">Ngữ pháp</span>
+            <span class="hub-sub">Nền tảng lấy lại gốc &amp; Unit 1–12</span>
+            <progress id="home-grammar-progress" class="lesson-progress lesson-progress--small" value="0" max="24" aria-label="Tiến độ phần ngữ pháp"></progress>
+          </button>
 
-        <div class="section-heading">
-          <h2 id="home-lessons-heading" class="home-subheading">Các bài học</h2>
+          <button type="button" id="btn-open-vocab" class="hub-card hub-card--vocab">
+            <span class="hub-card-top">
+              <span class="hub-icon" aria-hidden="true">🗂️</span>
+              <span class="hub-badge" id="home-vocab-badge">0 / 96 từ</span>
+            </span>
+            <span class="hub-title">Từ vựng</span>
+            <span class="hub-sub">12 chủ đề · Thẻ từ &amp; 6 dạng kiểm tra</span>
+            <progress id="home-vocab-progress" class="lesson-progress lesson-progress--small" value="0" max="96" aria-label="Tiến độ phần từ vựng"></progress>
+          </button>
         </div>
-        <ul id="home-lesson-grid" class="lesson-grid" role="list" aria-labelledby="home-lessons-heading"></ul>
 
         <div class="lessons-footer home-footer">
           <a class="text-btn" href="credits.html">Nguồn ảnh sử dụng</a>
           <button type="button" id="btn-open-reset" class="danger-link-btn">Học lại từ đầu</button>
         </div>
+      </section>
+
+      <!-- Danh sách bài Từ vựng -->
+      <section id="view-vocab" class="view view-vocab" aria-labelledby="vocab-heading" hidden>
+        <div class="overall-card">
+          <h1 id="vocab-heading" class="section-main-title" tabindex="-1">Từ vựng Tiếng Anh 9</h1>
+          <p id="vocab-overall-count" class="overall-count">0 / 96 từ vựng</p>
+          <progress id="vocab-overall-progress" class="lesson-progress" value="0" max="1" aria-label="Tiến độ toàn bộ từ vựng"></progress>
+          <p id="vocab-overall-extra" class="overall-extra"></p>
+          <div class="hero-actions vocab-hero-actions">
+            <button type="button" id="btn-vocab-continue" class="action-btn action-btn--primary full-btn">Bắt đầu học</button>
+            <button type="button" id="btn-vocab-review" class="action-btn action-btn--secondary full-btn">★ Ôn từ khó</button>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h2 id="vocab-lessons-heading" class="home-subheading">12 chủ đề Global Success</h2>
+        </div>
+        <ul id="home-lesson-grid" class="lesson-grid" role="list" aria-labelledby="vocab-lessons-heading"></ul>
       </section>
 
       <!-- Màn hình thẻ từ vựng -->
@@ -142,7 +167,7 @@
         <p class="hint-text">Mẹo: vuốt sang trái/phải hoặc dùng phím ← → để chuyển thẻ.</p>
       </section>
 
-      <!-- Màn hình kiểm tra -->
+      <!-- Màn hình kiểm tra từ vựng -->
       <section id="view-quiz" class="view view-quiz" aria-labelledby="quiz-heading" hidden>
         <div class="section-heading">
           <h1 id="quiz-heading" tabindex="-1">Kiểm tra</h1>
@@ -201,7 +226,7 @@
         </button>
       </section>
 
-      <!-- Màn hình tổng kết -->
+      <!-- Màn hình tổng kết từ vựng -->
       <section id="view-summary" class="view view-summary" aria-labelledby="summary-heading" hidden>
         <article class="summary-card">
           <div class="summary-icon" aria-hidden="true">★</div>
@@ -223,13 +248,138 @@
             <button type="button" id="btn-summary-quiz" class="action-btn action-btn--primary full-btn">Làm bài kiểm tra</button>
             <button type="button" id="btn-summary-next-lesson" class="action-btn action-btn--secondary full-btn">Học bài tiếp theo</button>
             <button type="button" id="btn-summary-replay" class="text-btn">Ôn lại bài này</button>
-            <button type="button" id="btn-summary-home" class="text-btn">← Về trang chủ</button>
+            <button type="button" id="btn-summary-home" class="text-btn">← Về danh sách từ vựng</button>
           </div>
         </article>
 
         <section id="summary-review" class="review-card" aria-labelledby="review-heading" hidden>
           <h2 id="review-heading" class="review-heading">Xem lại câu sai</h2>
           <ul id="summary-review-list" class="review-list" role="list"></ul>
+        </section>
+      </section>
+
+      <!-- Danh sách bài Ngữ pháp -->
+      <section id="view-grammar-list" class="view view-grammar-list" aria-labelledby="grammar-list-heading" hidden>
+        <div class="overall-card">
+          <h1 id="grammar-list-heading" class="section-main-title" tabindex="-1">Ngữ pháp Tiếng Anh 9</h1>
+          <p id="grammar-overall-count" class="overall-count">0 / 24 bài đã xong</p>
+          <progress id="grammar-overall-progress" class="lesson-progress" value="0" max="24" aria-label="Tiến độ toàn bộ ngữ pháp"></progress>
+          <p id="grammar-overall-extra" class="overall-extra"></p>
+          <div class="hero-actions vocab-hero-actions">
+            <button type="button" id="btn-grammar-continue" class="action-btn action-btn--primary full-btn">Bắt đầu học ngữ pháp</button>
+          </div>
+        </div>
+
+        <div id="grammar-groups-container" class="grammar-groups"></div>
+      </section>
+
+      <!-- Bài học Ngữ pháp -->
+      <section id="view-grammar-lesson" class="view view-grammar-lesson" aria-labelledby="grammar-lesson-title" hidden>
+        <article class="grammar-card">
+          <div class="grammar-lesson-head">
+            <span id="grammar-lesson-badge" class="quiz-type-badge">Bài 1</span>
+            <span id="grammar-lesson-status" class="status-badge">Chưa làm bài tập</span>
+          </div>
+          <h1 id="grammar-lesson-title" class="grammar-title" tabindex="-1"></h1>
+          <p id="grammar-lesson-subtitle" class="grammar-subtitle"></p>
+          <p id="grammar-lesson-summary" class="grammar-summary"></p>
+
+          <div class="grammar-box grammar-box--formula">
+            <h2 class="grammar-box-heading">Công thức &amp; Cấu trúc</h2>
+            <dl id="grammar-formula-list" class="formula-list"></dl>
+          </div>
+
+          <div class="grammar-box">
+            <h2 class="grammar-box-heading">Ví dụ minh họa</h2>
+            <ul id="grammar-example-list" class="grammar-example-list" role="list"></ul>
+          </div>
+
+          <div class="grammar-box grammar-box--mistake">
+            <h2 class="grammar-box-heading">⚠ Lỗi hay gặp</h2>
+            <p class="mistake-row mistake-row--wrong"><span class="mistake-tag">Sai:</span> <span id="grammar-mistake-wrong" lang="en"></span></p>
+            <p class="mistake-row mistake-row--right"><span class="mistake-tag">Đúng:</span> <span id="grammar-mistake-right" lang="en"></span></p>
+            <p id="grammar-mistake-note" class="mistake-note"></p>
+          </div>
+
+          <button type="button" id="btn-start-grammar-practice" class="action-btn action-btn--primary full-btn grammar-cta">
+            Làm bài tập thực hành (8 câu)
+          </button>
+        </article>
+
+        <div class="card-subnav">
+          <button type="button" id="btn-grammar-prev" class="text-btn">← Bài trước</button>
+          <button type="button" id="btn-grammar-next" class="text-btn">Bài tiếp →</button>
+        </div>
+      </section>
+
+      <!-- Luyện tập Ngữ pháp -->
+      <section id="view-grammar-practice" class="view view-grammar-practice" aria-labelledby="gp-heading" hidden>
+        <div class="section-heading">
+          <h1 id="gp-heading" tabindex="-1">Bài tập ngữ pháp</h1>
+          <p id="gp-counter" class="section-meta">Câu 1 / 8</p>
+        </div>
+
+        <article class="quiz-card">
+          <p id="gp-type-badge" class="quiz-type-badge">Trắc nghiệm</p>
+          <p id="gp-prompt" class="gp-prompt"></p>
+          <p id="gp-sentence" class="gp-sentence" lang="en" hidden></p>
+
+          <div id="gp-options" class="quiz-options" role="group" aria-label="Chọn đáp án đúng" hidden></div>
+
+          <form id="gp-fill-form" class="quiz-type-form" autocomplete="off" hidden>
+            <label for="gp-fill-input" class="quiz-input-label">Nhập đáp án tiếng Anh:</label>
+            <input id="gp-fill-input" class="quiz-input" type="text" lang="en" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Gõ đáp án...">
+            <button type="submit" id="btn-gp-fill-check" class="action-btn action-btn--primary full-btn">Kiểm tra đáp án</button>
+          </form>
+
+          <div id="gp-reorder" class="gp-reorder" hidden>
+            <p class="reorder-label">Câu của em (chạm từ để bỏ):</p>
+            <div id="gp-reorder-answer" class="reorder-answer" role="group" aria-label="Các từ đã chọn"></div>
+            <p class="reorder-label">Chọn các từ bên dưới theo đúng thứ tự:</p>
+            <div id="gp-reorder-bank" class="reorder-bank" role="group" aria-label="Ngân hàng từ"></div>
+            <div class="reorder-actions">
+              <button type="button" id="btn-gp-reorder-clear" class="action-btn action-btn--secondary">Làm lại</button>
+              <button type="button" id="btn-gp-reorder-check" class="action-btn action-btn--primary" disabled>Kiểm tra</button>
+            </div>
+          </div>
+        </article>
+
+        <div id="gp-feedback" class="feedback-banner" role="status" aria-live="polite" hidden></div>
+
+        <button type="button" id="btn-gp-next" class="action-btn action-btn--primary full-btn" hidden>
+          Câu tiếp theo
+        </button>
+      </section>
+
+      <!-- Tổng kết bài tập Ngữ pháp -->
+      <section id="view-grammar-summary" class="view view-summary" aria-labelledby="gs-heading" hidden>
+        <article class="summary-card">
+          <div class="summary-icon" aria-hidden="true">✓</div>
+          <h1 id="gs-heading" tabindex="-1">Hoàn thành bài tập!</h1>
+          <p id="gs-subtitle" class="summary-subtitle"></p>
+
+          <dl class="summary-stats">
+            <div class="stat-item">
+              <dt>Kết quả</dt>
+              <dd id="gs-score">0 / 8</dd>
+            </div>
+            <div class="stat-item">
+              <dt>Điểm cao nhất</dt>
+              <dd id="gs-best">0 / 8</dd>
+            </div>
+          </dl>
+
+          <div class="summary-actions">
+            <button type="button" id="btn-gs-retry" class="action-btn action-btn--primary full-btn">Làm lại bài tập</button>
+            <button type="button" id="btn-gs-next" class="action-btn action-btn--secondary full-btn">Bài ngữ pháp tiếp theo</button>
+            <button type="button" id="btn-gs-theory" class="text-btn">Xem lại lý thuyết</button>
+            <button type="button" id="btn-gs-list" class="text-btn">← Danh sách ngữ pháp</button>
+          </div>
+        </article>
+
+        <section id="gs-review" class="review-card" aria-labelledby="gs-review-heading" hidden>
+          <h2 id="gs-review-heading" class="review-heading">Xem lại câu sai</h2>
+          <ul id="gs-review-list" class="review-list" role="list"></ul>
         </section>
       </section>
 
@@ -242,24 +392,14 @@
       </section>
     </main>
 
-    <!-- Thanh nút bấm cố định phía dưới cho màn hình thẻ từ -->
-    <nav id="flashcard-actions" class="bottom-bar" aria-label="Hành động thẻ từ vựng" hidden>
+    <!-- Thanh nút bấm cố định phía dưới cho màn hình thẻ từ (đã bỏ nút mic) -->
+    <nav id="flashcard-actions" class="bottom-bar bottom-bar--two" aria-label="Hành động thẻ từ vựng" hidden>
       <button type="button" id="btn-listen" class="action-btn action-btn--secondary">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
           <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
         </svg>
         <span>Nghe</span>
-      </button>
-
-      <button type="button" id="btn-speak" class="action-btn action-btn--secondary">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="9" y="3" width="6" height="11" rx="3"></rect>
-          <path d="M5 10v1a7 7 0 0 0 14 0v-1"></path>
-          <line x1="12" y1="18" x2="12" y2="21"></line>
-          <line x1="8" y1="21" x2="16" y2="21"></line>
-        </svg>
-        <span id="btn-speak-label">Nói</span>
       </button>
 
       <button type="button" id="btn-next" class="action-btn action-btn--primary">
@@ -272,14 +412,13 @@
     </nav>
   </div>
 
-
-  <!-- Hộp thoại xác nhận đặt lại tiến độ -->
+  <!-- Hộp thoại nhập tên học sinh -->
   <dialog id="name-dialog" class="confirm-dialog name-dialog" aria-labelledby="name-dialog-title">
     <form id="name-form" class="dialog-form" novalidate>
       <h2 id="name-dialog-title">Tên em là gì?</h2>
-      <p id="name-dialog-hint">Thầy sẽ dùng tên này để theo dõi tiến độ học của em.</p>
+      <p id="name-dialog-hint">Tên này được dùng để lưu và theo dõi tiến độ học của em.</p>
       <label for="student-name-input" class="visually-hidden">Tên của em</label>
-      <input id="student-name-input" class="quiz-input name-input" type="text" maxlength="40" autocomplete="name" enterkeyhint="done" placeholder="Ví dụ: Gia Linh">
+      <input id="student-name-input" class="quiz-input name-input" type="text" maxlength="40" autocomplete="name" enterkeyhint="done" placeholder="Nhập tên của em">
       <p id="name-error" class="name-error" role="alert" hidden>Em nhập tên của mình nhé.</p>
       <div class="dialog-actions">
         <button type="button" id="btn-name-cancel" class="action-btn action-btn--secondary" hidden>Hủy</button>
@@ -287,10 +426,12 @@
       </div>
     </form>
   </dialog>
+
+  <!-- Hộp thoại xác nhận đặt lại tiến độ -->
   <dialog id="reset-dialog" class="confirm-dialog" closedby="any" aria-labelledby="reset-dialog-title">
     <form method="dialog" class="dialog-form">
       <h2 id="reset-dialog-title">Xóa tiến độ học?</h2>
-      <p>Toàn bộ số từ đã học, từ khó và điểm kiểm tra sẽ được đặt lại từ đầu.</p>
+      <p>Toàn bộ tiến độ ngữ pháp, từ vựng đã học, từ khó và điểm kiểm tra sẽ được đặt lại từ đầu.</p>
       <div class="dialog-actions">
         <button type="submit" value="cancel" class="action-btn action-btn--secondary">Hủy</button>
         <button type="submit" value="confirm" class="action-btn action-btn--danger">Xóa tiến độ</button>

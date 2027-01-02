@@ -13,13 +13,23 @@
   };
   const TYPE_CYCLE = ['en-vi', 'listen', 'image', 'vi-en', 'type'];
 
+  const GRAMMAR_TYPE_LABEL = {
+    mcq: 'Trắc nghiệm',
+    fill: 'Điền từ',
+    reorder: 'Sắp xếp câu',
+    error: 'Tìm lỗi sai'
+  };
+
   const state = {
     lessons: [],
+    grammar: { groups: [], lessons: [] },
     progress: null,
     view: 'home',
     route: { name: 'home' },
     deck: null,
     quiz: null,
+    grammarLesson: null,
+    grammarPractice: null,
     revealed: false
   };
 
@@ -32,21 +42,38 @@
   function cacheElements() {
     [
       'btn-nav-toggle', 'header-lesson-title', 'header-counter', 'progress-wrap', 'lesson-progress',
-      'view-home', 'view-flashcard', 'view-quiz', 'view-summary', 'view-error', 'flashcard-actions',
-      'btn-home-continue', 'btn-home-review', 'home-overall-count', 'home-overall-progress',
-      'home-overall-extra', 'home-lesson-grid', 'btn-open-reset', 'reset-dialog',
+      'view-home', 'view-vocab', 'view-flashcard', 'view-quiz', 'view-summary',
+      'view-grammar-list', 'view-grammar-lesson', 'view-grammar-practice', 'view-grammar-summary',
+      'view-error', 'flashcard-actions',
+      'btn-open-grammar', 'btn-open-vocab', 'home-grammar-badge', 'home-grammar-progress',
+      'home-vocab-badge', 'home-vocab-progress',
+      'btn-vocab-continue', 'btn-vocab-review', 'vocab-overall-count', 'vocab-overall-progress',
+      'vocab-overall-extra', 'home-lesson-grid', 'btn-open-reset', 'reset-dialog',
       'flashcard', 'card-learned-badge', 'btn-hard', 'btn-slow-mode', 'card-image', 'card-word',
       'btn-card-speaker', 'card-phonetic', 'card-meaning', 'btn-reveal-meaning', 'btn-hide-meaning',
       'card-example-details', 'card-example-en', 'card-example-vi', 'btn-example-speaker',
-      'speech-feedback', 'btn-prev', 'btn-start-quiz-inline', 'btn-listen', 'btn-speak',
-      'btn-speak-label', 'btn-next',
+      'speech-feedback', 'btn-prev', 'btn-start-quiz-inline', 'btn-listen', 'btn-next',
       'quiz-heading', 'quiz-counter', 'quiz-type-badge', 'quiz-prompt-label', 'quiz-image-wrap',
       'quiz-image', 'quiz-word-row', 'quiz-word', 'btn-quiz-speaker', 'quiz-phonetic',
       'btn-quiz-listen-big', 'quiz-listen-fallback', 'quiz-options', 'quiz-type-form', 'quiz-type-input', 'btn-quiz-check',
       'quiz-match', 'match-left', 'match-right', 'quiz-match-status', 'quiz-feedback', 'btn-quiz-next',
       'summary-heading', 'summary-subtitle', 'summary-learned', 'summary-score', 'btn-summary-quiz',
       'btn-summary-next-lesson', 'btn-summary-replay', 'btn-summary-home', 'summary-review',
-      'summary-review-list', 'offline-toast'
+      'summary-review-list',
+      'grammar-overall-count', 'grammar-overall-progress', 'grammar-overall-extra',
+      'btn-grammar-continue', 'grammar-groups-container',
+      'grammar-lesson-badge', 'grammar-lesson-status', 'grammar-lesson-title', 'grammar-lesson-subtitle',
+      'grammar-lesson-summary', 'grammar-formula-list', 'grammar-example-list',
+      'grammar-mistake-wrong', 'grammar-mistake-right', 'grammar-mistake-note',
+      'btn-start-grammar-practice', 'btn-grammar-prev', 'btn-grammar-next',
+      'gp-heading', 'gp-counter', 'gp-type-badge', 'gp-prompt', 'gp-sentence',
+      'gp-options', 'gp-fill-form', 'gp-fill-input', 'btn-gp-fill-check',
+      'gp-reorder', 'gp-reorder-answer', 'gp-reorder-bank', 'btn-gp-reorder-clear', 'btn-gp-reorder-check',
+      'gp-feedback', 'btn-gp-next',
+      'gs-heading', 'gs-subtitle', 'gs-score', 'gs-best',
+      'btn-gs-retry', 'btn-gs-next', 'btn-gs-theory', 'btn-gs-list',
+      'gs-review', 'gs-review-list',
+      'offline-toast'
     ].forEach(function (id) {
       const key = id.replace(/-([a-z])/g, function (_m, c) { return c.toUpperCase(); });
       els[key] = $(id);
@@ -71,6 +98,14 @@
 
   function getLessonIndex(lessonId) {
     return state.lessons.findIndex(function (l) { return l.id === lessonId; });
+  }
+
+  function findGrammarLesson(lessonId) {
+    return state.grammar.lessons.find(function (l) { return l.id === lessonId; }) || null;
+  }
+
+  function getGrammarIndex(lessonId) {
+    return state.grammar.lessons.findIndex(function (l) { return l.id === lessonId; });
   }
 
   function getHardWords() {
@@ -122,6 +157,16 @@
       .trim();
   }
 
+  function normalizeGrammarAnswer(value) {
+    return String(value || '')
+      .replace(/[’‘`]/g, "'")
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/[.!?]+$/, '')
+      .trim();
+  }
+
   /* ---------- Điều hướng bằng hash ---------- */
 
   function parseHash() {
@@ -129,6 +174,9 @@
     const parts = raw.split('/').filter(Boolean).map(decodeURIComponent);
     if (parts.length === 0) {
       return { name: 'home' };
+    }
+    if (parts[0] === 'tu-vung') {
+      return { name: 'vocab' };
     }
     if (parts[0] === 'hoc' && parts[1]) {
       return { name: 'flashcard', deckId: parts[1] };
@@ -139,18 +187,29 @@
     if (parts[0] === 'tong-ket' && parts[1]) {
       return { name: 'summary', deckId: parts[1] };
     }
+    if (parts[0] === 'ngu-phap') {
+      if (!parts[1]) return { name: 'grammar-list' };
+      if (parts[2] === 'luyen-tap') return { name: 'grammar-practice', lessonId: parts[1] };
+      if (parts[2] === 'ket-qua') return { name: 'grammar-summary', lessonId: parts[1] };
+      return { name: 'grammar-lesson', lessonId: parts[1] };
+    }
     return { name: 'home' };
   }
 
-  function hashFor(name, deckId) {
-    if (name === 'flashcard') return '#/hoc/' + encodeURIComponent(deckId);
-    if (name === 'quiz') return '#/kiem-tra/' + encodeURIComponent(deckId);
-    if (name === 'summary') return '#/tong-ket/' + encodeURIComponent(deckId);
+  function hashFor(name, id) {
+    if (name === 'vocab') return '#/tu-vung';
+    if (name === 'flashcard') return '#/hoc/' + encodeURIComponent(id);
+    if (name === 'quiz') return '#/kiem-tra/' + encodeURIComponent(id);
+    if (name === 'summary') return '#/tong-ket/' + encodeURIComponent(id);
+    if (name === 'grammar-list') return '#/ngu-phap';
+    if (name === 'grammar-lesson') return '#/ngu-phap/' + encodeURIComponent(id);
+    if (name === 'grammar-practice') return '#/ngu-phap/' + encodeURIComponent(id) + '/luyen-tap';
+    if (name === 'grammar-summary') return '#/ngu-phap/' + encodeURIComponent(id) + '/ket-qua';
     return '#/';
   }
 
-  function go(name, deckId, replace) {
-    const target = hashFor(name, deckId);
+  function go(name, id, replace) {
+    const target = hashFor(name, id);
     if (location.hash === target) {
       applyRoute();
       return;
@@ -174,10 +233,39 @@
       showView('home', { focus: true });
       return;
     }
+    if (route.name === 'vocab') {
+      showView('vocab', { focus: true });
+      return;
+    }
+    if (route.name === 'grammar-list') {
+      showView('grammar-list', { focus: true });
+      return;
+    }
+    if (route.name === 'grammar-lesson' || route.name === 'grammar-practice' || route.name === 'grammar-summary') {
+      const gLesson = findGrammarLesson(route.lessonId);
+      if (!gLesson) {
+        go('grammar-list', null, true);
+        return;
+      }
+      state.grammarLesson = gLesson;
+      state.progress = window.AppStorage.setCurrentGrammar(state.progress, gLesson.id);
+      if (route.name === 'grammar-lesson') {
+        showView('grammar-lesson', { focus: true });
+      } else if (route.name === 'grammar-practice') {
+        if (!state.grammarPractice || state.grammarPractice.lessonId !== gLesson.id || state.grammarPractice.finished) {
+          startGrammarPractice(gLesson);
+        } else {
+          showView('grammar-practice', { focus: true });
+        }
+      } else {
+        showView('grammar-summary', { focus: true });
+      }
+      return;
+    }
 
     const deck = getDeck(route.deckId);
     if (!deck || (deck.isReview && deck.words.length === 0)) {
-      go('home', null, true);
+      go('vocab', null, true);
       return;
     }
     state.deck = deck;
@@ -211,8 +299,9 @@
     els.btnListen.classList.remove('is-active');
     els.btnQuizSpeaker.classList.remove('is-speaking');
     els.btnQuizListenBig.classList.remove('is-speaking');
-    els.btnSpeak.classList.remove('is-active');
-    els.btnSpeakLabel.textContent = 'Nói';
+    document.querySelectorAll('.speaker-btn.is-speaking').forEach(function (btn) {
+      btn.classList.remove('is-speaking');
+    });
   }
 
   function clearFeedback(container) {
@@ -248,27 +337,41 @@
     state.view = viewName;
 
     els.viewHome.hidden = viewName !== 'home';
+    els.viewVocab.hidden = viewName !== 'vocab';
     els.viewFlashcard.hidden = viewName !== 'flashcard';
     els.viewQuiz.hidden = viewName !== 'quiz';
     els.viewSummary.hidden = viewName !== 'summary';
+    els.viewGrammarList.hidden = viewName !== 'grammar-list';
+    els.viewGrammarLesson.hidden = viewName !== 'grammar-lesson';
+    els.viewGrammarPractice.hidden = viewName !== 'grammar-practice';
+    els.viewGrammarSummary.hidden = viewName !== 'grammar-summary';
     els.viewError.hidden = viewName !== 'error';
     els.flashcardActions.hidden = viewName !== 'flashcard';
-    els.progressWrap.hidden = viewName === 'home' || viewName === 'error';
+
+    const showBar = viewName === 'flashcard' || viewName === 'quiz' || viewName === 'summary' || viewName === 'grammar-practice';
+    els.progressWrap.hidden = !showBar;
 
     if (viewName === 'home') {
       els.btnNavToggle.textContent = 'Tiếng Anh 9';
       els.btnNavToggle.disabled = true;
-      els.headerLessonTitle.textContent = 'Học từ vựng';
+      els.headerLessonTitle.textContent = 'Global Success';
       els.headerCounter.textContent = '';
-      document.title = 'Học từ vựng Tiếng Anh 9 | Global Success';
+      document.title = 'Tiếng Anh 9 · Global Success | Ngữ pháp & Từ vựng';
       renderHome();
       if (opts.focus) $('home-heading').focus({ preventScroll: true });
     } else {
       els.btnNavToggle.disabled = false;
-      els.btnNavToggle.textContent = '← Trang chủ';
     }
 
-    if (viewName === 'flashcard') {
+    if (viewName === 'vocab') {
+      els.btnNavToggle.textContent = '← Trang chủ';
+      els.headerLessonTitle.textContent = 'Từ vựng';
+      els.headerCounter.textContent = '';
+      document.title = 'Từ vựng Tiếng Anh 9 | Global Success';
+      renderVocabList();
+      if (opts.focus) $('vocab-heading').focus({ preventScroll: true });
+    } else if (viewName === 'flashcard') {
+      els.btnNavToggle.textContent = '← Từ vựng';
       document.title = state.deck.title + ' | Tiếng Anh 9';
       state.revealed = false;
       renderFlashcard();
@@ -279,34 +382,80 @@
       renderQuizQuestion();
       if (opts.focus) els.quizHeading.focus({ preventScroll: true });
     } else if (viewName === 'summary') {
+      els.btnNavToggle.textContent = '← Từ vựng';
       document.title = 'Tổng kết: ' + state.deck.title + ' | Tiếng Anh 9';
       renderSummary();
       if (opts.focus) els.summaryHeading.focus({ preventScroll: true });
+    } else if (viewName === 'grammar-list') {
+      els.btnNavToggle.textContent = '← Trang chủ';
+      els.headerLessonTitle.textContent = 'Ngữ pháp';
+      els.headerCounter.textContent = '';
+      document.title = 'Ngữ pháp Tiếng Anh 9 | Global Success';
+      renderGrammarList();
+      if (opts.focus) $('grammar-list-heading').focus({ preventScroll: true });
+    } else if (viewName === 'grammar-lesson') {
+      els.btnNavToggle.textContent = '← Ngữ pháp';
+      els.headerLessonTitle.textContent = state.grammarLesson.badge;
+      els.headerCounter.textContent = '';
+      document.title = state.grammarLesson.title + ' | Ngữ pháp Tiếng Anh 9';
+      renderGrammarLesson();
+      if (opts.focus) els.grammarLessonTitle.focus({ preventScroll: true });
+    } else if (viewName === 'grammar-practice') {
+      els.btnNavToggle.textContent = '← Thoát';
+      els.headerLessonTitle.textContent = state.grammarLesson.badge;
+      document.title = 'Bài tập: ' + state.grammarLesson.title + ' | Tiếng Anh 9';
+      renderGrammarQuestion();
+      if (opts.focus) els.gpHeading.focus({ preventScroll: true });
+    } else if (viewName === 'grammar-summary') {
+      els.btnNavToggle.textContent = '← Ngữ pháp';
+      els.headerLessonTitle.textContent = state.grammarLesson.badge;
+      els.headerCounter.textContent = '';
+      document.title = 'Kết quả: ' + state.grammarLesson.title + ' | Tiếng Anh 9';
+      renderGrammarSummary();
+      if (opts.focus) els.gsHeading.focus({ preventScroll: true });
     }
     window.scrollTo(0, 0);
   }
 
-  /* ---------- Trang chủ ---------- */
+  /* ---------- Trang chủ (2 mục Ngữ pháp & Từ vựng) ---------- */
 
   function renderHome() {
+    const totalGrammar = state.grammar.lessons.length;
+    const doneGrammar = state.grammar.lessons.filter(function (l) {
+      return state.progress.grammarCompleted.includes(l.id);
+    }).length;
+    els.homeGrammarBadge.textContent = doneGrammar + ' / ' + totalGrammar + ' bài';
+    els.homeGrammarProgress.max = Math.max(totalGrammar, 1);
+    els.homeGrammarProgress.value = doneGrammar;
+
     const allWords = getAllWords();
     const learned = countLearned(allWords);
-    els.homeOverallCount.textContent = learned + ' / ' + allWords.length + ' từ vựng';
-    els.homeOverallProgress.max = Math.max(allWords.length, 1);
-    els.homeOverallProgress.value = learned;
+    els.homeVocabBadge.textContent = learned + ' / ' + allWords.length + ' từ';
+    els.homeVocabProgress.max = Math.max(allWords.length, 1);
+    els.homeVocabProgress.value = learned;
+  }
+
+  /* ---------- Danh sách Từ vựng ---------- */
+
+  function renderVocabList() {
+    const allWords = getAllWords();
+    const learned = countLearned(allWords);
+    els.vocabOverallCount.textContent = learned + ' / ' + allWords.length + ' từ vựng';
+    els.vocabOverallProgress.max = Math.max(allWords.length, 1);
+    els.vocabOverallProgress.value = learned;
 
     const doneLessons = state.lessons.filter(function (l) {
       return countLearned(l.words) === l.words.length;
     }).length;
     const hardCount = getHardWords().length;
-    els.homeOverallExtra.textContent =
+    els.vocabOverallExtra.textContent =
       'Đã học xong ' + doneLessons + ' / ' + state.lessons.length + ' bài · ' + hardCount + ' từ khó cần ôn';
 
     const current = findLesson(state.progress.currentLessonId) || state.lessons[0];
-    els.btnHomeContinue.textContent = learned > 0 ? 'Học tiếp: ' + current.title : 'Bắt đầu học: ' + current.title;
-    els.btnHomeContinue.dataset.lessonId = current.id;
-    els.btnHomeReview.disabled = hardCount === 0;
-    els.btnHomeReview.textContent = hardCount ? '★ Ôn từ khó (' + hardCount + ')' : '★ Chưa có từ khó';
+    els.btnVocabContinue.textContent = learned > 0 ? 'Học tiếp: ' + current.title : 'Bắt đầu học: ' + current.title;
+    els.btnVocabContinue.dataset.lessonId = current.id;
+    els.btnVocabReview.disabled = hardCount === 0;
+    els.btnVocabReview.textContent = hardCount ? '★ Ôn từ khó (' + hardCount + ')' : '★ Chưa có từ khó';
 
     const items = state.lessons.map(function (lesson) {
       const li = document.createElement('li');
@@ -435,8 +584,6 @@
 
   function speakText(text, activeBtn, secondaryBtn, feedbackTarget) {
     window.AppSpeech.stopListening();
-    els.btnSpeak.classList.remove('is-active');
-    els.btnSpeakLabel.textContent = 'Nói';
 
     const result = window.AppSpeech.speakWord(text, {
       slow: state.progress.settings.slowMode,
@@ -479,61 +626,6 @@
     state.progress = window.AppStorage.markWordLearned(state.progress, word.id);
     els.cardLearnedBadge.textContent = '✓ Đã học';
     els.cardLearnedBadge.classList.add('is-learned');
-  }
-
-  function showSelfPracticeFallback(word, prefixMessage) {
-    const message = prefixMessage + ' Em hãy nhìn phiên âm ' + (word.phonetic || '') +
-      ' và đọc to từ "' + word.word + '" 2 lần nhé!';
-    showFeedback(els.speechFeedback, 'info', message, {
-      label: 'Mình đã đọc xong',
-      onClick: function () {
-        markCurrentWordLearnedUI();
-        showFeedback(els.speechFeedback, 'success', '✓ Tuyệt vời! Từ "' + word.word + '" đã được đánh dấu là đã học.');
-      }
-    });
-  }
-
-  function handleSpeak() {
-    const word = getDeckWord();
-    if (!word) return;
-
-    if (window.AppSpeech.isListening()) {
-      window.AppSpeech.stopListening();
-      els.btnSpeak.classList.remove('is-active');
-      els.btnSpeakLabel.textContent = 'Nói';
-      return;
-    }
-
-    window.AppSpeech.startListening(word.word, {
-      onUnsupported: function () {
-        showSelfPracticeFallback(word, 'Trình duyệt này chưa hỗ trợ nhận diện giọng nói.');
-      },
-      onStart: function () {
-        els.btnSpeak.classList.add('is-active');
-        els.btnSpeakLabel.textContent = 'Dừng';
-        showFeedback(els.speechFeedback, 'info', 'Đang nghe... Em hãy đọc to từ "' + word.word + '" nhé.');
-      },
-      onResult: function (evaluation) {
-        if (evaluation.matched) {
-          markCurrentWordLearnedUI();
-          showFeedback(els.speechFeedback, 'success', '✓ Phát âm rất tốt! Em vừa đọc: "' + evaluation.spoken + '".');
-        } else {
-          showFeedback(els.speechFeedback, 'info', 'Em vừa đọc: "' + (evaluation.spoken || '...') +
-            '". Thử nghe lại và đọc chậm từ "' + word.word + '" (' + (word.phonetic || '') + ') nhé!');
-        }
-      },
-      onError: function (message, errorCode) {
-        if (errorCode === 'not-allowed' || errorCode === 'audio-capture') {
-          showSelfPracticeFallback(word, message);
-        } else if (message) {
-          showFeedback(els.speechFeedback, 'info', message);
-        }
-      },
-      onEnd: function () {
-        els.btnSpeak.classList.remove('is-active');
-        els.btnSpeakLabel.textContent = 'Nói';
-      }
-    });
   }
 
   function handleNextCard() {
@@ -953,7 +1045,8 @@
     }
   }
 
-  /* ---------- Tổng kết ---------- */
+
+  /* ---------- Tổng kết từ vựng ---------- */
 
   function renderSummary() {
     const deck = state.deck;
@@ -1019,11 +1112,483 @@
         });
         const note = document.createElement('li');
         note.className = 'review-note';
-        note.textContent = 'Các từ sai đã được thêm vào mục "Ôn từ khó" ở trang chủ.';
+        note.textContent = 'Các từ sai đã được thêm vào mục "Ôn từ khó" trong phần Từ vựng.';
         list.appendChild(note);
       }
     } else {
       els.summaryReview.hidden = true;
+    }
+  }
+
+  /* ---------- Ngữ pháp: Danh sách ---------- */
+
+  function renderGrammarList() {
+    const all = state.grammar.lessons;
+    const done = all.filter(function (l) {
+      return state.progress.grammarCompleted.includes(l.id);
+    }).length;
+    els.grammarOverallCount.textContent = done + ' / ' + all.length + ' bài đã xong';
+    els.grammarOverallProgress.max = Math.max(all.length, 1);
+    els.grammarOverallProgress.value = done;
+
+    const foundationDone = all.filter(function (l) {
+      return l.group === 'foundation' && state.progress.grammarCompleted.includes(l.id);
+    }).length;
+    const unitDone = done - foundationDone;
+    els.grammarOverallExtra.textContent = 'Nền tảng: ' + foundationDone + ' / 12 bài · Unit 1–12: ' + unitDone + ' / 12 bài';
+
+    const nextUndone = all.find(function (l) { return !state.progress.grammarCompleted.includes(l.id); });
+    const current = findGrammarLesson(state.progress.currentGrammarId) || nextUndone || all[0];
+    els.btnGrammarContinue.textContent = done > 0 ? 'Học tiếp: ' + current.badge + ' · ' + current.title : 'Bắt đầu: ' + current.badge + ' · ' + current.title;
+    els.btnGrammarContinue.dataset.lessonId = current.id;
+
+    const sections = state.grammar.groups.map(function (group) {
+      const sec = document.createElement('section');
+      sec.className = 'grammar-group-section';
+
+      const head = document.createElement('div');
+      head.className = 'grammar-group-header';
+      const h2 = document.createElement('h2');
+      h2.className = 'home-subheading';
+      h2.textContent = group.title;
+      const sub = document.createElement('p');
+      sub.className = 'grammar-group-sub';
+      sub.textContent = group.subtitle;
+      head.append(h2, sub);
+
+      const ul = document.createElement('ul');
+      ul.className = 'grammar-list';
+      ul.setAttribute('role', 'list');
+
+      const groupLessons = all.filter(function (l) { return l.group === group.id; });
+      groupLessons.forEach(function (lesson) {
+        const li = document.createElement('li');
+        li.className = 'grammar-tile' + (lesson.id === current.id ? ' is-current' : '');
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'grammar-tile-btn';
+        btn.dataset.grammarId = lesson.id;
+
+        const top = document.createElement('span');
+        top.className = 'grammar-tile-top';
+        const badge = document.createElement('span');
+        badge.className = 'grammar-badge';
+        badge.textContent = lesson.badge;
+
+        const isDone = state.progress.grammarCompleted.includes(lesson.id);
+        const status = document.createElement('span');
+        status.className = 'status-badge' + (isDone ? ' is-learned' : '');
+        status.textContent = isDone ? '✓ Đã xong' : 'Chưa học';
+        top.append(badge, status);
+
+        const title = document.createElement('span');
+        title.className = 'grammar-tile-title';
+        title.textContent = lesson.title;
+
+        const desc = document.createElement('span');
+        desc.className = 'grammar-tile-sub';
+        desc.textContent = lesson.subtitle;
+
+        const score = state.progress.grammarScores[lesson.id];
+        const scoreEl = document.createElement('span');
+        scoreEl.className = 'grammar-tile-score';
+        scoreEl.textContent = score ? 'Điểm cao nhất: ' + score.score + ' / ' + score.total : lesson.exercises.length + ' câu bài tập';
+
+        btn.append(top, title, desc, scoreEl);
+        li.appendChild(btn);
+        ul.appendChild(li);
+      });
+
+      sec.append(head, ul);
+      return sec;
+    });
+
+    els.grammarGroupsContainer.replaceChildren.apply(els.grammarGroupsContainer, sections);
+  }
+
+  /* ---------- Ngữ pháp: Lý thuyết bài học ---------- */
+
+  function renderGrammarLesson() {
+    const lesson = state.grammarLesson;
+    if (!lesson) return;
+    const isDone = state.progress.grammarCompleted.includes(lesson.id);
+    const saved = state.progress.grammarScores[lesson.id];
+
+    els.grammarLessonBadge.textContent = lesson.badge;
+    els.grammarLessonStatus.className = 'status-badge' + (isDone ? ' is-learned' : '');
+    els.grammarLessonStatus.textContent = saved
+      ? '✓ Cao nhất: ' + saved.score + ' / ' + saved.total
+      : 'Chưa làm bài tập';
+
+    els.grammarLessonTitle.textContent = lesson.title;
+    els.grammarLessonSubtitle.textContent = lesson.subtitle;
+    els.grammarLessonSummary.textContent = lesson.summary;
+
+    const formulaNodes = lesson.formulas.map(function (f) {
+      const wrap = document.createElement('div');
+      wrap.className = 'formula-item';
+      const dt = document.createElement('dt');
+      dt.textContent = f.label;
+      const dd = document.createElement('dd');
+      dd.textContent = f.formula;
+      wrap.append(dt, dd);
+      return wrap;
+    });
+    els.grammarFormulaList.replaceChildren.apply(els.grammarFormulaList, formulaNodes);
+
+    const exampleNodes = lesson.examples.map(function (ex) {
+      const li = document.createElement('li');
+      li.className = 'grammar-example-item';
+
+      const textWrap = document.createElement('div');
+      textWrap.className = 'grammar-example-text';
+      const en = document.createElement('p');
+      en.className = 'grammar-example-en';
+      en.lang = 'en';
+      en.textContent = ex.en;
+      const vi = document.createElement('p');
+      vi.className = 'grammar-example-vi';
+      vi.textContent = ex.vi;
+      textWrap.append(en, vi);
+
+      const speakBtn = document.createElement('button');
+      speakBtn.type = 'button';
+      speakBtn.className = 'speaker-btn speaker-btn--small';
+      speakBtn.setAttribute('aria-label', 'Nghe ví dụ: ' + ex.en);
+      speakBtn.textContent = '🔊';
+      speakBtn.addEventListener('click', function () {
+        speakText(ex.en, speakBtn, null, null);
+      });
+
+      li.append(textWrap, speakBtn);
+      return li;
+    });
+    els.grammarExampleList.replaceChildren.apply(els.grammarExampleList, exampleNodes);
+
+    els.grammarMistakeWrong.textContent = lesson.commonMistake.wrong;
+    els.grammarMistakeRight.textContent = lesson.commonMistake.right;
+    els.grammarMistakeNote.textContent = lesson.commonMistake.note;
+
+    els.btnStartGrammarPractice.textContent = 'Làm bài tập thực hành (' + lesson.exercises.length + ' câu)';
+
+    const idx = getGrammarIndex(lesson.id);
+    const prev = state.grammar.lessons[idx - 1];
+    const next = state.grammar.lessons[idx + 1];
+    els.btnGrammarPrev.disabled = !prev;
+    els.btnGrammarPrev.dataset.lessonId = prev ? prev.id : '';
+    els.btnGrammarNext.disabled = !next;
+    els.btnGrammarNext.dataset.lessonId = next ? next.id : '';
+  }
+
+  /* ---------- Ngữ pháp: Luyện tập 4 dạng ---------- */
+
+  function shuffleNonIdentical(tokens) {
+    if (tokens.length <= 1) return tokens.slice();
+    const original = tokens.join(' ');
+    for (let attempt = 0; attempt < 10; attempt += 1) {
+      const candidate = shuffleArray(tokens);
+      if (candidate.join(' ') !== original) return candidate;
+    }
+    return tokens.slice().reverse();
+  }
+
+  function startGrammarPractice(lesson) {
+    state.grammarPractice = {
+      lessonId: lesson.id,
+      lesson: lesson,
+      questions: lesson.exercises.slice(),
+      currentIndex: 0,
+      score: 0,
+      answered: false,
+      finished: false,
+      wrong: [],
+      reorderBank: [],
+      reorderSelected: []
+    };
+    showView('grammar-practice', { focus: true });
+  }
+
+  function renderHighlightedSentence(container, sentence) {
+    container.replaceChildren();
+    const regex = /\[([^\]]+)\]/g;
+    let lastIndex = 0;
+    let match;
+    while ((match = regex.exec(sentence)) !== null) {
+      if (match.index > lastIndex) {
+        container.appendChild(document.createTextNode(sentence.slice(lastIndex, match.index)));
+      }
+      const mark = document.createElement('mark');
+      mark.className = 'err-mark';
+      mark.textContent = match[1];
+      container.appendChild(mark);
+      lastIndex = regex.lastIndex;
+    }
+    if (lastIndex < sentence.length) {
+      container.appendChild(document.createTextNode(sentence.slice(lastIndex)));
+    }
+  }
+
+  function renderGrammarQuestion() {
+    const gp = state.grammarPractice;
+    if (!gp) return;
+    const q = gp.questions[gp.currentIndex];
+    const total = gp.questions.length;
+    gp.answered = false;
+
+    els.gpCounter.textContent = 'Câu ' + (gp.currentIndex + 1) + ' / ' + total;
+    updateProgressBar(gp.currentIndex + 1, total);
+    els.gpTypeBadge.textContent = GRAMMAR_TYPE_LABEL[q.type] || 'Bài tập';
+    els.gpPrompt.textContent = q.prompt;
+
+    clearFeedback(els.gpFeedback);
+    els.btnGpNext.hidden = true;
+    els.gpSentence.hidden = true;
+    els.gpOptions.hidden = true;
+    els.gpFillForm.hidden = true;
+    els.gpReorder.hidden = true;
+
+    if (q.type === 'mcq' || q.type === 'error') {
+      if (q.type === 'error' && q.sentence) {
+        renderHighlightedSentence(els.gpSentence, q.sentence);
+        els.gpSentence.hidden = false;
+      }
+      const letters = ['A', 'B', 'C', 'D'];
+      const buttons = q.options.map(function (opt, idx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-option-btn quiz-option-btn--row';
+        btn.dataset.index = String(idx);
+        const letter = document.createElement('span');
+        letter.className = 'gp-option-letter';
+        letter.textContent = letters[idx] || '';
+        const txt = document.createElement('span');
+        txt.lang = 'en';
+        txt.textContent = opt;
+        btn.append(letter, txt);
+        btn.addEventListener('click', function () {
+          handleGrammarChoice(q, idx, btn);
+        });
+        return btn;
+      });
+      els.gpOptions.replaceChildren.apply(els.gpOptions, buttons);
+      els.gpOptions.hidden = false;
+    } else if (q.type === 'fill') {
+      els.gpFillInput.value = '';
+      els.gpFillInput.disabled = false;
+      els.btnGpFillCheck.disabled = false;
+      els.gpFillForm.hidden = false;
+      window.setTimeout(function () { els.gpFillInput.focus({ preventScroll: true }); }, 60);
+    } else if (q.type === 'reorder') {
+      gp.reorderBank = shuffleNonIdentical(q.tokens).map(function (word, idx) {
+        return { id: idx, word: word, used: false };
+      });
+      gp.reorderSelected = [];
+      els.btnGpReorderClear.disabled = false;
+      els.gpReorder.hidden = false;
+      renderReorderChips();
+    }
+  }
+
+  function finishGrammarQuestion(isCorrect, userAnswer, correctAnswer, q) {
+    const gp = state.grammarPractice;
+    gp.answered = true;
+    if (isCorrect) {
+      gp.score += 1;
+      showFeedback(els.gpFeedback, 'success', 'Chính xác! ' + q.explain);
+    } else {
+      gp.wrong.push({
+        index: gp.currentIndex + 1,
+        type: GRAMMAR_TYPE_LABEL[q.type] || q.type,
+        prompt: q.type === 'error' && q.sentence ? q.sentence.replace(/[\[\]]/g, '') : q.prompt,
+        yourAnswer: userAnswer,
+        correctAnswer: correctAnswer,
+        explain: q.explain
+      });
+      showFeedback(els.gpFeedback, 'error', 'Chưa đúng. Đáp án: ' + correctAnswer + '. ' + q.explain);
+    }
+    els.btnGpNext.textContent = gp.currentIndex < gp.questions.length - 1 ? 'Câu tiếp theo' : 'Xem kết quả';
+    els.btnGpNext.hidden = false;
+  }
+
+  function handleGrammarChoice(q, chosenIdx, clickedBtn) {
+    const gp = state.grammarPractice;
+    if (!gp || gp.answered) return;
+    const isCorrect = chosenIdx === q.answer;
+    Array.from(els.gpOptions.querySelectorAll('button')).forEach(function (btn, idx) {
+      btn.disabled = true;
+      if (idx === q.answer) btn.classList.add('is-correct');
+    });
+    if (!isCorrect) clickedBtn.classList.add('is-wrong');
+    finishGrammarQuestion(isCorrect, q.options[chosenIdx], q.options[q.answer], q);
+  }
+
+  function handleGrammarFillSubmit(e) {
+    e.preventDefault();
+    const gp = state.grammarPractice;
+    if (!gp || gp.answered) return;
+    const q = gp.questions[gp.currentIndex];
+    const raw = els.gpFillInput.value.trim();
+    if (!raw) {
+      els.gpFillInput.focus();
+      return;
+    }
+    const norm = normalizeGrammarAnswer(raw);
+    const isCorrect = q.answers.some(function (ans) {
+      return normalizeGrammarAnswer(ans) === norm;
+    });
+    els.gpFillInput.disabled = true;
+    els.btnGpFillCheck.disabled = true;
+    finishGrammarQuestion(isCorrect, raw, q.answers[0], q);
+  }
+
+  function renderReorderChips() {
+    const gp = state.grammarPractice;
+    if (!gp) return;
+    const ansNodes = gp.reorderSelected.map(function (item, pos) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'word-chip word-chip--placed';
+      btn.lang = 'en';
+      btn.textContent = item.word;
+      btn.disabled = gp.answered;
+      btn.addEventListener('click', function () {
+        if (gp.answered) return;
+        gp.reorderSelected.splice(pos, 1);
+        const bankItem = gp.reorderBank.find(function (b) { return b.id === item.id; });
+        if (bankItem) bankItem.used = false;
+        renderReorderChips();
+      });
+      return btn;
+    });
+    els.gpReorderAnswer.replaceChildren.apply(els.gpReorderAnswer, ansNodes);
+
+    const bankNodes = gp.reorderBank.map(function (item) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'word-chip' + (item.used ? ' is-used' : '');
+      btn.lang = 'en';
+      btn.textContent = item.word;
+      btn.disabled = item.used || gp.answered;
+      btn.addEventListener('click', function () {
+        if (gp.answered || item.used) return;
+        item.used = true;
+        gp.reorderSelected.push(item);
+        renderReorderChips();
+      });
+      return btn;
+    });
+    els.gpReorderBank.replaceChildren.apply(els.gpReorderBank, bankNodes);
+
+    els.btnGpReorderCheck.disabled = gp.answered || gp.reorderSelected.length !== gp.reorderBank.length;
+    els.btnGpReorderClear.disabled = gp.answered || gp.reorderSelected.length === 0;
+  }
+
+  function handleGrammarReorderClear() {
+    const gp = state.grammarPractice;
+    if (!gp || gp.answered) return;
+    gp.reorderSelected = [];
+    gp.reorderBank.forEach(function (b) { b.used = false; });
+    renderReorderChips();
+  }
+
+  function handleGrammarReorderCheck() {
+    const gp = state.grammarPractice;
+    if (!gp || gp.answered) return;
+    const q = gp.questions[gp.currentIndex];
+    const userSentence = gp.reorderSelected.map(function (x) { return x.word; }).join(' ');
+    const targetSentence = q.tokens.join(' ');
+    const isCorrect = normalizeGrammarAnswer(userSentence) === normalizeGrammarAnswer(targetSentence);
+    gp.answered = true;
+    renderReorderChips();
+    finishGrammarQuestion(isCorrect, userSentence, targetSentence, q);
+  }
+
+  function handleGrammarNext() {
+    const gp = state.grammarPractice;
+    if (!gp) return;
+    if (gp.currentIndex < gp.questions.length - 1) {
+      gp.currentIndex += 1;
+      renderGrammarQuestion();
+    } else {
+      gp.finished = true;
+      const lesson = gp.lesson;
+      state.progress = window.AppStorage.saveGrammarResult(
+        state.progress,
+        lesson.id,
+        gp.score,
+        gp.questions.length,
+        gp.wrong
+      );
+      if (window.AppTracking && window.AppTracking.isEnabled()) {
+        window.AppTracking.track('grammar_complete', {
+          lessonId: lesson.id,
+          unitId: lesson.id,
+          title: lesson.title,
+          lessonTitle: lesson.title,
+          group: lesson.group,
+          score: gp.score,
+          total: gp.questions.length,
+          wrongQuestions: gp.wrong.map(function (w) { return 'Câu ' + w.index + ' (' + w.type + ')'; }),
+          completedGrammar: state.progress.grammarCompleted.length,
+          totalLearned: state.progress.learnedWords.length,
+          completedLessons: state.progress.completedLessons.length,
+          hardWordsCount: state.progress.hardWords.length
+        });
+      }
+      go('grammar-summary', lesson.id, true);
+    }
+  }
+
+  /* ---------- Ngữ pháp: Tổng kết ---------- */
+
+  function renderGrammarSummary() {
+    const lesson = state.grammarLesson;
+    if (!lesson) return;
+    const last = state.progress.lastGrammar && state.progress.lastGrammar.lessonId === lesson.id
+      ? state.progress.lastGrammar
+      : null;
+    const best = state.progress.grammarScores[lesson.id];
+    const scoreObj = last || best || { score: 0, total: lesson.exercises.length };
+    const pct = Math.round((scoreObj.score / Math.max(scoreObj.total, 1)) * 100);
+
+    els.gsSubtitle.textContent = lesson.badge + ': ' + lesson.title + ' (' + pct + '%)';
+    els.gsScore.textContent = scoreObj.score + ' / ' + scoreObj.total;
+    els.gsBest.textContent = best ? best.score + ' / ' + best.total : scoreObj.score + ' / ' + scoreObj.total;
+
+    const idx = getGrammarIndex(lesson.id);
+    const next = state.grammar.lessons[idx + 1];
+    els.btnGsNext.hidden = !next;
+    els.btnGsNext.dataset.lessonId = next ? next.id : '';
+
+    const list = els.gsReviewList;
+    list.replaceChildren();
+    if (last) {
+      els.gsReview.hidden = false;
+      if (!last.wrong.length) {
+        const li = document.createElement('li');
+        li.className = 'review-empty';
+        li.textContent = '🎉 Em làm đúng hết tất cả các câu! Tuyệt vời!';
+        list.appendChild(li);
+      } else {
+        last.wrong.forEach(function (item) {
+          const li = document.createElement('li');
+          li.className = 'review-item';
+          const qText = document.createElement('p');
+          qText.className = 'review-word';
+          qText.textContent = 'Câu ' + item.index + ' (' + item.type + '): ' + item.prompt;
+          const ans = document.createElement('p');
+          ans.className = 'review-meaning';
+          ans.textContent = 'Đáp án đúng: ' + item.correctAnswer;
+          const yours = document.createElement('p');
+          yours.className = 'review-detail';
+          yours.textContent = 'Em trả lời: ' + item.yourAnswer + ' · ' + item.explain;
+          li.append(qText, ans, yours);
+          list.appendChild(li);
+        });
+      }
+    } else {
+      els.gsReview.hidden = true;
     }
   }
 
@@ -1032,6 +1597,7 @@
   function doReset() {
     state.progress = window.AppStorage.resetProgress();
     state.quiz = null;
+    state.grammarPractice = null;
     go('home', null, true);
   }
 
@@ -1052,16 +1618,35 @@
 
   /* ---------- Sự kiện ---------- */
 
-  function bindEvents() {
-    els.btnNavToggle.addEventListener('click', function () {
+  function handleHeaderBack() {
+    if (state.view === 'vocab' || state.view === 'grammar-list') {
       go('home');
-    });
+    } else if (state.view === 'flashcard' || state.view === 'summary') {
+      go('vocab');
+    } else if (state.view === 'quiz') {
+      go(state.deck ? 'flashcard' : 'vocab', state.deck ? state.deck.id : null);
+    } else if (state.view === 'grammar-lesson' || state.view === 'grammar-summary') {
+      go('grammar-list');
+    } else if (state.view === 'grammar-practice') {
+      go('grammar-lesson', state.grammarLesson ? state.grammarLesson.id : null);
+    } else {
+      go('home');
+    }
+  }
 
-    els.btnHomeContinue.addEventListener('click', function () {
-      const id = els.btnHomeContinue.dataset.lessonId || state.lessons[0].id;
+  function bindEvents() {
+    els.btnNavToggle.addEventListener('click', handleHeaderBack);
+
+    // Trang chủ 2 mục
+    els.btnOpenGrammar.addEventListener('click', function () { go('grammar-list'); });
+    els.btnOpenVocab.addEventListener('click', function () { go('vocab'); });
+
+    // Danh sách từ vựng
+    els.btnVocabContinue.addEventListener('click', function () {
+      const id = els.btnVocabContinue.dataset.lessonId || state.lessons[0].id;
       go('flashcard', id);
     });
-    els.btnHomeReview.addEventListener('click', function () {
+    els.btnVocabReview.addEventListener('click', function () {
       state.progress = window.AppStorage.setPosition(state.progress, REVIEW_ID, 0);
       go('flashcard', REVIEW_ID);
     });
@@ -1073,6 +1658,7 @@
       go('flashcard', id);
     });
 
+    // Thẻ từ vựng
     els.btnSlowMode.addEventListener('click', function () {
       state.progress = window.AppStorage.saveSettings(state.progress, { slowMode: !state.progress.settings.slowMode });
       applySlowModeUI();
@@ -1104,7 +1690,6 @@
     els.btnCardSpeaker.addEventListener('click', handleListen);
     els.btnListen.addEventListener('click', handleListen);
     els.btnExampleSpeaker.addEventListener('click', handleListenExample);
-    els.btnSpeak.addEventListener('click', handleSpeak);
     els.btnNext.addEventListener('click', handleNextCard);
     els.btnPrev.addEventListener('click', handlePrevCard);
     els.btnStartQuizInline.addEventListener('click', function () {
@@ -1112,6 +1697,7 @@
       go('quiz', state.deck.id);
     });
 
+    // Kiểm tra từ vựng
     els.btnQuizSpeaker.addEventListener('click', function () {
       if (!state.quiz) return;
       const q = state.quiz.questions[state.quiz.currentIndex];
@@ -1125,9 +1711,9 @@
     els.quizTypeForm.addEventListener('submit', handleTypeSubmit);
     els.btnQuizNext.addEventListener('click', handleQuizNext);
 
+    // Tổng kết từ vựng
     els.btnSummaryQuiz.addEventListener('click', function () {
       state.quiz = null;
-      // Thay thế mục tổng kết trong lịch sử để nút Back không quay lại tổng kết cũ.
       go('quiz', state.deck.id, true);
     });
     els.btnSummaryNextLesson.addEventListener('click', function () {
@@ -1141,7 +1727,52 @@
       go('flashcard', state.deck.id);
     });
     els.btnSummaryHome.addEventListener('click', function () {
-      go('home');
+      go('vocab');
+    });
+
+    // Ngữ pháp
+    els.btnGrammarContinue.addEventListener('click', function () {
+      const id = els.btnGrammarContinue.dataset.lessonId || state.grammar.lessons[0].id;
+      go('grammar-lesson', id);
+    });
+    els.grammarGroupsContainer.addEventListener('click', function (e) {
+      const btn = e.target.closest('.grammar-tile-btn');
+      if (!btn) return;
+      go('grammar-lesson', btn.dataset.grammarId);
+    });
+    els.btnStartGrammarPractice.addEventListener('click', function () {
+      if (!state.grammarLesson) return;
+      state.grammarPractice = null;
+      go('grammar-practice', state.grammarLesson.id);
+    });
+    els.btnGrammarPrev.addEventListener('click', function () {
+      const id = els.btnGrammarPrev.dataset.lessonId;
+      if (id) go('grammar-lesson', id);
+    });
+    els.btnGrammarNext.addEventListener('click', function () {
+      const id = els.btnGrammarNext.dataset.lessonId;
+      if (id) go('grammar-lesson', id);
+    });
+
+    els.gpFillForm.addEventListener('submit', handleGrammarFillSubmit);
+    els.btnGpReorderClear.addEventListener('click', handleGrammarReorderClear);
+    els.btnGpReorderCheck.addEventListener('click', handleGrammarReorderCheck);
+    els.btnGpNext.addEventListener('click', handleGrammarNext);
+
+    els.btnGsRetry.addEventListener('click', function () {
+      if (!state.grammarLesson) return;
+      state.grammarPractice = null;
+      go('grammar-practice', state.grammarLesson.id, true);
+    });
+    els.btnGsNext.addEventListener('click', function () {
+      const id = els.btnGsNext.dataset.lessonId;
+      if (id) go('grammar-lesson', id);
+    });
+    els.btnGsTheory.addEventListener('click', function () {
+      if (state.grammarLesson) go('grammar-lesson', state.grammarLesson.id);
+    });
+    els.btnGsList.addEventListener('click', function () {
+      go('grammar-list');
     });
 
     const skip = $('skip-link');
@@ -1188,7 +1819,6 @@
     window.addEventListener('offline', function () { showToast('Đang offline. Em vẫn học được với dữ liệu đã lưu.'); });
   }
 
-
   /* ---------- Tên học sinh + theo dõi tiến độ ---------- */
 
   function uniqueWrongWords(wrong) {
@@ -1216,6 +1846,7 @@
       lessonWordCount: words.length,
       totalLearned: state.progress.learnedWords.length,
       completedLessons: state.progress.completedLessons.length,
+      completedGrammar: state.progress.grammarCompleted.length,
       hardWordsCount: state.progress.hardWords.length
     }, extra || {});
     window.AppTracking.track(event, data);
@@ -1283,6 +1914,7 @@
           window.AppTracking.trackAppOpen({
             totalLearned: state.progress.learnedWords.length,
             completedLessons: state.progress.completedLessons.length,
+            completedGrammar: state.progress.grammarCompleted.length,
             hardWordsCount: state.progress.hardWords.length
           });
         }
@@ -1292,7 +1924,6 @@
     if (changeBtn) changeBtn.addEventListener('click', function () { openNameDialog(true); });
     if (dialog) {
       dialog.addEventListener('cancel', function (event) {
-        // Lần đầu phải nhập tên; khi đổi tên thì được hủy.
         if (dialog.dataset.changing !== 'yes') event.preventDefault();
       });
     }
@@ -1303,6 +1934,7 @@
       window.AppTracking.trackAppOpen({
         totalLearned: state.progress.learnedWords.length,
         completedLessons: state.progress.completedLessons.length,
+        completedGrammar: state.progress.grammarCompleted.length,
         hardWordsCount: state.progress.hardWords.length
       });
     }
@@ -1312,13 +1944,21 @@
     cacheElements();
     state.progress = window.AppStorage.loadProgress();
     try {
-      state.lessons = await window.AppData.loadLessons();
+      const results = await Promise.all([
+        window.AppData.loadLessons(),
+        window.AppData.loadGrammar()
+      ]);
+      state.lessons = results[0];
+      state.grammar = results[1];
     } catch (_error) {
       showView('error');
       return;
     }
     if (!findLesson(state.progress.currentLessonId)) {
       state.progress = window.AppStorage.saveProgress(Object.assign({}, state.progress, { currentLessonId: state.lessons[0].id }));
+    }
+    if (!findGrammarLesson(state.progress.currentGrammarId)) {
+      state.progress = window.AppStorage.saveProgress(Object.assign({}, state.progress, { currentGrammarId: state.grammar.lessons[0].id }));
     }
     bindEvents();
     setupPwa();

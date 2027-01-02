@@ -1,85 +1,31 @@
-# Web học từ vựng Tiếng Anh 9 (Global Success)
+# Tiếng Anh 9 · Global Success (Ngữ pháp & Từ vựng)
 
-Web app học từ vựng tiếng Anh lớp 9, thiết kế ưu tiên điện thoại (mobile-first). Viết bằng HTML, CSS và JavaScript thuần, không dùng thư viện ngoài, không cần bước build.
+Ứng dụng web tĩnh (HTML/CSS/JS thuần, không cần bước build) giúp học sinh lớp 9 lấy lại gốc ngữ pháp và học từ vựng bám sát chương trình **Tiếng Anh 9 Global Success**. Ưu tiên hiển thị mượt trên điện thoại và hỗ trợ học offline (PWA).
 
-## Tính năng
+## Nội dung & Tính năng
 
-- **Trang chủ**: giới thiệu, tiến độ toàn bộ, lưới 10 bài học kèm ảnh bìa, nút học tiếp và ôn từ khó.
-- **Thẻ từ vựng**: ảnh thật, từ, phiên âm IPA, nghĩa tiếng Việt, câu ví dụ.
-  - Nghe từ và nghe câu ví dụ (Web Speech API), chế độ **Đọc chậm** (được ghi nhớ).
-  - Luyện nói bằng nhận diện giọng nói; nếu trình duyệt không hỗ trợ hoặc không cho dùng micro thì chuyển sang tự luyện.
-  - **Ẩn nghĩa để tự nhớ** (chạm để xem nghĩa), đánh dấu **Từ khó**.
-  - Chuyển thẻ bằng nút, vuốt trái/phải hoặc phím mũi tên ← →.
-- **Kiểm tra** với 6 dạng bài, hỏi hết các từ trong bài (không giới hạn 4 câu):
-  1. Chọn nghĩa (Anh → Việt)
-  2. Nghe và chọn
-  3. Nhìn ảnh chọn từ
-  4. Việt → Anh
-  5. Gõ từ
-  6. Ghép từ với nghĩa
-  - Sau bài kiểm tra, màn tổng kết liệt kê các câu sai để xem lại; từ sai được tự thêm vào **Ôn từ khó**.
-- **Ôn từ khó**: học lại các từ đã đánh dấu hoặc trả lời sai.
-- **Điều hướng bằng hash** (`#/`, `#/hoc/...`, `#/kiem-tra/...`, `#/tong-ket/...`) nên nút Back của trình duyệt hoạt động.
-- **Lưu tiến độ** trên thiết bị bằng localStorage (không cần đăng nhập hay backend).
-- **PWA**: cài được lên màn hình chính và học offline nhờ service worker lưu sẵn toàn bộ trang, dữ liệu và ảnh.
+- **Trang chủ tối giản**: chọn nhanh giữa 2 phần **Ngữ pháp** và **Từ vựng**, kèm tiến độ tổng quan.
+- **Ngữ pháp (24 bài · 192 câu bài tập)**:
+  - *Nền tảng (Lấy lại gốc)*: 12 bài cơ bản từ con số 0 (to be, đại từ/sở hữu, các thì cơ bản, câu hỏi, so sánh, động từ khuyết thiếu, bị động, giới từ in/on/at).
+  - *Theo Unit 1–12 Global Success*: 12 chủ điểm bám sát từng Unit trong SGK.
+  - Mỗi bài gồm: giải thích ngắn gọn bằng tiếng Việt, khung công thức, 4 câu ví dụ có nút nghe phát âm (TTS), mẹo "Lỗi hay gặp", và 8 câu thực hành 4 dạng (trắc nghiệm, điền từ, sắp xếp câu bằng chip, tìm lỗi sai) có chấm điểm ngay và xem lại câu sai.
+- **Từ vựng (12 chủ đề · 96 từ · 108 ảnh thật WebP)**:
+  - Bám sát Unit 1–12 Global Success (bao gồm Unit 11: Electronic devices và Unit 12: Career choices).
+  - Thẻ từ vựng có ảnh thật từ Wikimedia Commons (ghi nguồn đầy đủ trong `CREDITS.md` và `credits.html`), phiên âm, ẩn/hiện nghĩa, câu ví dụ, nghe phát âm (bình thường & đọc chậm), đánh dấu từ khó, vuốt/phím mũi tên chuyển thẻ.
+  - 6 dạng bài kiểm tra: chọn nghĩa, Việt → Anh, nghe chọn từ, nhìn ảnh chọn từ, gõ từ, ghép từ với nghĩa.
+- **Học offline (PWA)**: Service Worker (`sw.js`, bộ nhớ đệm `ta9-v6`) lưu sẵn toàn bộ dữ liệu ngữ pháp, từ vựng và ảnh.
+- **Theo dõi tiến độ qua Google Sheets**: lưu tên học sinh cục bộ và gửi sự kiện học tập (`lesson_complete`, `quiz_complete`, `grammar_complete`) qua `js/tracking.js` tới Google Apps Script (`tools/google-apps-script/Code.gs`).
 
-## Nội dung
-
-10 bài theo chủ đề sách Tiếng Anh 9 Global Success, mỗi bài 8 từ (tổng 80 từ):
-
-| Bài | Chủ đề |
-|---|---|
-| Unit 1 | Local community |
-| Unit 2 | City life |
-| Unit 3 | Healthy living for teens |
-| Unit 4 | Remembering the past |
-| Unit 5 | Our experiences |
-| Unit 6 | Vietnamese lifestyle: Then and now |
-| Unit 7 | Natural wonders of the world |
-| Unit 8 | Tourism |
-| Unit 9 | World Englishes |
-| Unit 10 | Planet Earth |
-
-Dữ liệu nằm duy nhất trong `data/lessons.json`. Muốn thêm hoặc sửa từ thì chỉ cần sửa file này (và thêm ảnh vào `assets/images/`, rồi thêm đường dẫn ảnh vào danh sách trong `sw.js` và tăng `CACHE_VERSION`).
-
-## Cấu trúc
-
-```
-index.html              Trang chính (trang chủ, thẻ từ, kiểm tra, tổng kết)
-credits.html            Danh sách nguồn ảnh
-css/style.css           Giao diện
-js/data.js              Tải data/lessons.json
-js/storage.js           Lưu tiến độ, từ khó, cài đặt (localStorage)
-js/speech.js            Phát âm và nhận diện giọng nói
-js/app.js               Điều hướng và logic các màn hình
-data/lessons.json       Dữ liệu bài học
-assets/images/          Ảnh WebP 640×400
-assets/icons/           Icon PWA, favicon, ảnh OG
-sw.js                   Service worker (offline)
-manifest.webmanifest    Manifest PWA
-netlify.toml            Cấu hình Netlify
-CREDITS.md              Nguồn ảnh và giấy phép
-```
-
-## Chạy thử trên máy
-
-Cần chạy qua HTTP (không mở trực tiếp file) để tải được dữ liệu và service worker:
+## Chạy cục bộ
 
 ```bash
-python -m http.server 8000
+python3 -m http.server 8000
 ```
 
-Sau đó mở http://localhost:8000.
+Mở `http://localhost:8000`.
 
 ## Deploy lên Netlify
 
-1. Vào Netlify → **Add new site** → **Import an existing project** → chọn GitHub → repo `slyvie2702/web_hoc_tieng_anh`.
-2. **Build command**: để trống.
-3. **Publish directory**: `.` (đã khai báo trong `netlify.toml`).
-4. Bấm **Deploy**. Mỗi lần push lên `main`, Netlify tự deploy lại.
-
-Không cần biến môi trường hay backend. Netlify dùng HTTPS nên micro và nhận diện giọng nói hoạt động được. Cách khác: kéo thả thư mục dự án vào Netlify Drop.
-
-## Nguồn ảnh
-
-Xem [CREDITS.md](CREDITS.md) hoặc trang `credits.html`.
+Repo có sẵn `netlify.toml`:
+- **Build command**: để trống
+- **Publish directory**: `.`

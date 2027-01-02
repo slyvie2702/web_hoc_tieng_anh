@@ -12,6 +12,10 @@
       hardWords: [],
       quizScores: {},
       lastQuiz: null,
+      currentGrammarId: null,
+      grammarCompleted: [],
+      grammarScores: {},
+      lastGrammar: null,
       settings: { slowMode: false, hideMeaning: false }
     };
   }
@@ -23,6 +27,19 @@
     return Array.from(new Set(value.filter(function (id) {
       return typeof id === 'string';
     })));
+  }
+
+  function normalizeScores(rawScores) {
+    const out = {};
+    if (rawScores && typeof rawScores === 'object' && !Array.isArray(rawScores)) {
+      Object.keys(rawScores).forEach(function (key) {
+        const s = rawScores[key];
+        if (s && typeof s.score === 'number' && typeof s.total === 'number') {
+          out[key] = { score: s.score, total: s.total };
+        }
+      });
+    }
+    return out;
   }
 
   function normalizeProgress(raw) {
@@ -45,18 +62,7 @@
       Number.isInteger(raw.currentWordIndex) &&
       raw.currentWordIndex >= 0
     ) {
-      // Tương thích dữ liệu phiên bản cũ (chỉ lưu vị trí của một bài).
       positions[raw.currentLessonId] = raw.currentWordIndex;
-    }
-
-    const quizScores = {};
-    if (raw.quizScores && typeof raw.quizScores === 'object' && !Array.isArray(raw.quizScores)) {
-      Object.keys(raw.quizScores).forEach(function (key) {
-        const s = raw.quizScores[key];
-        if (s && typeof s.score === 'number' && typeof s.total === 'number') {
-          quizScores[key] = { score: s.score, total: s.total };
-        }
-      });
     }
 
     let lastQuiz = null;
@@ -69,6 +75,16 @@
       };
     }
 
+    let lastGrammar = null;
+    if (raw.lastGrammar && typeof raw.lastGrammar === 'object' && typeof raw.lastGrammar.lessonId === 'string') {
+      lastGrammar = {
+        lessonId: raw.lastGrammar.lessonId,
+        score: Number(raw.lastGrammar.score) || 0,
+        total: Number(raw.lastGrammar.total) || 0,
+        wrong: Array.isArray(raw.lastGrammar.wrong) ? raw.lastGrammar.wrong : []
+      };
+    }
+
     const settings = raw.settings && typeof raw.settings === 'object' ? raw.settings : {};
 
     return {
@@ -78,8 +94,13 @@
       learnedWords: stringList(raw.learnedWords),
       completedLessons: stringList(raw.completedLessons),
       hardWords: stringList(raw.hardWords),
-      quizScores: quizScores,
+      quizScores: normalizeScores(raw.quizScores),
       lastQuiz: lastQuiz,
+      currentGrammarId:
+        typeof raw.currentGrammarId === 'string' && raw.currentGrammarId ? raw.currentGrammarId : null,
+      grammarCompleted: stringList(raw.grammarCompleted),
+      grammarScores: normalizeScores(raw.grammarScores),
+      lastGrammar: lastGrammar,
       settings: {
         slowMode: settings.slowMode === true,
         hideMeaning: settings.hideMeaning === true
@@ -114,23 +135,17 @@
   }
 
   function markWordLearned(state, wordId) {
-    if (!wordId) {
-      return state;
-    }
+    if (!wordId) return state;
     return saveProgress(Object.assign({}, state, { learnedWords: addUnique(state.learnedWords, wordId) }));
   }
 
   function markLessonCompleted(state, lessonId) {
-    if (!lessonId) {
-      return state;
-    }
+    if (!lessonId) return state;
     return saveProgress(Object.assign({}, state, { completedLessons: addUnique(state.completedLessons, lessonId) }));
   }
 
   function toggleHardWord(state, wordId) {
-    if (!wordId) {
-      return state;
-    }
+    if (!wordId) return state;
     const next = state.hardWords.includes(wordId)
       ? state.hardWords.filter(function (id) { return id !== wordId; })
       : state.hardWords.concat(wordId);
@@ -138,9 +153,7 @@
   }
 
   function addHardWord(state, wordId) {
-    if (!wordId || state.hardWords.includes(wordId)) {
-      return state;
-    }
+    if (!wordId || state.hardWords.includes(wordId)) return state;
     return saveProgress(Object.assign({}, state, { hardWords: state.hardWords.concat(wordId) }));
   }
 
@@ -148,6 +161,25 @@
     const positions = Object.assign({}, state.positions);
     positions[lessonId] = Math.max(0, index | 0);
     return saveProgress(Object.assign({}, state, { currentLessonId: lessonId, positions: positions }));
+  }
+
+  function setCurrentGrammar(state, lessonId) {
+    if (!lessonId) return state;
+    return saveProgress(Object.assign({}, state, { currentGrammarId: lessonId }));
+  }
+
+  function saveGrammarResult(state, lessonId, score, total, wrong) {
+    const prev = state.grammarScores[lessonId];
+    const nextScores = Object.assign({}, state.grammarScores);
+    if (!prev || score / Math.max(total, 1) >= prev.score / Math.max(prev.total, 1)) {
+      nextScores[lessonId] = { score: score, total: total };
+    }
+    return saveProgress(Object.assign({}, state, {
+      currentGrammarId: lessonId,
+      grammarCompleted: addUnique(state.grammarCompleted, lessonId),
+      grammarScores: nextScores,
+      lastGrammar: { lessonId: lessonId, score: score, total: total, wrong: wrong || [] }
+    }));
   }
 
   function saveSettings(state, patch) {
@@ -168,7 +200,6 @@
 
   function resetProgress() {
     const fresh = createDefaultProgress();
-    // Giữ lại cài đặt đọc chậm / ẩn nghĩa khi xóa tiến độ.
     const current = loadProgress();
     fresh.settings = current.settings;
     try {
@@ -188,6 +219,8 @@
     toggleHardWord: toggleHardWord,
     addHardWord: addHardWord,
     setPosition: setPosition,
+    setCurrentGrammar: setCurrentGrammar,
+    saveGrammarResult: saveGrammarResult,
     saveSettings: saveSettings,
     saveQuizResult: saveQuizResult,
     resetProgress: resetProgress

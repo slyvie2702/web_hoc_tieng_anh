@@ -1,0 +1,3364 @@
+{
+  "groups": [
+    {
+      "id": "foundation",
+      "title": "Nền tảng (Lấy lại gốc)",
+      "subtitle": "12 bài cơ bản từ đầu cho học sinh mất gốc"
+    },
+    {
+      "id": "global-success-9",
+      "title": "Ngữ pháp Tiếng Anh 9 (Unit 1–12)",
+      "subtitle": "12 chủ điểm bám sát SGK Global Success 9"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "f-01-to-be",
+      "group": "foundation",
+      "order": 1,
+      "badge": "Bài 1",
+      "title": "Động từ to be (am / is / are)",
+      "subtitle": "Nói ai đó là ai, ở đâu, như thế nào",
+      "summary": "Động từ to be (am, is, are) nghĩa là 'là, thì, ở'. Dùng để giới thiệu tên, tuổi, nghề nghiệp, miêu tả tính chất hoặc vị trí ở hiện tại.",
+      "formulas": [
+        {
+          "label": "Khẳng định (+)",
+          "formula": "I am · He / She / It / Số ít + is · You / We / They / Số nhiều + are"
+        },
+        {
+          "label": "Phủ định (-)",
+          "formula": "S + am not / isn't / aren't + ..."
+        },
+        {
+          "label": "Câu hỏi (?)",
+          "formula": "Am / Is / Are + S + ...?"
+        }
+      ],
+      "examples": [
+        {
+          "en": "I am a grade 9 student.",
+          "vi": "Em là học sinh lớp 9."
+        },
+        {
+          "en": "My school is very big.",
+          "vi": "Trường của em rất lớn."
+        },
+        {
+          "en": "They are not at home now.",
+          "vi": "Họ hiện không có ở nhà."
+        },
+        {
+          "en": "Are you ready for the test?",
+          "vi": "Bạn đã sẵn sàng cho bài kiểm tra chưa?"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "She is go to school every day.",
+        "right": "She goes to school every day.",
+        "note": "Không đặt am/is/are ngay trước động từ thường nguyên mẫu (go, eat, study...). Dùng to be trước danh từ, tính từ hoặc nơi chốn."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "My sister ___ a nurse at a big hospital.",
+          "options": [
+            "am",
+            "is",
+            "are",
+            "be"
+          ],
+          "answer": 1,
+          "explain": "'My sister' là chủ ngữ số ít (she) nên dùng 'is'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "We ___ in class 9A this year.",
+          "options": [
+            "am",
+            "is",
+            "are",
+            "be"
+          ],
+          "answer": 2,
+          "explain": "Chủ ngữ 'We' (chúng tôi) luôn đi với 'are'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "___ your parents at home today?",
+          "options": [
+            "Am",
+            "Is",
+            "Are",
+            "Do"
+          ],
+          "answer": 2,
+          "explain": "'Your parents' (bố mẹ bạn) là số nhiều nên câu hỏi dùng 'Are'."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ very happy today. (be)",
+          "answers": [
+            "am",
+            "'m"
+          ],
+          "explain": "Chủ ngữ 'I' đi với 'am'."
+        },
+        {
+          "type": "fill",
+          "prompt": "This book ___ not difficult. (be)",
+          "answers": [
+            "is"
+          ],
+          "explain": "'This book' là danh từ số ít nên dùng 'is'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Lan là bạn thân của tôi.",
+          "tokens": [
+            "Lan",
+            "is",
+            "my",
+            "best",
+            "friend."
+          ],
+          "explain": "Cấu trúc khẳng định: S (Lan) + is + danh từ (my best friend)."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu hỏi: Cậu ấy có mệt không?",
+          "tokens": [
+            "Is",
+            "he",
+            "tired",
+            "now?"
+          ],
+          "explain": "Câu hỏi với to be đưa 'Is' lên đầu câu trước chủ ngữ 'he'."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "My friends [is] very [kind] and [helpful] at [school].",
+          "options": [
+            "is",
+            "kind",
+            "helpful",
+            "school"
+          ],
+          "answer": 0,
+          "explain": "'My friends' là số nhiều nên phải sửa 'is' thành 'are'."
+        }
+      ]
+    },
+    {
+      "id": "f-02-pronouns",
+      "group": "foundation",
+      "order": 2,
+      "badge": "Bài 2",
+      "title": "Đại từ nhân xưng & Tính từ sở hữu",
+      "subtitle": "Phân biệt I / my, he / his, she / her, they / their",
+      "summary": "Đại từ nhân xưng (I, you, we, they, he, she, it) đứng làm chủ ngữ. Tính từ sở hữu (my, your, our, their, his, her, its) luôn đứng trước danh từ để chỉ 'của ai'.",
+      "formulas": [
+        {
+          "label": "Chủ ngữ -> Sở hữu",
+          "formula": "I → my · You → your · We → our · They → their"
+        },
+        {
+          "label": "Ngôi thứ 3 số ít",
+          "formula": "He → his · She → her · It → its"
+        },
+        {
+          "label": "Quy tắc vàng",
+          "formula": "Tính từ sở hữu + Danh từ (my book, her name, their school)"
+        }
+      ],
+      "examples": [
+        {
+          "en": "She is my English teacher. Her name is Hoa.",
+          "vi": "Cô ấy là giáo viên tiếng Anh của em. Tên cô ấy là Hoa."
+        },
+        {
+          "en": "He rides his bike to school.",
+          "vi": "Cậu ấy đạp xe đạp của mình đến trường."
+        },
+        {
+          "en": "We love our hometown.",
+          "vi": "Chúng tôi yêu quê hương của mình."
+        },
+        {
+          "en": "The cat is drinking its milk.",
+          "vi": "Con mèo đang uống sữa của nó."
+        }
+      ],
+      "commonMistake": {
+        "wrong": "She name is Mai. / I like he.",
+        "right": "Her name is Mai. / I like him.",
+        "note": "Trước danh từ 'name' phải dùng tính từ sở hữu 'Her' (không dùng 'She'). Sau động từ dùng tân ngữ (me, him, her, us, them)."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "Nam is my classmate. ___ house is near the park.",
+          "options": [
+            "He",
+            "His",
+            "Him",
+            "Her"
+          ],
+          "answer": 1,
+          "explain": "Trước danh từ 'house' cần tính từ sở hữu của Nam (nam giới) là 'His'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "They are students. ___ school is very modern.",
+          "options": [
+            "They",
+            "Them",
+            "Their",
+            "Our"
+          ],
+          "answer": 2,
+          "explain": "Tính từ sở hữu tương ứng với 'They' là 'Their'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "This is my dog. ___ tail is very long.",
+          "options": [
+            "It",
+            "It's",
+            "Its",
+            "His"
+          ],
+          "answer": 2,
+          "explain": "'Its' là tính từ sở hữu của vật/con vật (không có dấu nháy trên). 'It's' là viết tắt của 'It is'."
+        },
+        {
+          "type": "fill",
+          "prompt": "Lan is doing ___ homework now. (của cô ấy)",
+          "answers": [
+            "her"
+          ],
+          "explain": "Tính từ sở hữu của 'she' (Lan) là 'her'."
+        },
+        {
+          "type": "fill",
+          "prompt": "We always clean ___ classroom after school. (của chúng tôi)",
+          "answers": [
+            "our"
+          ],
+          "explain": "Tính từ sở hữu tương ứng với 'We' là 'our'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Bố của tôi là một bác sĩ.",
+          "tokens": [
+            "My",
+            "father",
+            "is",
+            "a",
+            "doctor."
+          ],
+          "explain": "Tính từ sở hữu 'My' đứng trước danh từ 'father'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Cô ấy yêu công việc của mình.",
+          "tokens": [
+            "She",
+            "loves",
+            "her",
+            "job."
+          ],
+          "explain": "Chủ ngữ 'She' + động từ 'loves' + tính từ sở hữu 'her' + danh từ 'job'."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "[He] is a good student and [he] notebook is very [neat] and [clean].",
+          "options": [
+            "He (đầu câu)",
+            "he (trước notebook)",
+            "neat",
+            "clean"
+          ],
+          "answer": 1,
+          "explain": "Trước danh từ 'notebook' phải dùng tính từ sở hữu 'his', không dùng 'he'."
+        }
+      ]
+    },
+    {
+      "id": "f-03-present-simple",
+      "group": "foundation",
+      "order": 3,
+      "badge": "Bài 3",
+      "title": "Thì hiện tại đơn (Present Simple)",
+      "subtitle": "Thói quen hàng ngày và sự thật hiển nhiên",
+      "summary": "Dùng để nói về thói quen lặp đi lặp lại (every day, usually, always, often) hoặc sự thật hiển nhiên. Nhớ thêm -s/-es khi chủ ngữ là He, She, It hoặc danh từ số ít.",
+      "formulas": [
+        {
+          "label": "Khẳng định (+)",
+          "formula": "I/You/We/They + V · He/She/It + V-s/es"
+        },
+        {
+          "label": "Phủ định (-)",
+          "formula": "S + don't / doesn't + V (nguyên mẫu)"
+        },
+        {
+          "label": "Câu hỏi (?)",
+          "formula": "Do / Does + S + V (nguyên mẫu)?"
+        }
+      ],
+      "examples": [
+        {
+          "en": "I get up at 6 a.m. every day.",
+          "vi": "Em thức dậy lúc 6 giờ sáng mỗi ngày."
+        },
+        {
+          "en": "She watches TV after dinner.",
+          "vi": "Cô ấy xem TV sau bữa tối."
+        },
+        {
+          "en": "He doesn't like fast food.",
+          "vi": "Cậu ấy không thích đồ ăn nhanh."
+        },
+        {
+          "en": "Do you walk to school?",
+          "vi": "Bạn có đi bộ đến trường không?"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "He doesn't likes coffee. / Does she goes home?",
+        "right": "He doesn't like coffee. / Does she go home?",
+        "note": "Đã có 'doesn't' hoặc 'Does' thì động từ chính PHẢI trở về nguyên mẫu (bỏ -s/-es)."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "My mother ___ breakfast at 6:30 every morning.",
+          "options": [
+            "cook",
+            "cooks",
+            "cooking",
+            "cooked"
+          ],
+          "answer": 1,
+          "explain": "'My mother' là ngôi thứ 3 số ít và có 'every morning' nên thêm -s -> 'cooks'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "They ___ play video games on weekdays.",
+          "options": [
+            "doesn't",
+            "don't",
+            "aren't",
+            "isn't"
+          ],
+          "answer": 1,
+          "explain": "Phủ định với động từ thường 'play' và chủ ngữ 'They' dùng 'don't'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "___ your brother study English well?",
+          "options": [
+            "Do",
+            "Does",
+            "Is",
+            "Are"
+          ],
+          "answer": 1,
+          "explain": "Câu hỏi với động từ thường 'study' và chủ ngữ số ít 'your brother' dùng 'Does'."
+        },
+        {
+          "type": "fill",
+          "prompt": "She usually ___ to school by bus. (go)",
+          "answers": [
+            "goes"
+          ],
+          "explain": "Động từ kết thúc bằng 'o' đi với 'She' thêm -es -> 'goes'."
+        },
+        {
+          "type": "fill",
+          "prompt": "Minh ___ like rainy days. (not)",
+          "answers": [
+            "doesn't",
+            "does not"
+          ],
+          "explain": "Phủ định hiện tại đơn với chủ ngữ số ít 'Minh' dùng 'doesn't' hoặc 'does not'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Tôi luôn làm bài tập về nhà.",
+          "tokens": [
+            "I",
+            "always",
+            "do",
+            "my",
+            "homework."
+          ],
+          "explain": "Trạng từ tần suất 'always' đứng trước động từ thường 'do'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu hỏi: Bạn có thích đọc sách không?",
+          "tokens": [
+            "Do",
+            "you",
+            "like",
+            "reading",
+            "books?"
+          ],
+          "explain": "Câu hỏi hiện tại đơn: Do + you + V nguyên mẫu (like) + ...?"
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "She [doesn't] [drinks] milk [in] the [morning].",
+          "options": [
+            "doesn't",
+            "drinks",
+            "in",
+            "morning"
+          ],
+          "answer": 1,
+          "explain": "Sau 'doesn't', động từ phải ở dạng nguyên mẫu -> sửa 'drinks' thành 'drink'."
+        }
+      ]
+    },
+    {
+      "id": "f-04-present-continuous",
+      "group": "foundation",
+      "order": 4,
+      "badge": "Bài 4",
+      "title": "Thì hiện tại tiếp diễn (Present Continuous)",
+      "subtitle": "Hành động đang diễn ra ngay lúc nói",
+      "summary": "Dùng để diễn tả việc ĐANG xảy ra ngay bây giờ. Dấu hiệu thường gặp: now, right now, at the moment, Look!, Listen!.",
+      "formulas": [
+        {
+          "label": "Khẳng định (+)",
+          "formula": "S + am / is / are + V-ing"
+        },
+        {
+          "label": "Phủ định (-)",
+          "formula": "S + am / is / are + not + V-ing"
+        },
+        {
+          "label": "Câu hỏi (?)",
+          "formula": "Am / Is / Are + S + V-ing?"
+        }
+      ],
+      "examples": [
+        {
+          "en": "I am studying English right now.",
+          "vi": "Ngay lúc này em đang học tiếng Anh."
+        },
+        {
+          "en": "Look! The bus is coming.",
+          "vi": "Nhìn kìa! Xe buýt đang tới."
+        },
+        {
+          "en": "They aren't playing football at the moment.",
+          "vi": "Lúc này họ không đang chơi bóng đá."
+        },
+        {
+          "en": "What are you doing now?",
+          "vi": "Bạn đang làm gì bây giờ vậy?"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "She reading a book now.",
+        "right": "She is reading a book now.",
+        "note": "Thì tiếp diễn BẮT BUỘC phải có 'am / is / are' trước V-ing. Không bao giờ bỏ to be."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "Listen! Someone ___ at the door.",
+          "options": [
+            "knocks",
+            "is knocking",
+            "knocked",
+            "knock"
+          ],
+          "answer": 1,
+          "explain": "Có từ cảm thán 'Listen!' báo hiệu hành động đang xảy ra -> 'is knocking'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "The children ___ in the yard at the moment.",
+          "options": [
+            "play",
+            "plays",
+            "are playing",
+            "is playing"
+          ],
+          "answer": 2,
+          "explain": "'At the moment' dùng hiện tại tiếp diễn; 'The children' là số nhiều nên dùng 'are playing'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "I ___ TV now; I am doing my homework.",
+          "options": [
+            "am not watching",
+            "don't watch",
+            "not watching",
+            "isn't watching"
+          ],
+          "answer": 0,
+          "explain": "Phủ định hiện tại tiếp diễn với 'I': 'am not watching'."
+        },
+        {
+          "type": "fill",
+          "prompt": "Look! It ___ heavily outside. (rain)",
+          "answers": [
+            "is raining",
+            "'s raining"
+          ],
+          "explain": "'Look!' + chủ ngữ 'It' -> 'is raining'."
+        },
+        {
+          "type": "fill",
+          "prompt": "What ___ you ___ right now? (do — chỉ điền dạng của do)",
+          "answers": [
+            "doing"
+          ],
+          "explain": "Câu hỏi tiếp diễn: What + are + you + V-ing ('doing')."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Cô ấy đang nấu bữa tối bây giờ.",
+          "tokens": [
+            "She",
+            "is",
+            "cooking",
+            "dinner",
+            "now."
+          ],
+          "explain": "Công thức: S (She) + is + V-ing (cooking) + dinner + now."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu hỏi: Họ có đang học bài không?",
+          "tokens": [
+            "Are",
+            "they",
+            "studying",
+            "at",
+            "the",
+            "moment?"
+          ],
+          "explain": "Câu hỏi hiện tại tiếp diễn: Are + they + V-ing + ...?"
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "My brother [is] [write] an [email] to his friend [now].",
+          "options": [
+            "is",
+            "write",
+            "email",
+            "now"
+          ],
+          "answer": 1,
+          "explain": "Sau 'is' trong thì hiện tại tiếp diễn phải dùng V-ing -> sửa 'write' thành 'writing'."
+        }
+      ]
+    },
+    {
+      "id": "f-05-past-simple",
+      "group": "foundation",
+      "order": 5,
+      "badge": "Bài 5",
+      "title": "Thì quá khứ đơn (Past Simple)",
+      "subtitle": "Hành động đã xảy ra và kết thúc trong quá khứ",
+      "summary": "Dùng cho sự việc đã xảy ra xong trong quá khứ. Dấu hiệu: yesterday, last night/week/year, ... ago, in 2020. Động từ chia V-ed hoặc cột 2 bất quy tắc.",
+      "formulas": [
+        {
+          "label": "Động từ thường (+)",
+          "formula": "S + V-ed / V2 (went, saw, bought, had...)"
+        },
+        {
+          "label": "Phủ định / Hỏi",
+          "formula": "S + didn't + V nguyên mẫu · Did + S + V nguyên mẫu?"
+        },
+        {
+          "label": "To be quá khứ",
+          "formula": "I/He/She/It + was · You/We/They + were"
+        }
+      ],
+      "examples": [
+        {
+          "en": "We visited Ha Long Bay last summer.",
+          "vi": "Chúng tôi đã thăm vịnh Hạ Long mùa hè năm ngoái."
+        },
+        {
+          "en": "She went to the library yesterday.",
+          "vi": "Hôm qua cô ấy đã đến thư viện."
+        },
+        {
+          "en": "I didn't watch the movie last night.",
+          "vi": "Tối qua em không xem bộ phim đó."
+        },
+        {
+          "en": "Did you finish your homework?",
+          "vi": "Bạn đã làm xong bài tập về nhà chưa?"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "I didn't went to school yesterday.",
+        "right": "I didn't go to school yesterday.",
+        "note": "Đã có 'didn't' hoặc 'Did' thì động từ chính PHẢI về nguyên mẫu (go, see, play), không chia quá khứ nữa."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "My family ___ to Da Nang two years ago.",
+          "options": [
+            "travel",
+            "travels",
+            "travelled",
+            "travelling"
+          ],
+          "answer": 2,
+          "explain": "Có 'two years ago' nên chia quá khứ đơn -> 'travelled'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "She ___ a new dictionary yesterday.",
+          "options": [
+            "buy",
+            "buys",
+            "bought",
+            "buying"
+          ],
+          "answer": 2,
+          "explain": "'Yesterday' dùng quá khứ đơn; quá khứ bất quy tắc của 'buy' là 'bought'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "___ you at home last Sunday?",
+          "options": [
+            "Did",
+            "Was",
+            "Were",
+            "Are"
+          ],
+          "answer": 2,
+          "explain": "Không có động từ thường, chủ ngữ 'you' và 'last Sunday' dùng to be quá khứ 'Were'."
+        },
+        {
+          "type": "fill",
+          "prompt": "He ___ (not / go) to the party last night.",
+          "answers": [
+            "didn't go",
+            "did not go"
+          ],
+          "explain": "Phủ định quá khứ đơn: didn't + V nguyên mẫu -> 'didn't go'."
+        },
+        {
+          "type": "fill",
+          "prompt": "Yesterday, I ___ (see) an old friend on the street.",
+          "answers": [
+            "saw"
+          ],
+          "explain": "Quá khứ bất quy tắc của 'see' là 'saw'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Hôm qua trời rất lạnh.",
+          "tokens": [
+            "It",
+            "was",
+            "very",
+            "cold",
+            "yesterday."
+          ],
+          "explain": "Quá khứ của to be với 'It' là 'was'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu hỏi: Bạn có chơi bóng đá tuần trước không?",
+          "tokens": [
+            "Did",
+            "you",
+            "play",
+            "football",
+            "last",
+            "week?"
+          ],
+          "explain": "Câu hỏi quá khứ đơn: Did + S + V nguyên mẫu (play) + ...?"
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "Did [she] [watched] that [funny] film [last] night?",
+          "options": [
+            "she",
+            "watched",
+            "funny",
+            "last"
+          ],
+          "answer": 1,
+          "explain": "Đã có trợ động từ 'Did' ở đầu câu nên động từ phải để nguyên mẫu -> 'watch'."
+        }
+      ]
+    },
+    {
+      "id": "f-06-future",
+      "group": "foundation",
+      "order": 6,
+      "badge": "Bài 6",
+      "title": "Tương lai đơn (will) & be going to",
+      "subtitle": "Nói về dự định và việc sẽ xảy ra trong tương lai",
+      "summary": "Dùng 'will + V' cho lời hứa, dự đoán không có căn cứ rõ hoặc quyết định ngay lúc nói. Dùng 'am/is/are going to + V' cho kế hoạch đã định sẵn từ trước.",
+      "formulas": [
+        {
+          "label": "Tương lai đơn",
+          "formula": "S + will / won't + V (nguyên mẫu)"
+        },
+        {
+          "label": "Tương lai gần",
+          "formula": "S + am / is / are + going to + V (nguyên mẫu)"
+        },
+        {
+          "label": "Dấu hiệu",
+          "formula": "tomorrow, next week/year, in the future, I think..."
+        }
+      ],
+      "examples": [
+        {
+          "en": "I think it will rain tomorrow.",
+          "vi": "Em nghĩ ngày mai trời sẽ mưa."
+        },
+        {
+          "en": "Don't worry, I will help you.",
+          "vi": "Đừng lo, mình sẽ giúp bạn."
+        },
+        {
+          "en": "She is going to visit her grandparents this weekend.",
+          "vi": "Cuối tuần này cô ấy dự định về thăm ông bà."
+        },
+        {
+          "en": "We won't be late for class.",
+          "vi": "Chúng em sẽ không đi học muộn."
+        }
+      ],
+      "commonMistake": {
+        "wrong": "He will goes to Ha Noi next week.",
+        "right": "He will go to Ha Noi next week.",
+        "note": "Sau 'will / won't' và 'going to', động từ LUÔN ở dạng nguyên mẫu, không thêm -s hay -ed."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "I think Nam ___ the exam easily.",
+          "options": [
+            "pass",
+            "passes",
+            "will pass",
+            "passed"
+          ],
+          "answer": 2,
+          "explain": "Sau 'I think...' dự đoán tương lai dùng 'will + V' -> 'will pass'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Look at those dark clouds! It ___ rain soon.",
+          "options": [
+            "is going to",
+            "will be",
+            "goes to",
+            "are going to"
+          ],
+          "answer": 0,
+          "explain": "Có dấu hiệu rõ ràng ở hiện tại (mây đen) nên dùng 'is going to'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "They ___ buy a new laptop next month. They saved enough money.",
+          "options": [
+            "is going to",
+            "are going to",
+            "going to",
+            "will to"
+          ],
+          "answer": 1,
+          "explain": "Kế hoạch đã chuẩn bị trước với chủ ngữ 'They' dùng 'are going to'."
+        },
+        {
+          "type": "fill",
+          "prompt": "I promise I ___ (study) harder from tomorrow.",
+          "answers": [
+            "will study",
+            "'ll study"
+          ],
+          "explain": "Lời hứa dùng 'will + V' -> 'will study'."
+        },
+        {
+          "type": "fill",
+          "prompt": "She ___ (not / come) to the party tonight because she is busy. (dùng will)",
+          "answers": [
+            "won't come",
+            "will not come"
+          ],
+          "explain": "Phủ định của 'will' là 'won't' (hoặc 'will not') + V nguyên mẫu."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Ngày mai chúng tôi sẽ đi thăm bảo tàng.",
+          "tokens": [
+            "We",
+            "will",
+            "visit",
+            "the",
+            "museum",
+            "tomorrow."
+          ],
+          "explain": "Cấu trúc: S + will + V nguyên mẫu + tân ngữ + trạng từ thời gian."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Cậu ấy dự định học lái xe.",
+          "tokens": [
+            "He",
+            "is",
+            "going",
+            "to",
+            "learn",
+            "driving."
+          ],
+          "explain": "Tương lai gần: He + is + going to + V nguyên mẫu."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "My sister [will] [visits] our [grandparents] next [Sunday].",
+          "options": [
+            "will",
+            "visits",
+            "grandparents",
+            "Sunday"
+          ],
+          "answer": 1,
+          "explain": "Sau 'will' phải dùng động từ nguyên mẫu không 's' -> sửa 'visits' thành 'visit'."
+        }
+      ]
+    },
+    {
+      "id": "f-07-present-perfect-basic",
+      "group": "foundation",
+      "order": 7,
+      "badge": "Bài 7",
+      "title": "Thì hiện tại hoàn thành cơ bản",
+      "subtitle": "Việc bắt đầu từ quá khứ và kéo dài đến hiện tại",
+      "summary": "Dùng để nói về việc bắt đầu trong quá khứ và vẫn tiếp diễn đến nay, hoặc vừa mới xảy ra. Dùng 'for + khoảng thời gian' (for 3 years) và 'since + mốc thời gian' (since 2022).",
+      "formulas": [
+        {
+          "label": "Khẳng định (+)",
+          "formula": "I/You/We/They + have + V3/ed · He/She/It + has + V3/ed"
+        },
+        {
+          "label": "Phủ định (-)",
+          "formula": "S + haven't / hasn't + V3/ed"
+        },
+        {
+          "label": "Since vs For",
+          "formula": "since + mốc (since 2020, since Monday) · for + khoảng (for 2 hours, for 5 years)"
+        }
+      ],
+      "examples": [
+        {
+          "en": "I have lived here for five years.",
+          "vi": "Em đã sống ở đây được 5 năm rồi."
+        },
+        {
+          "en": "She has studied English since 2021.",
+          "vi": "Cô ấy đã học tiếng Anh từ năm 2021."
+        },
+        {
+          "en": "We have already finished our project.",
+          "vi": "Chúng tôi đã hoàn thành xong dự án rồi."
+        },
+        {
+          "en": "He hasn't eaten breakfast yet.",
+          "vi": "Cậu ấy vẫn chưa ăn sáng."
+        }
+      ],
+      "commonMistake": {
+        "wrong": "I have lived here since five years.",
+        "right": "I have lived here for five years.",
+        "note": "'five years' là khoảng thời gian nên dùng 'for'. Chỉ dùng 'since' trước mốc thời gian cụ thể (2021, yesterday, last week)."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "Lan ___ in Ho Chi Minh City for ten years.",
+          "options": [
+            "live",
+            "lived",
+            "has lived",
+            "have lived"
+          ],
+          "answer": 2,
+          "explain": "Có 'for ten years' dùng hiện tại hoàn thành; chủ ngữ 'Lan' (she) dùng 'has lived'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "They have known each other ___ 2019.",
+          "options": [
+            "for",
+            "since",
+            "in",
+            "at"
+          ],
+          "answer": 1,
+          "explain": "'2019' là mốc thời gian nên dùng 'since'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Have you finished your homework ___?",
+          "options": [
+            "already",
+            "just",
+            "yet",
+            "since"
+          ],
+          "answer": 2,
+          "explain": "'yet' đứng ở cuối câu hỏi và câu phủ định trong thì hiện tại hoàn thành."
+        },
+        {
+          "type": "fill",
+          "prompt": "We ___ (learn) English for four years.",
+          "answers": [
+            "have learned",
+            "have learnt",
+            "'ve learned",
+            "'ve learnt"
+          ],
+          "explain": "Chủ ngữ 'We' dùng 'have' + V3/ed ('learned' hoặc 'learnt')."
+        },
+        {
+          "type": "fill",
+          "prompt": "He has worked at this school ___ 2018. (since / for)",
+          "answers": [
+            "since"
+          ],
+          "explain": "'2018' là mốc thời gian cụ thể nên dùng 'since'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Cô ấy đã đọc cuốn sách này rồi.",
+          "tokens": [
+            "She",
+            "has",
+            "already",
+            "read",
+            "this",
+            "book."
+          ],
+          "explain": "'already' đứng giữa 'has' và động từ V3 'read'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Tôi chưa gặp cậu ấy tuần này.",
+          "tokens": [
+            "I",
+            "haven't",
+            "met",
+            "him",
+            "this",
+            "week."
+          ],
+          "explain": "Phủ định hiện tại hoàn thành: I + haven't + V3 (met) + ... ."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "My father [have] [worked] in this [company] for [ten] years.",
+          "options": [
+            "have",
+            "worked",
+            "company",
+            "ten"
+          ],
+          "answer": 0,
+          "explain": "'My father' là chủ ngữ số ít (he) nên phải sửa 'have' thành 'has'."
+        }
+      ]
+    },
+    {
+      "id": "f-08-questions",
+      "group": "foundation",
+      "order": 8,
+      "badge": "Bài 8",
+      "title": "Câu hỏi Yes/No & Câu hỏi Wh-",
+      "subtitle": "Đặt câu hỏi đúng trật tự với What, Where, When, Why, How",
+      "summary": "Câu hỏi Yes/No đưa trợ động từ (Do/Does/Did/Is/Are/Can) lên đầu câu. Câu hỏi Wh- thêm từ để hỏi (What, Where, When, Who, Why, How) vào trước trợ động từ.",
+      "formulas": [
+        {
+          "label": "Câu hỏi Yes/No",
+          "formula": "Trợ động từ (Do/Does/Did/Am/Is/Are/Can) + S + V?"
+        },
+        {
+          "label": "Câu hỏi Wh-",
+          "formula": "Wh-word + trợ động từ + S + V?"
+        },
+        {
+          "label": "Từ để hỏi hay gặp",
+          "formula": "What (gì), Where (ở đâu), When (khi nào), Who (ai), Why (tại sao), How (như thế nào)"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Where do you live?",
+          "vi": "Bạn sống ở đâu?"
+        },
+        {
+          "en": "What time does the class start?",
+          "vi": "Lớp học bắt đầu lúc mấy giờ?"
+        },
+        {
+          "en": "Why did you come late yesterday?",
+          "vi": "Sao hôm qua bạn đến muộn?"
+        },
+        {
+          "en": "How often do you play sports?",
+          "vi": "Bạn chơi thể thao có thường xuyên không?"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "Where you live? / What you are doing?",
+        "right": "Where do you live? / What are you doing?",
+        "note": "Luôn nhớ đặt trợ động từ (do/does/did/is/are) NGAY SAU từ để hỏi và TRƯỚC chủ ngữ."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "___ do you usually go to school? — By bike.",
+          "options": [
+            "What",
+            "Where",
+            "How",
+            "When"
+          ],
+          "answer": 2,
+          "explain": "Câu trả lời 'By bike' (bằng xe đạp) chỉ phương tiện nên hỏi bằng 'How'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "___ is your English teacher? — Ms. Lan.",
+          "options": [
+            "Who",
+            "What",
+            "Where",
+            "Why"
+          ],
+          "answer": 0,
+          "explain": "Hỏi về người (Ms. Lan) dùng 'Who'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Where ___ your sister work?",
+          "options": [
+            "do",
+            "does",
+            "is",
+            "are"
+          ],
+          "answer": 1,
+          "explain": "Động từ thường 'work' với chủ ngữ số ít 'your sister' dùng trợ động từ 'does'."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ are you sad? — Because I lost my pen. (Từ để hỏi)",
+          "answers": [
+            "why"
+          ],
+          "explain": "Câu trả lời bắt đầu bằng 'Because' nên câu hỏi dùng 'Why' (tại sao)."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ does your school year start? — In September. (Từ để hỏi)",
+          "answers": [
+            "when"
+          ],
+          "explain": "Hỏi về thời gian (tháng 9) dùng 'When' (khi nào)."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu hỏi: Bạn thích môn học nào nhất?",
+          "tokens": [
+            "What",
+            "subject",
+            "do",
+            "you",
+            "like",
+            "best?"
+          ],
+          "explain": "Trật tự câu hỏi: What subject + trợ động từ (do) + S (you) + V (like) + best?"
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu hỏi: Hôm qua bạn đã đi đâu?",
+          "tokens": [
+            "Where",
+            "did",
+            "you",
+            "go",
+            "yesterday?"
+          ],
+          "explain": "Câu hỏi quá khứ đơn: Where + did + you + V nguyên mẫu (go) + yesterday?"
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "[When] [do] your [brother] get up [every] morning?",
+          "options": [
+            "When",
+            "do",
+            "brother",
+            "every"
+          ],
+          "answer": 1,
+          "explain": "'your brother' là ngôi thứ 3 số ít nên phải sửa 'do' thành 'does'."
+        }
+      ]
+    },
+    {
+      "id": "f-09-comparatives",
+      "group": "foundation",
+      "order": 9,
+      "badge": "Bài 9",
+      "title": "So sánh hơn & So sánh nhất",
+      "subtitle": "So sánh tính từ ngắn (-er / -est) và tính từ dài (more / the most)",
+      "summary": "So sánh hơn (2 đối tượng) dùng 'than'. So sánh nhất (từ 3 đối tượng trở lên) dùng 'the'. Tính từ ngắn thêm -er/-est; tính từ dài (từ 2 âm tiết trở lên không kết thúc bằng -y) dùng more / the most.",
+      "formulas": [
+        {
+          "label": "So sánh hơn",
+          "formula": "Ngắn: adj-er + than · Dài: more + adj + than"
+        },
+        {
+          "label": "So sánh nhất",
+          "formula": "Ngắn: the + adj-est · Dài: the most + adj"
+        },
+        {
+          "label": "Bất quy tắc",
+          "formula": "good → better → the best · bad → worse → the worst"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Ha Noi is older than Ho Chi Minh City.",
+          "vi": "Hà Nội cổ kính hơn Thành phố Hồ Chí Minh."
+        },
+        {
+          "en": "This book is more interesting than that one.",
+          "vi": "Cuốn sách này thú vị hơn cuốn kia."
+        },
+        {
+          "en": "Mount Everest is the highest mountain in the world.",
+          "vi": "Đỉnh Everest là ngọn núi cao nhất thế giới."
+        },
+        {
+          "en": "She is the best student in my class.",
+          "vi": "Bạn ấy là học sinh giỏi nhất lớp em."
+        }
+      ],
+      "commonMistake": {
+        "wrong": "He is more taller than me. / This is best book.",
+        "right": "He is taller than me. / This is the best book.",
+        "note": "Không dùng cả 'more' lẫn '-er' cùng lúc. So sánh nhất luôn cần có 'the' đứng trước."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "My house is ___ than yours.",
+          "options": [
+            "big",
+            "bigger",
+            "biggest",
+            "more big"
+          ],
+          "answer": 1,
+          "explain": "Có 'than' (so sánh hơn) và 'big' là tính từ ngắn -> 'bigger'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "English is ___ than Maths for me.",
+          "options": [
+            "interesting",
+            "more interesting",
+            "most interesting",
+            "interestinger"
+          ],
+          "answer": 1,
+          "explain": "'interesting' là tính từ dài -> so sánh hơn dùng 'more interesting'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "This is ___ restaurant in our town.",
+          "options": [
+            "good",
+            "better",
+            "best",
+            "the best"
+          ],
+          "answer": 3,
+          "explain": "So sánh nhất của 'good' luôn có 'the' -> 'the best'."
+        },
+        {
+          "type": "fill",
+          "prompt": "A car is ___ (fast) than a bicycle.",
+          "answers": [
+            "faster"
+          ],
+          "explain": "'fast' là tính từ ngắn, có 'than' nên thêm -er -> 'faster'."
+        },
+        {
+          "type": "fill",
+          "prompt": "Lan is the ___ (tall) girl in our class.",
+          "answers": [
+            "tallest"
+          ],
+          "explain": "Sau 'the' là so sánh nhất của tính từ ngắn 'tall' -> 'tallest'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Thành phố ồn ào hơn nông thôn.",
+          "tokens": [
+            "The",
+            "city",
+            "is",
+            "noisier",
+            "than",
+            "the",
+            "countryside."
+          ],
+          "explain": "'noisy' đổi y thành i + er -> 'noisier than'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Đây là bộ phim hay nhất.",
+          "tokens": [
+            "This",
+            "is",
+            "the",
+            "most",
+            "exciting",
+            "film."
+          ],
+          "explain": "So sánh nhất tính từ dài: the + most + exciting."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "Today is [more] [hotter] than [yesterday] in [Ha Noi].",
+          "options": [
+            "more",
+            "hotter",
+            "yesterday",
+            "Ha Noi"
+          ],
+          "answer": 0,
+          "explain": "'hotter' đã ở dạng so sánh hơn nên bỏ 'more'."
+        }
+      ]
+    },
+    {
+      "id": "f-10-modals",
+      "group": "foundation",
+      "order": 10,
+      "badge": "Bài 10",
+      "title": "Động từ khuyết thiếu (can / must / should)",
+      "subtitle": "Nói về khả năng, lời khuyên và nghĩa vụ",
+      "summary": "Động từ khuyết thiếu giúp diễn đạt ý định: can (có thể), should (nên - khuyên nhủ), must (phải - bắt buộc), mustn't (cấm). Điểm rất dễ nhớ: sau chúng luôn là động từ nguyên mẫu không 'to'.",
+      "formulas": [
+        {
+          "label": "Công thức chung",
+          "formula": "S + can / should / must + V (nguyên mẫu)"
+        },
+        {
+          "label": "Phủ định",
+          "formula": "S + can't / shouldn't / mustn't + V (nguyên mẫu)"
+        },
+        {
+          "label": "Ý nghĩa nhanh",
+          "formula": "can = có thể · should = nên · must = bắt buộc · mustn't = cấm"
+        }
+      ],
+      "examples": [
+        {
+          "en": "She can speak English very well.",
+          "vi": "Cô ấy có thể nói tiếng Anh rất tốt."
+        },
+        {
+          "en": "You should sleep eight hours a night.",
+          "vi": "Bạn nên ngủ 8 tiếng mỗi đêm."
+        },
+        {
+          "en": "Students must wear uniforms at school.",
+          "vi": "Học sinh phải mặc đồng phục ở trường."
+        },
+        {
+          "en": "You mustn't use your phone during the exam.",
+          "vi": "Bạn không được phép dùng điện thoại trong giờ thi."
+        }
+      ],
+      "commonMistake": {
+        "wrong": "You should to drink more water. / He can swims.",
+        "right": "You should drink more water. / He can swim.",
+        "note": "Sau can/should/must KHÔNG có 'to' và KHÔNG thêm -s/-es vào động từ chính."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "You look tired. You ___ take a short rest.",
+          "options": [
+            "should",
+            "mustn't",
+            "can't",
+            "shouldn't"
+          ],
+          "answer": 0,
+          "explain": "Đưa ra lời khuyên nên nghỉ ngơi dùng 'should'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Look at the red light! We ___ cross the street now.",
+          "options": [
+            "should",
+            "can",
+            "mustn't",
+            "must"
+          ],
+          "answer": 2,
+          "explain": "Đèn đỏ là quy định cấm băng qua đường -> 'mustn't'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "My little brother ___ ride a bike yet.",
+          "options": [
+            "can",
+            "can't",
+            "must",
+            "should"
+          ],
+          "answer": 1,
+          "explain": "Có 'yet' (vẫn chưa) chỉ chưa có khả năng -> 'can't'."
+        },
+        {
+          "type": "fill",
+          "prompt": "Students ___ (listen) carefully to the teacher. (dùng should)",
+          "answers": [
+            "should listen"
+          ],
+          "explain": "Sau 'should' là động từ nguyên mẫu 'listen'."
+        },
+        {
+          "type": "fill",
+          "prompt": "Can you ___ (swim) across this pool?",
+          "answers": [
+            "swim"
+          ],
+          "explain": "Sau 'Can' động từ giữ nguyên mẫu -> 'swim'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Bạn nên ăn nhiều rau củ hơn.",
+          "tokens": [
+            "You",
+            "should",
+            "eat",
+            "more",
+            "vegetables."
+          ],
+          "explain": "Cấu trúc lời khuyên: You + should + V nguyên mẫu (eat) + more vegetables."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Chúng ta phải giữ lớp học sạch sẽ.",
+          "tokens": [
+            "We",
+            "must",
+            "keep",
+            "our",
+            "classroom",
+            "clean."
+          ],
+          "explain": "Nghĩa vụ: We + must + V nguyên mẫu (keep) + ... ."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "He [can] [to] play the [guitar] very [well].",
+          "options": [
+            "can",
+            "to",
+            "guitar",
+            "well"
+          ],
+          "answer": 1,
+          "explain": "Sau 'can' dùng động từ nguyên mẫu không 'to' -> bỏ 'to'."
+        }
+      ]
+    },
+    {
+      "id": "f-11-passive",
+      "group": "foundation",
+      "order": 11,
+      "badge": "Bài 11",
+      "title": "Câu bị động cơ bản (Passive Voice)",
+      "subtitle": "Nhấn mạnh vào đối tượng chịu tác động (được / bị làm gì)",
+      "summary": "Khi muốn nhấn mạnh sự vật 'được làm gì' hơn là 'ai làm', ta dùng câu bị động: luôn có 'to be + V3/ed'. Nắm chắc 2 thì phổ biến nhất: hiện tại đơn và quá khứ đơn.",
+      "formulas": [
+        {
+          "label": "Công thức gốc",
+          "formula": "S + be (chia theo thì) + V3/ed (+ by O)"
+        },
+        {
+          "label": "Hiện tại đơn",
+          "formula": "S + am / is / are + V3/ed"
+        },
+        {
+          "label": "Quá khứ đơn",
+          "formula": "S + was / were + V3/ed"
+        }
+      ],
+      "examples": [
+        {
+          "en": "English is spoken all over the world.",
+          "vi": "Tiếng Anh được nói trên khắp thế giới."
+        },
+        {
+          "en": "These pottery vases are made by hand.",
+          "vi": "Những chiếc bình gốm này được làm bằng tay."
+        },
+        {
+          "en": "This bridge was built in 2010.",
+          "vi": "Cây cầu này được xây vào năm 2010."
+        },
+        {
+          "en": "The rooms were cleaned yesterday.",
+          "vi": "Các căn phòng đã được dọn sạch hôm qua."
+        }
+      ],
+      "commonMistake": {
+        "wrong": "English speaks all over the world. / The house built in 1995.",
+        "right": "English is spoken all over the world. / The house was built in 1995.",
+        "note": "Chủ ngữ là sự vật không tự làm được (English, the house) nên bắt buộc phải có 'be + V3/ed'."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "Rice ___ in many parts of Viet Nam.",
+          "options": [
+            "grow",
+            "grows",
+            "is grown",
+            "are grown"
+          ],
+          "answer": 2,
+          "explain": "'Rice' là danh từ không đếm được (số ít) và được trồng -> bị động hiện tại đơn 'is grown'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "This temple ___ more than 200 years ago.",
+          "options": [
+            "built",
+            "was built",
+            "were built",
+            "is built"
+          ],
+          "answer": 1,
+          "explain": "Có '200 years ago' (quá khứ) và chủ ngữ số ít 'This temple' -> 'was built'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "The classrooms ___ every afternoon.",
+          "options": [
+            "clean",
+            "are cleaned",
+            "is cleaned",
+            "were cleaned"
+          ],
+          "answer": 1,
+          "explain": "'every afternoon' (hiện tại) + chủ ngữ số nhiều 'The classrooms' -> 'are cleaned'."
+        },
+        {
+          "type": "fill",
+          "prompt": "These photos ___ (take) by my uncle last year.",
+          "answers": [
+            "were taken"
+          ],
+          "explain": "Quá khứ ('last year') + số nhiều ('These photos') + V3 của take ('taken') -> 'were taken'."
+        },
+        {
+          "type": "fill",
+          "prompt": "Ao dai ___ (wear) on special occasions in Viet Nam.",
+          "answers": [
+            "is worn"
+          ],
+          "explain": "Hiện tại đơn bị động + số ít ('Ao dai') + V3 của wear ('worn') -> 'is worn'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Bức thư này được viết vào hôm qua.",
+          "tokens": [
+            "This",
+            "letter",
+            "was",
+            "written",
+            "yesterday."
+          ],
+          "explain": "Bị động quá khứ đơn: This letter + was + written + yesterday."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Cà phê được trồng ở Việt Nam.",
+          "tokens": [
+            "Coffee",
+            "is",
+            "grown",
+            "in",
+            "Viet",
+            "Nam."
+          ],
+          "explain": "Bị động hiện tại đơn: Coffee + is + grown + in Viet Nam."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "The [old] bridge [was] [build] fifty years [ago].",
+          "options": [
+            "old",
+            "was",
+            "build",
+            "ago"
+          ],
+          "answer": 2,
+          "explain": "Trong câu bị động, sau 'was' phải là V3 -> sửa 'build' thành 'built'."
+        }
+      ]
+    },
+    {
+      "id": "f-12-prepositions",
+      "group": "foundation",
+      "order": 12,
+      "badge": "Bài 12",
+      "title": "Giới từ thời gian & nơi chốn (in / on / at)",
+      "subtitle": "Cách nhớ nhanh tam giác IN – ON – AT không bị nhầm",
+      "summary": "Nhớ theo độ rộng: IN cho phạm vi lớn (tháng, năm, mùa, thành phố, quốc gia), ON cho ngày/thứ và bề mặt, AT cho giờ chính xác và địa điểm cụ thể.",
+      "formulas": [
+        {
+          "label": "IN (rộng nhất)",
+          "formula": "in 2026, in May, in summer, in the morning · in Ha Noi, in a box"
+        },
+        {
+          "label": "ON (vừa)",
+          "formula": "on Monday, on May 5th, on my birthday · on the table, on the wall"
+        },
+        {
+          "label": "AT (cụ thể nhất)",
+          "formula": "at 7 a.m., at noon, at night · at home, at school, at the bus stop"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Our class starts at 7:30 in the morning.",
+          "vi": "Lớp chúng em bắt đầu lúc 7:30 sáng."
+        },
+        {
+          "en": "We have English on Monday and Thursday.",
+          "vi": "Chúng em có môn tiếng Anh vào thứ Hai và thứ Năm."
+        },
+        {
+          "en": "My aunt lives in Da Nang.",
+          "vi": "Cô của em sống ở Đà Nẵng."
+        },
+        {
+          "en": "The dictionary is on the desk.",
+          "vi": "Cuốn từ điển ở trên bàn học."
+        }
+      ],
+      "commonMistake": {
+        "wrong": "I was born in May 10th. / See you on 8 o'clock.",
+        "right": "I was born on May 10th. / See you at 8 o'clock.",
+        "note": "Hễ có NGÀY cụ thể (May 10th) thì dùng 'on' (dù có tên tháng). Trước GIỜ luôn dùng 'at'."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "We usually visit our grandparents ___ Sunday.",
+          "options": [
+            "in",
+            "on",
+            "at",
+            "to"
+          ],
+          "answer": 1,
+          "explain": "Trước thứ trong tuần (Sunday) dùng 'on'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "The movie starts ___ 8 p.m.",
+          "options": [
+            "in",
+            "on",
+            "at",
+            "for"
+          ],
+          "answer": 2,
+          "explain": "Trước giờ cụ thể (8 p.m.) dùng 'at'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "My brother was born ___ 2010.",
+          "options": [
+            "in",
+            "on",
+            "at",
+            "by"
+          ],
+          "answer": 0,
+          "explain": "Trước năm (2010) dùng 'in'."
+        },
+        {
+          "type": "fill",
+          "prompt": "She always drinks warm water ___ the morning. (in / on / at)",
+          "answers": [
+            "in"
+          ],
+          "explain": "Cụm cố định: 'in the morning / afternoon / evening'."
+        },
+        {
+          "type": "fill",
+          "prompt": "Wait for me ___ the bus stop, please. (in / on / at)",
+          "answers": [
+            "at"
+          ],
+          "explain": "Địa điểm cụ thể như trạm xe buýt (the bus stop) dùng 'at'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Sinh nhật tôi vào ngày 5 tháng 9.",
+          "tokens": [
+            "My",
+            "birthday",
+            "is",
+            "on",
+            "September",
+            "5th."
+          ],
+          "explain": "Có ngày cụ thể (September 5th) dùng giới từ 'on'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Cô ấy đang ở nhà bây giờ.",
+          "tokens": [
+            "She",
+            "is",
+            "at",
+            "home",
+            "now."
+          ],
+          "explain": "Cụm cố định 'at home' (ở nhà)."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "We will [have] an English [test] [in] Friday [morning].",
+          "options": [
+            "have",
+            "test",
+            "in",
+            "morning"
+          ],
+          "answer": 2,
+          "explain": "Có thứ 'Friday' (Friday morning) nên phải dùng 'on', không dùng 'in'."
+        }
+      ]
+    },
+    {
+      "id": "u-01-wh-to-v-phrasal",
+      "group": "global-success-9",
+      "order": 1,
+      "badge": "Unit 1",
+      "title": "Từ để hỏi + to V & Cụm động từ",
+      "subtitle": "Local community · what/where/how + to V & phrasal verbs",
+      "summary": "Ta dùng từ để hỏi (what, where, when, how, who) + to V sau các động từ như know, decide, ask, wonder, tell để diễn tả 'làm gì / ở đâu / như thế nào'. Ngoài ra Unit 1 ôn các cụm động từ quen thuộc như pass down, look around, find out, cut down on, run out of.",
+      "formulas": [
+        {
+          "label": "Từ để hỏi + to V",
+          "formula": "S + know / decide / wonder / ask + (O) + wh-word + to V"
+        },
+        {
+          "label": "Lưu ý quan trọng",
+          "formula": "KHÔNG dùng 'why + to V'. Dùng what/where/when/who/how + to V."
+        },
+        {
+          "label": "Cụm động từ Unit 1",
+          "formula": "pass down (truyền lại) · find out (tìm ra) · look around (ngắm quanh) · cut down on (cắt giảm) · run out of (hết sạch)"
+        }
+      ],
+      "examples": [
+        {
+          "en": "I don't know where to buy traditional pottery.",
+          "vi": "Em không biết nên mua đồ gốm truyền thống ở đâu."
+        },
+        {
+          "en": "Could you tell me how to get to the nearest bus stop?",
+          "vi": "Bạn chỉ giúp mình cách đi tới trạm xe buýt gần nhất được không?"
+        },
+        {
+          "en": "Artisans pass down their skills to the next generation.",
+          "vi": "Các nghệ nhân truyền lại kỹ năng cho thế hệ tiếp theo."
+        },
+        {
+          "en": "We ran out of milk, so I went to the shop.",
+          "vi": "Nhà em hết sữa rồi nên em đi ra tiệm mua."
+        }
+      ],
+      "commonMistake": {
+        "wrong": "She doesn't know what doing next. / I wonder why to go there.",
+        "right": "She doesn't know what to do next.",
+        "note": "Sau từ để hỏi (what/where/how/when/who) phải dùng 'to V', không dùng V-ing và không dùng 'why + to V'."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "I don't know ___ to ask for advice about this project.",
+          "options": [
+            "who",
+            "why",
+            "which of",
+            "whose"
+          ],
+          "answer": 0,
+          "explain": "'who to ask' nghĩa là 'hỏi ai'; không dùng 'why + to V'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "My grandparents ___ this traditional craft to my parents.",
+          "options": [
+            "passed down",
+            "ran out of",
+            "cut down on",
+            "looked around"
+          ],
+          "answer": 0,
+          "explain": "'pass down' nghĩa là truyền lại (nghề, truyền thống) cho thế hệ sau."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Can you show me how ___ this machine?",
+          "options": [
+            "use",
+            "using",
+            "to use",
+            "used"
+          ],
+          "answer": 2,
+          "explain": "Cấu trúc 'how + to V' -> 'how to use'."
+        },
+        {
+          "type": "fill",
+          "prompt": "We need to decide where ___ (go) this weekend.",
+          "answers": [
+            "to go"
+          ],
+          "explain": "Sau từ để hỏi 'where' dùng động từ có 'to' -> 'to go'."
+        },
+        {
+          "type": "fill",
+          "prompt": "Please ___ out when the museum opens. (find / pass)",
+          "answers": [
+            "find"
+          ],
+          "explain": "'find out' nghĩa là tìm hiểu, tìm ra thông tin."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Cô ấy không biết nên mặc gì.",
+          "tokens": [
+            "She",
+            "doesn't",
+            "know",
+            "what",
+            "to",
+            "wear."
+          ],
+          "explain": "Cấu trúc: S + doesn't know + what + to V."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Chúng tôi đã hết đường rồi.",
+          "tokens": [
+            "We",
+            "have",
+            "run",
+            "out",
+            "of",
+            "sugar."
+          ],
+          "explain": "Cụm động từ 'run out of' nghĩa là hết sạch thứ gì."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "He [asked] me [where] [buying] fresh [vegetables].",
+          "options": [
+            "asked",
+            "where",
+            "buying",
+            "vegetables"
+          ],
+          "answer": 2,
+          "explain": "Sau từ để hỏi 'where' phải dùng 'to V' -> sửa 'buying' thành 'to buy'."
+        }
+      ]
+    },
+    {
+      "id": "u-02-double-comparatives",
+      "group": "global-success-9",
+      "order": 2,
+      "badge": "Unit 2",
+      "title": "So sánh kép & Cụm động từ",
+      "subtitle": "City life · The + so sánh hơn..., the + so sánh hơn...",
+      "summary": "So sánh kép dùng để diễn tả hai sự việc thay đổi cùng nhau: 'Càng ... thì càng ...'. Ngoài ra Unit 2 có các cụm động từ: get around (đi lại), carry out (tiến hành), come down with (bị ốm), hang out with (đi chơi với).",
+      "formulas": [
+        {
+          "label": "So sánh kép",
+          "formula": "The + so sánh hơn (+ S + V), the + so sánh hơn (+ S + V)"
+        },
+        {
+          "label": "Tính từ ngắn / dài",
+          "formula": "The bigger..., the better... · The more crowded..., the more stressful..."
+        },
+        {
+          "label": "Cụm động từ Unit 2",
+          "formula": "get around (đi lại) · carry out (thực hiện) · come down with (bị bệnh) · hang out with (đi chơi)"
+        }
+      ],
+      "examples": [
+        {
+          "en": "The bigger the city is, the noisier it becomes.",
+          "vi": "Thành phố càng lớn thì nó càng trở nên ồn ào hơn."
+        },
+        {
+          "en": "The more you practise, the better your English gets.",
+          "vi": "Em càng luyện tập nhiều thì tiếng Anh của em càng tiến bộ."
+        },
+        {
+          "en": "It is easy to get around the city by metro.",
+          "vi": "Rất dễ đi lại quanh thành phố bằng tàu điện ngầm."
+        },
+        {
+          "en": "She came down with a cold yesterday.",
+          "vi": "Hôm qua cô ấy bị cảm lạnh."
+        }
+      ],
+      "commonMistake": {
+        "wrong": "More crowded the street is, more polluted it gets.",
+        "right": "The more crowded the street is, the more polluted it gets.",
+        "note": "Cả HAI vế của so sánh kép đều BẮT BUỘC có 'The' ở đầu mỗi vế."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "___ the city is, the more expensive the rent becomes.",
+          "options": [
+            "Modern",
+            "More modern",
+            "The more modern",
+            "The most modern"
+          ],
+          "answer": 2,
+          "explain": "So sánh kép bắt buộc có 'The + so sánh hơn' ở đầu mỗi vế -> 'The more modern'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "The harder you study, ___ results you will get.",
+          "options": [
+            "good",
+            "better",
+            "the better",
+            "the best"
+          ],
+          "answer": 2,
+          "explain": "Vế 2 của so sánh kép: 'the + so sánh hơn' -> 'the better'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "I often ___ my friends at the mall on weekends.",
+          "options": [
+            "hang out with",
+            "come down with",
+            "carry out",
+            "run out of"
+          ],
+          "answer": 0,
+          "explain": "'hang out with' nghĩa là đi chơi, tụ tập cùng bạn bè."
+        },
+        {
+          "type": "fill",
+          "prompt": "The ___ (fast) you drive, the more dangerous it is.",
+          "answers": [
+            "faster"
+          ],
+          "explain": "Tính từ/trạng từ ngắn 'fast' trong so sánh kép -> 'faster'."
+        },
+        {
+          "type": "fill",
+          "prompt": "The city will ___ out a new metro project next year. (carry / get)",
+          "answers": [
+            "carry"
+          ],
+          "explain": "'carry out' nghĩa là tiến hành, thực hiện (dự án, khảo sát)."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Trời càng lạnh, tôi càng ăn nhiều.",
+          "tokens": [
+            "The",
+            "colder",
+            "it",
+            "is,",
+            "the",
+            "more",
+            "I",
+            "eat."
+          ],
+          "explain": "Công thức: The + colder + it is, the + more + I eat."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Cậu ấy bị cảm cúm hôm qua.",
+          "tokens": [
+            "He",
+            "came",
+            "down",
+            "with",
+            "the",
+            "flu",
+            "yesterday."
+          ],
+          "explain": "Cụm động từ 'come down with' (quá khứ: came down with) = bị mắc bệnh."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "The [busier] the [street] is, [more] noisy it [becomes].",
+          "options": [
+            "busier",
+            "street",
+            "more",
+            "becomes"
+          ],
+          "answer": 2,
+          "explain": "Vế hai của so sánh kép phải có 'the' -> 'the noisier' (hoặc thiếu 'the' trước 'more')."
+        }
+      ]
+    },
+    {
+      "id": "u-03-conditional-1-modals",
+      "group": "global-success-9",
+      "order": 3,
+      "badge": "Unit 3",
+      "title": "Động từ khuyết thiếu trong câu điều kiện loại 1",
+      "subtitle": "Healthy living for teens · If + hiện tại đơn, S + can/may/should/must + V",
+      "summary": "Câu điều kiện loại 1 nói về điều có thể xảy ra ở hiện tại hoặc tương lai. Ngoài 'will', vế chính có thể dùng can (khả năng), may/might (có thể), should (lời khuyên), must (bắt buộc) để sắc thái tự nhiên hơn.",
+      "formulas": [
+        {
+          "label": "Công thức chuẩn",
+          "formula": "If + S + V (hiện tại đơn), S + will / can / may / should / must + V (nguyên mẫu)"
+        },
+        {
+          "label": "Chọn modal phù hợp",
+          "formula": "Lời khuyên → should · Khả năng → can · Có lẽ → may/might · Bắt buộc → must"
+        }
+      ],
+      "examples": [
+        {
+          "en": "If you want to stay healthy, you should eat more vegetables.",
+          "vi": "Nếu muốn sống khỏe, bạn nên ăn nhiều rau củ hơn."
+        },
+        {
+          "en": "If you finish your homework early, you can watch TV.",
+          "vi": "Nếu em làm xong bài tập sớm, em có thể xem TV."
+        },
+        {
+          "en": "If he doesn't sleep enough, he might feel tired tomorrow.",
+          "vi": "Nếu cậu ấy ngủ không đủ giấc, ngày mai cậu ấy có thể sẽ thấy mệt."
+        },
+        {
+          "en": "If you want to pass the exam, you must revise every day.",
+          "vi": "Nếu muốn đỗ kỳ thi, bạn phải ôn tập mỗi ngày."
+        }
+      ],
+      "commonMistake": {
+        "wrong": "If you will eat too much sugar, you may get fat.",
+        "right": "If you eat too much sugar, you may get fat.",
+        "note": "Trong mệnh đề 'If' của câu điều kiện loại 1, CHỈ dùng thì hiện tại đơn, KHÔNG dùng 'will'."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "If you have a sore throat, you ___ drink cold water.",
+          "options": [
+            "shouldn't",
+            "must",
+            "can",
+            "will"
+          ],
+          "answer": 0,
+          "explain": "Lời khuyên không nên uống nước lạnh khi đau họng -> 'shouldn't'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "If she ___ harder, she can get a higher mark.",
+          "options": [
+            "study",
+            "studies",
+            "studied",
+            "will study"
+          ],
+          "answer": 1,
+          "explain": "Mệnh đề 'If' loại 1 chia hiện tại đơn; chủ ngữ 'she' -> 'studies'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "If you want to lose weight, you ___ do regular exercise.",
+          "options": [
+            "should",
+            "might not",
+            "can't",
+            "mustn't"
+          ],
+          "answer": 0,
+          "explain": "Lời khuyên hợp lý để giảm cân -> 'should'."
+        },
+        {
+          "type": "fill",
+          "prompt": "If it ___ (rain) tomorrow, we may stay at home.",
+          "answers": [
+            "rains"
+          ],
+          "explain": "Mệnh đề 'If' loại 1 chia hiện tại đơn với chủ ngữ 'it' -> 'rains'."
+        },
+        {
+          "type": "fill",
+          "prompt": "If you finish early, you ___ (go) out with your friends. (dùng can)",
+          "answers": [
+            "can go"
+          ],
+          "explain": "Vế chính dùng động từ khuyết thiếu 'can' + V nguyên mẫu -> 'can go'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Nếu bạn mệt, bạn nên nghỉ ngơi.",
+          "tokens": [
+            "If",
+            "you",
+            "are",
+            "tired,",
+            "you",
+            "should",
+            "rest."
+          ],
+          "explain": "If + S + hiện tại đơn, S + should + V nguyên mẫu."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Nếu chúng ta đi sớm, ta có thể bắt kịp xe buýt.",
+          "tokens": [
+            "If",
+            "we",
+            "leave",
+            "early,",
+            "we",
+            "can",
+            "catch",
+            "the",
+            "bus."
+          ],
+          "explain": "Mệnh đề If hiện tại đơn (leave), vế chính dùng 'can catch'."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "If [you] [will] stay up late, you [might] feel sleepy [in] class.",
+          "options": [
+            "you",
+            "will",
+            "might",
+            "in"
+          ],
+          "answer": 1,
+          "explain": "Không dùng 'will' trong mệnh đề 'If' -> bỏ 'will'."
+        }
+      ]
+    },
+    {
+      "id": "u-04-past-cont-wish",
+      "group": "global-success-9",
+      "order": 4,
+      "badge": "Unit 4",
+      "title": "Quá khứ tiếp diễn & Câu ước (wish)",
+      "subtitle": "Remembering the past · was/were + V-ing & S + wish + quá khứ đơn",
+      "summary": "Quá khứ tiếp diễn (was/were + V-ing) diễn tả việc đang xảy ra tại một thời điểm trong quá khứ (hoặc đang xảy ra thì việc khác xen vào). Câu ước ở hiện tại (wish + quá khứ đơn) diễn tả mong ước trái với hiện tại.",
+      "formulas": [
+        {
+          "label": "Quá khứ tiếp diễn",
+          "formula": "S + was / were + V-ing (at 8 p.m. yesterday / when + QKĐ)"
+        },
+        {
+          "label": "Câu ước ở hiện tại",
+          "formula": "S + wish(es) + S + V2/ed (to be luôn dùng 'were' cho mọi ngôi)"
+        },
+        {
+          "label": "Ước phủ định",
+          "formula": "S + wish(es) + S + didn't + V / couldn't + V"
+        }
+      ],
+      "examples": [
+        {
+          "en": "At 8 p.m. yesterday, we were watching a film.",
+          "vi": "Lúc 8 giờ tối qua, chúng tôi đang xem một bộ phim."
+        },
+        {
+          "en": "While I was walking home, it started to rain.",
+          "vi": "Trong lúc em đang đi bộ về nhà thì trời bắt đầu mưa."
+        },
+        {
+          "en": "I wish I had a bigger bedroom.",
+          "vi": "Em ước em có một phòng ngủ rộng hơn."
+        },
+        {
+          "en": "She wishes she were taller.",
+          "vi": "Cô ấy ước mình cao hơn."
+        }
+      ],
+      "commonMistake": {
+        "wrong": "I wish I have more free time now.",
+        "right": "I wish I had more free time now.",
+        "note": "Dù ước cho hiện tại ('now'), động từ sau 'wish' LUÔN phải lùi về thì quá khứ đơn (have -> had, can -> could, am/is -> were)."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "At 9 o'clock last night, my brother ___ his homework.",
+          "options": [
+            "did",
+            "was doing",
+            "were doing",
+            "is doing"
+          ],
+          "answer": 1,
+          "explain": "Có giờ cụ thể trong quá khứ ('At 9 o'clock last night') + chủ ngữ số ít -> 'was doing'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "I wish I ___ speak English fluently.",
+          "options": [
+            "can",
+            "could",
+            "will",
+            "am"
+          ],
+          "answer": 1,
+          "explain": "Sau 'wish' ước ở hiện tại lùi thì: 'can' -> 'could'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "We were having dinner when the phone ___.",
+          "options": [
+            "ring",
+            "rang",
+            "was ringing",
+            "rings"
+          ],
+          "answer": 1,
+          "explain": "Hành động ngắn xen vào (điện thoại reo) chia quá khứ đơn -> 'rang'."
+        },
+        {
+          "type": "fill",
+          "prompt": "She wishes she ___ (have) a new bicycle.",
+          "answers": [
+            "had"
+          ],
+          "explain": "Sau 'wish' lùi về quá khứ đơn: 'have' -> 'had'."
+        },
+        {
+          "type": "fill",
+          "prompt": "They ___ (play) chess at 4 p.m. yesterday.",
+          "answers": [
+            "were playing"
+          ],
+          "explain": "Chủ ngữ số nhiều 'They' + thời điểm cụ thể quá khứ -> 'were playing'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Tôi ước tôi sống gần biển.",
+          "tokens": [
+            "I",
+            "wish",
+            "I",
+            "lived",
+            "near",
+            "the",
+            "sea."
+          ],
+          "explain": "Câu ước ở hiện tại: I wish + I + V-ed (lived) + ... ."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Cô ấy đang đọc sách lúc 7 giờ tối qua.",
+          "tokens": [
+            "She",
+            "was",
+            "reading",
+            "at",
+            "7",
+            "p.m.",
+            "yesterday."
+          ],
+          "explain": "Quá khứ tiếp diễn: She + was + reading + at 7 p.m. yesterday."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "Nam [wishes] he [know] how to [play] the [piano].",
+          "options": [
+            "wishes",
+            "know",
+            "play",
+            "piano"
+          ],
+          "answer": 1,
+          "explain": "Sau 'wishes' phải lùi động từ về quá khứ đơn -> sửa 'know' thành 'knew'."
+        }
+      ]
+    },
+    {
+      "id": "u-05-present-perfect",
+      "group": "global-success-9",
+      "order": 5,
+      "badge": "Unit 5",
+      "title": "Thì hiện tại hoàn thành (Trải nghiệm)",
+      "subtitle": "Our experiences · ever, never, just, before",
+      "summary": "Trong Unit 5, hiện tại hoàn thành dùng để kể về TRẢI NGHIỆM trong đời (đã từng / chưa từng làm gì) mà không nêu rõ thời gian cụ thể. Nếu có mốc quá khứ rõ (yesterday, in 2022) thì dùng quá khứ đơn.",
+      "formulas": [
+        {
+          "label": "Hỏi trải nghiệm",
+          "formula": "Have / Has + S + ever + V3/ed + ...?"
+        },
+        {
+          "label": "Chưa từng",
+          "formula": "S + have / has + never + V3/ed + ... (before)"
+        },
+        {
+          "label": "Phân biệt nhanh",
+          "formula": "Không rõ lúc nào → HTHT (have been) · Rõ mốc quá khứ → QKĐ (went last year)"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Have you ever visited Sa Pa?",
+          "vi": "Bạn đã bao giờ đến thăm Sa Pa chưa?"
+        },
+        {
+          "en": "I have never tried snorkelling before.",
+          "vi": "Em chưa từng thử lặn có ống thở trước đây."
+        },
+        {
+          "en": "She has just won first prize in the contest.",
+          "vi": "Cô ấy vừa mới giành giải nhất trong cuộc thi."
+        },
+        {
+          "en": "We have been to Da Lat three times.",
+          "vi": "Chúng tôi đã đến Đà Lạt ba lần rồi."
+        }
+      ],
+      "commonMistake": {
+        "wrong": "I have visited Ha Long Bay last summer.",
+        "right": "I visited Ha Long Bay last summer.",
+        "note": "Đã có mốc thời gian kết thúc trong quá khứ ('last summer', 'yesterday', 'in 2020') thì PHẢI dùng quá khứ đơn, không dùng hiện tại hoàn thành."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "___ you ever ridden a horse?",
+          "options": [
+            "Did",
+            "Have",
+            "Has",
+            "Are"
+          ],
+          "answer": 1,
+          "explain": "Hỏi trải nghiệm với 'ever' dùng hiện tại hoàn thành; chủ ngữ 'you' -> 'Have'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "My sister has ___ eaten sushi before.",
+          "options": [
+            "ever",
+            "never",
+            "yet",
+            "since"
+          ],
+          "answer": 1,
+          "explain": "'has never + V3' nghĩa là chưa từng làm gì trước đây."
+        },
+        {
+          "type": "mcq",
+          "prompt": "We ___ a wonderful trip to Hue last month.",
+          "options": [
+            "have had",
+            "had",
+            "has had",
+            "have"
+          ],
+          "answer": 1,
+          "explain": "Có mốc thời gian cụ thể 'last month' nên chia quá khứ đơn -> 'had'."
+        },
+        {
+          "type": "fill",
+          "prompt": "He has just ___ (finish) his first marathon.",
+          "answers": [
+            "finished"
+          ],
+          "explain": "Sau 'has just' dùng V3/ed -> 'finished'."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (never / see) snow in real life.",
+          "answers": [
+            "have never seen",
+            "'ve never seen"
+          ],
+          "explain": "Trải nghiệm chưa từng có với 'I': 'have never seen' (V3 của see là seen)."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu hỏi: Bạn đã bao giờ đi cắm trại chưa?",
+          "tokens": [
+            "Have",
+            "you",
+            "ever",
+            "gone",
+            "camping?"
+          ],
+          "explain": "Câu hỏi trải nghiệm: Have + you + ever + V3 (gone) + camping?"
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Cô ấy đã đi Đà Nẵng hai lần.",
+          "tokens": [
+            "She",
+            "has",
+            "been",
+            "to",
+            "Da",
+            "Nang",
+            "twice."
+          ],
+          "explain": "'have/has been to' diễn tả đã từng đến nơi nào đó."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "They [have] [travelled] to Phu Quoc [island] [yesterday].",
+          "options": [
+            "have",
+            "travelled",
+            "island",
+            "yesterday"
+          ],
+          "answer": 0,
+          "explain": "Có 'yesterday' (quá khứ đơn) nên bỏ 'have' -> 'They travelled...'."
+        }
+      ]
+    },
+    {
+      "id": "u-06-verb-to-v-ving",
+      "group": "global-success-9",
+      "order": 6,
+      "badge": "Unit 6",
+      "title": "Động từ + to V & Động từ + V-ing",
+      "subtitle": "Vietnamese lifestyle: Then and now · want/decide + to V · enjoy/avoid + V-ing",
+      "summary": "Khi hai động từ đứng liền nhau, động từ thứ hai chia 'to V' hoặc 'V-ing' tùy thuộc vào động từ đứng trước. Học thuộc 2 nhóm cốt lõi trong sách Global Success 9 là làm đúng gần hết bài tập.",
+      "formulas": [
+        {
+          "label": "Nhóm + to V",
+          "formula": "want, decide, promise, plan, agree, learn, hope + to V"
+        },
+        {
+          "label": "Nhóm + V-ing",
+          "formula": "enjoy, fancy, finish, avoid, mind, suggest, keep + V-ing"
+        }
+      ],
+      "examples": [
+        {
+          "en": "My family decided to move to a quieter street.",
+          "vi": "Gia đình em quyết định chuyển sang con phố yên tĩnh hơn."
+        },
+        {
+          "en": "Children in the past enjoyed playing folk games.",
+          "vi": "Trẻ em ngày xưa thích chơi các trò chơi dân gian."
+        },
+        {
+          "en": "She promised to help me with my homework.",
+          "vi": "Bạn ấy hứa sẽ giúp mình làm bài tập về nhà."
+        },
+        {
+          "en": "Do you mind opening the window?",
+          "vi": "Bạn có phiền mở cửa sổ giúp mình không?"
+        }
+      ],
+      "commonMistake": {
+        "wrong": "I enjoy to read comics. / He wants playing football.",
+        "right": "I enjoy reading comics. / He wants to play football.",
+        "note": "Nhớ mẹo: nhóm thích/tránh/xong (enjoy, fancy, avoid, mind, finish) đi với V-ing; nhóm muốn/quyết định/hứa (want, decide, promise, plan) đi với to V."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "My grandmother enjoys ___ traditional stories to us.",
+          "options": [
+            "tell",
+            "to tell",
+            "telling",
+            "told"
+          ],
+          "answer": 2,
+          "explain": "Sau 'enjoy' luôn dùng V-ing -> 'telling'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "We plan ___ a small museum next Saturday.",
+          "options": [
+            "visit",
+            "to visit",
+            "visiting",
+            "visited"
+          ],
+          "answer": 1,
+          "explain": "Sau 'plan' luôn dùng 'to V' -> 'to visit'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "You should avoid ___ too much fast food.",
+          "options": [
+            "eat",
+            "to eat",
+            "eating",
+            "ate"
+          ],
+          "answer": 2,
+          "explain": "Sau 'avoid' (tránh) luôn dùng V-ing -> 'eating'."
+        },
+        {
+          "type": "fill",
+          "prompt": "She decided ___ (learn) how to cook pho.",
+          "answers": [
+            "to learn"
+          ],
+          "explain": "Sau 'decide' dùng 'to V' -> 'to learn'."
+        },
+        {
+          "type": "fill",
+          "prompt": "Have you finished ___ (do) your exercises?",
+          "answers": [
+            "doing"
+          ],
+          "explain": "Sau 'finish' dùng V-ing -> 'doing'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Anh ấy muốn trở thành một bác sĩ.",
+          "tokens": [
+            "He",
+            "wants",
+            "to",
+            "become",
+            "a",
+            "doctor."
+          ],
+          "explain": "Cấu trúc: want + to V -> 'wants to become'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Tôi thích nghe nhạc vào buổi tối.",
+          "tokens": [
+            "I",
+            "fancy",
+            "listening",
+            "to",
+            "music",
+            "at",
+            "night."
+          ],
+          "explain": "Sau 'fancy' (thích) dùng V-ing -> 'listening'."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "Do [you] [mind] [to close] the door [for] me?",
+          "options": [
+            "you",
+            "mind",
+            "to close",
+            "for"
+          ],
+          "answer": 2,
+          "explain": "Sau 'mind' phải dùng V-ing -> sửa 'to close' thành 'closing'."
+        }
+      ]
+    },
+    {
+      "id": "u-07-reported-yes-no",
+      "group": "global-success-9",
+      "order": 7,
+      "badge": "Unit 7",
+      "title": "Tường thuật câu hỏi Yes/No",
+      "subtitle": "Natural wonders of the world · asked + (O) + if / whether + S + V (lùi thì)",
+      "summary": "Khi kể lại một câu hỏi Yes/No của người khác, ta dùng 'asked (sb) + if/whether', đưa câu về trật tự câu kể (S + V, bỏ dấu '?'), đồng thời lùi thì và đổi đại từ cho hợp ngữ cảnh.",
+      "formulas": [
+        {
+          "label": "Công thức",
+          "formula": "S + asked (+ O) / wanted to know + if / whether + S + V (lùi thì)"
+        },
+        {
+          "label": "Lùi thì cơ bản",
+          "formula": "hiện tại đơn → quá khứ đơn · is/are → was/were · will → would · can → could"
+        },
+        {
+          "label": "Đổi từ thời gian",
+          "formula": "now → then · today → that day · tomorrow → the next day"
+        }
+      ],
+      "examples": [
+        {
+          "en": "She asked me if I liked Ha Long Bay.",
+          "vi": "Cô ấy hỏi tôi liệu tôi có thích vịnh Hạ Long không."
+        },
+        {
+          "en": "He wanted to know whether the cave was open.",
+          "vi": "Cậu ấy muốn biết liệu hang động có mở cửa không."
+        },
+        {
+          "en": "Nam asked Lan if she would join the trip.",
+          "vi": "Nam hỏi Lan xem bạn ấy có tham gia chuyến đi không."
+        },
+        {
+          "en": "The tourist asked if he could take photos there.",
+          "vi": "Du khách hỏi liệu ông ấy có thể chụp ảnh ở đó không."
+        }
+      ],
+      "commonMistake": {
+        "wrong": "She asked me if did I live in Ha Noi.",
+        "right": "She asked me if I lived in Ha Noi.",
+        "note": "Sau 'if/whether' KHÔNG đảo trợ động từ (bỏ do/does/did) mà viết thẳng trật tự 'Chủ ngữ + Động từ đã lùi thì'."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "She asked me ___ I wanted to visit Son Doong Cave.",
+          "options": [
+            "if",
+            "that",
+            "what",
+            "did"
+          ],
+          "answer": 0,
+          "explain": "Tường thuật câu hỏi Yes/No dùng 'if' hoặc 'whether'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Nam asked his teacher whether the test ___ difficult.",
+          "options": [
+            "is",
+            "was",
+            "will be",
+            "are"
+          ],
+          "answer": 1,
+          "explain": "Động từ tường thuật 'asked' ở quá khứ nên lùi 'is' thành 'was'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "He wanted to know if she ___ swim well.",
+          "options": [
+            "can",
+            "could",
+            "will",
+            "does"
+          ],
+          "answer": 1,
+          "explain": "Lùi thì trong câu tường thuật: 'can' -> 'could'."
+        },
+        {
+          "type": "fill",
+          "prompt": "\"Do you like nature?\" → Lan asked me if I ___ (like) nature.",
+          "answers": [
+            "liked"
+          ],
+          "explain": "Bỏ 'Do', lùi hiện tại đơn 'like' về quá khứ đơn -> 'liked'."
+        },
+        {
+          "type": "fill",
+          "prompt": "\"Are you ready?\" → He asked me ___ I was ready. (if / that)",
+          "answers": [
+            "if",
+            "whether"
+          ],
+          "explain": "Câu hỏi Yes/No dùng 'if' hoặc 'whether' để nối."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Cô ấy hỏi tôi liệu trời có mưa không.",
+          "tokens": [
+            "She",
+            "asked",
+            "me",
+            "if",
+            "it",
+            "was",
+            "raining."
+          ],
+          "explain": "Trật tự tường thuật: She asked me + if + S (it) + V lùi thì (was raining)."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Nam hỏi tôi có thể giúp cậu ấy không.",
+          "tokens": [
+            "Nam",
+            "asked",
+            "if",
+            "I",
+            "could",
+            "help",
+            "him."
+          ],
+          "explain": "Sau 'if' viết S (I) + could + V nguyên mẫu (help)."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "The boy [asked] me [whether] [did] I [know] the way.",
+          "options": [
+            "asked",
+            "whether",
+            "did",
+            "know"
+          ],
+          "answer": 2,
+          "explain": "Trong câu tường thuật không dùng trợ động từ 'did' trước chủ ngữ -> bỏ 'did' và chia 'knew'."
+        }
+      ]
+    },
+    {
+      "id": "u-08-relative-pronouns",
+      "group": "global-success-9",
+      "order": 8,
+      "badge": "Unit 8",
+      "title": "Đại từ quan hệ (who, which, whose)",
+      "subtitle": "Tourism · Nối hai câu dùng đại từ quan hệ chỉ người, vật và sở hữu",
+      "summary": "Đại từ quan hệ giúp nối hai câu có chung đối tượng để câu gọn và tự nhiên hơn: 'who' thay cho người, 'which' thay cho vật/nơi chốn/sự việc, và 'whose + danh từ' chỉ sự sở hữu ('của người/vật mà').",
+      "formulas": [
+        {
+          "label": "who",
+          "formula": "Danh từ chỉ NGƯỜI + who + V / S + V"
+        },
+        {
+          "label": "which",
+          "formula": "Danh từ chỉ VẬT / SỰ VIỆC + which + V / S + V"
+        },
+        {
+          "label": "whose",
+          "formula": "Danh từ + whose + Danh từ (chỉ sở hữu: 'có ... là')"
+        }
+      ],
+      "examples": [
+        {
+          "en": "The tour guide who helped us was very friendly.",
+          "vi": "Hướng dẫn viên đã giúp chúng tôi rất thân thiện."
+        },
+        {
+          "en": "This is the hotel which has a swimming pool.",
+          "vi": "Đây là khách sạn có bể bơi."
+        },
+        {
+          "en": "I met a tourist whose luggage was lost.",
+          "vi": "Em gặp một du khách bị thất lạc hành lý."
+        },
+        {
+          "en": "Da Nang is a destination which attracts many visitors.",
+          "vi": "Đà Nẵng là điểm đến thu hút nhiều du khách."
+        }
+      ],
+      "commonMistake": {
+        "wrong": "The girl which sits next to me is from Hue.",
+        "right": "The girl who sits next to me is from Hue.",
+        "note": "'The girl' là người nên PHẢI dùng 'who' (không dùng 'which'). Trước danh từ chỉ sở hữu (luggage, car, name...) dùng 'whose'."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "A tourist is a person ___ travels for pleasure.",
+          "options": [
+            "who",
+            "which",
+            "whose",
+            "where"
+          ],
+          "answer": 0,
+          "explain": "'a person' chỉ người nên dùng 'who'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "That is the souvenir ___ I bought in Hoi An.",
+          "options": [
+            "who",
+            "which",
+            "whose",
+            "whom"
+          ],
+          "answer": 1,
+          "explain": "'the souvenir' (món quà lưu niệm) là vật nên dùng 'which'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "We stayed with a family ___ house was near the beach.",
+          "options": [
+            "who",
+            "which",
+            "whose",
+            "that"
+          ],
+          "answer": 2,
+          "explain": "Trước danh từ 'house' chỉ sở hữu ('nhà của gia đình đó') dùng 'whose'."
+        },
+        {
+          "type": "fill",
+          "prompt": "The man ___ (who / which) drove our bus was very careful.",
+          "answers": [
+            "who"
+          ],
+          "explain": "'The man' chỉ người nên dùng 'who'."
+        },
+        {
+          "type": "fill",
+          "prompt": "This is the map ___ (who / which) shows all the caves.",
+          "answers": [
+            "which"
+          ],
+          "explain": "'the map' là vật nên dùng 'which'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Cô gái giúp tôi rất tốt bụng.",
+          "tokens": [
+            "The",
+            "girl",
+            "who",
+            "helped",
+            "me",
+            "was",
+            "kind."
+          ],
+          "explain": "Mệnh đề quan hệ 'who helped me' đứng ngay sau danh từ 'The girl'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Tôi thích chiếc túi mà bạn đã mua.",
+          "tokens": [
+            "I",
+            "like",
+            "the",
+            "bag",
+            "which",
+            "you",
+            "bought."
+          ],
+          "explain": "'which you bought' bổ nghĩa cho danh từ chỉ vật 'the bag'."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "The [tourists] [which] arrived [yesterday] are from [Japan].",
+          "options": [
+            "tourists",
+            "which",
+            "yesterday",
+            "Japan"
+          ],
+          "answer": 1,
+          "explain": "'tourists' (du khách) chỉ người nên sửa 'which' thành 'who'."
+        }
+      ]
+    },
+    {
+      "id": "u-09-defining-relative",
+      "group": "global-success-9",
+      "order": 9,
+      "badge": "Unit 9",
+      "title": "Mệnh đề quan hệ xác định",
+      "subtitle": "World Englishes · Bổ sung thông tin thiết yếu (không có dấu phẩy)",
+      "summary": "Mệnh đề quan hệ xác định cung cấp thông tin CẦN THIẾT để biết đang nói về ai hay vật nào. Nếu bỏ nó đi, câu sẽ thiếu nghĩa rõ ràng. Không dùng dấu phẩy và có thể dùng 'that' thay cho 'who/which'.",
+      "formulas": [
+        {
+          "label": "Đặc điểm",
+          "formula": "Không có dấu phẩy · Có thể dùng 'that' thay cho who / which"
+        },
+        {
+          "label": "Lược bỏ đại từ",
+          "formula": "Khi who/which/that làm TÂN NGỮ (theo sau là S + V), có thể bỏ đi: the book (which) I read"
+        },
+        {
+          "label": "Không được bỏ",
+          "formula": "Khi who/which/that làm CHỦ NGỮ (theo sau là động từ V), KHÔNG được bỏ."
+        }
+      ],
+      "examples": [
+        {
+          "en": "English is a language that millions of people speak.",
+          "vi": "Tiếng Anh là ngôn ngữ mà hàng triệu người nói."
+        },
+        {
+          "en": "The dictionary which you lent me is very useful.",
+          "vi": "Cuốn từ điển bạn cho mình mượn rất hữu ích."
+        },
+        {
+          "en": "Students who practise every day improve quickly.",
+          "vi": "Học sinh nào luyện tập mỗi ngày sẽ tiến bộ nhanh."
+        },
+        {
+          "en": "The accent he speaks is easy to understand.",
+          "vi": "Giọng anh ấy nói rất dễ nghe."
+        }
+      ],
+      "commonMistake": {
+        "wrong": "The book which I bought it yesterday is great.",
+        "right": "The book which I bought yesterday is great.",
+        "note": "'which' đã thay cho 'the book' rồi nên KHÔNG lặp lại tân ngữ 'it' phía sau 'bought' nữa."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "The words ___ we learned today are easy to remember.",
+          "options": [
+            "who",
+            "whose",
+            "that",
+            "where"
+          ],
+          "answer": 2,
+          "explain": "Mệnh đề quan hệ xác định chỉ vật ('The words') có thể dùng 'that' hoặc 'which'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "People ___ speak two languages often find good jobs.",
+          "options": [
+            "who",
+            "which",
+            "whose",
+            "what"
+          ],
+          "answer": 0,
+          "explain": "'People' chỉ người làm chủ ngữ cho 'speak' -> dùng 'who' (hoặc 'that')."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence is CORRECT?",
+          "options": [
+            "The app which I use it is free.",
+            "The app which I use is free.",
+            "The app who I use is free.",
+            "The app whose I use is free."
+          ],
+          "answer": 1,
+          "explain": "Không lặp tân ngữ 'it' sau 'use'; 'app' là vật nên dùng 'which'."
+        },
+        {
+          "type": "fill",
+          "prompt": "The teacher ___ (who / which) teaches us English is from Australia.",
+          "answers": [
+            "who",
+            "that"
+          ],
+          "explain": "'The teacher' chỉ người -> 'who' (hoặc 'that')."
+        },
+        {
+          "type": "fill",
+          "prompt": "That is the website ___ (who / that) helps me check pronunciation.",
+          "answers": [
+            "that",
+            "which"
+          ],
+          "explain": "'the website' là vật -> 'that' hoặc 'which'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Cuốn từ điển tôi mua rất hữu ích.",
+          "tokens": [
+            "The",
+            "dictionary",
+            "that",
+            "I",
+            "bought",
+            "is",
+            "useful."
+          ],
+          "explain": "Mệnh đề quan hệ xác định 'that I bought' đứng ngay sau 'The dictionary'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Cô ấy là bạn học giỏi nhất lớp.",
+          "tokens": [
+            "She",
+            "is",
+            "the",
+            "student",
+            "who",
+            "studies",
+            "best."
+          ],
+          "explain": "'who studies best' xác định rõ 'the student' là ai."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "The [new] word [which] I looked [it] up was [easy].",
+          "options": [
+            "new",
+            "which",
+            "it",
+            "easy"
+          ],
+          "answer": 2,
+          "explain": "'which' đã thay cho 'The new word' nên phải bỏ đại từ thừa 'it'."
+        }
+      ]
+    },
+    {
+      "id": "u-10-non-defining-relative",
+      "group": "global-success-9",
+      "order": 10,
+      "badge": "Unit 10",
+      "title": "Mệnh đề quan hệ không xác định",
+      "subtitle": "Planet Earth · Thông tin bổ sung nằm giữa dấu phẩy (không dùng 'that')",
+      "summary": "Khi danh từ đứng trước đã xác định rõ (tên riêng như Earth, Viet Nam, Mr. Nam hoặc có my/this/that), mệnh đề quan hệ chỉ bổ sung thêm thông tin phụ và PHẢI tách bằng dấu phẩy. Quy tắc vàng: KHÔNG BAO GIỜ dùng 'that' sau dấu phẩy.",
+      "formulas": [
+        {
+          "label": "Công thức",
+          "formula": "Danh từ xác định, who / which / whose ..., V chính"
+        },
+        {
+          "label": "Quy tắc vàng",
+          "formula": "Luôn có dấu phẩy · KHÔNG dùng 'that' · KHÔNG được bỏ who/which"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Earth, which is the third planet from the Sun, supports life.",
+          "vi": "Trái Đất, hành tinh thứ ba tính từ Mặt Trời, duy trì sự sống."
+        },
+        {
+          "en": "My uncle, who works as a forest ranger, loves wildlife.",
+          "vi": "Chú của em, người làm kiểm lâm, rất yêu động vật hoang dã."
+        },
+        {
+          "en": "Cuc Phuong National Park, which is in Ninh Binh, is very famous.",
+          "vi": "Vườn quốc gia Cúc Phương, nằm ở Ninh Bình, rất nổi tiếng."
+        },
+        {
+          "en": "The Amazon rainforest, whose trees produce oxygen, is shrinking.",
+          "vi": "Rừng mưa Amazon, nơi cây cối tạo ra khí oxy, đang bị thu hẹp."
+        }
+      ],
+      "commonMistake": {
+        "wrong": "Ha Long Bay, that is in Quang Ninh, is a natural wonder.",
+        "right": "Ha Long Bay, which is in Quang Ninh, is a natural wonder.",
+        "note": "Sau dấu phẩy (mệnh đề quan hệ không xác định) TUYỆT ĐỐI không dùng 'that'; phải dùng 'which' (vật) hoặc 'who' (người)."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "Mount Fansipan, ___ is the highest peak in Viet Nam, is in Lao Cai.",
+          "options": [
+            "that",
+            "which",
+            "who",
+            "what"
+          ],
+          "answer": 1,
+          "explain": "Sau dấu phẩy chỉ vật/địa danh ('Mount Fansipan') phải dùng 'which', không dùng 'that'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Ms. Hoa, ___ teaches us Biology, cares a lot about the ocean.",
+          "options": [
+            "that",
+            "which",
+            "who",
+            "whose"
+          ],
+          "answer": 2,
+          "explain": "Sau dấu phẩy chỉ người ('Ms. Hoa') phải dùng 'who'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Polar bears, ___ habitat is melting, are endangered.",
+          "options": [
+            "who",
+            "which",
+            "that",
+            "whose"
+          ],
+          "answer": 3,
+          "explain": "Trước danh từ 'habitat' (môi trường sống của gấu Bắc Cực) dùng 'whose'."
+        },
+        {
+          "type": "fill",
+          "prompt": "Viet Nam, ___ (which / that) has a long coastline, is rich in marine life.",
+          "answers": [
+            "which"
+          ],
+          "explain": "Mệnh đề quan hệ không xác định có dấu phẩy nên chỉ dùng 'which', không dùng 'that'."
+        },
+        {
+          "type": "fill",
+          "prompt": "My sister, ___ (who / that) recycles plastic bottles, inspired me.",
+          "answers": [
+            "who"
+          ],
+          "explain": "Sau dấu phẩy chỉ người ('My sister') dùng 'who'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Trái Đất, hành tinh rất đẹp, là nhà của chúng ta.",
+          "tokens": [
+            "Earth,",
+            "which",
+            "is",
+            "beautiful,",
+            "is",
+            "our",
+            "home."
+          ],
+          "explain": "Mệnh đề không xác định ', which is beautiful,' nằm giữa hai dấu phẩy."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Nam, người yêu động vật, muốn làm bác sĩ thú y.",
+          "tokens": [
+            "Nam,",
+            "who",
+            "loves",
+            "animals,",
+            "wants",
+            "to",
+            "be",
+            "a",
+            "vet."
+          ],
+          "explain": "Danh từ riêng 'Nam' đi với mệnh đề không xác định ', who loves animals,'."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "The [Pacific] Ocean, [that] is the [largest] ocean, is very [deep].",
+          "options": [
+            "Pacific",
+            "that",
+            "largest",
+            "deep"
+          ],
+          "answer": 1,
+          "explain": "Không được dùng 'that' trong mệnh đề quan hệ không xác định (sau dấu phẩy) -> sửa thành 'which'."
+        }
+      ]
+    },
+    {
+      "id": "u-11-suggest-advise-recommend",
+      "group": "global-success-9",
+      "order": 11,
+      "badge": "Unit 11",
+      "title": "suggest / advise / recommend + V-ing hoặc should",
+      "subtitle": "Electronic devices · Gợi ý và khuyên dùng thiết bị / cách làm",
+      "summary": "Ba động từ suggest (gợi ý), advise (khuyên), recommend (đề xuất) có 2 cấu trúc cực kỳ hay ra thi vào 10: theo sau trực tiếp bởi V-ing, hoặc theo sau bởi mệnh đề 'that + S + (should) + V nguyên mẫu'.",
+      "formulas": [
+        {
+          "label": "Cách 1 (+ V-ing)",
+          "formula": "S + suggest / advise / recommend + V-ing"
+        },
+        {
+          "label": "Cách 2 (+ mệnh đề)",
+          "formula": "S + suggest / advise / recommend + (that) + S + (should) + V (nguyên mẫu)"
+        },
+        {
+          "label": "Lưu ý đặc biệt",
+          "formula": "Trong cách 2, dù chủ ngữ là he/she, động từ vẫn nguyên mẫu (hoặc có should): suggested that he (should) buy..."
+        }
+      ],
+      "examples": [
+        {
+          "en": "I suggest buying a lightweight laptop for school.",
+          "vi": "Mình gợi ý mua một chiếc laptop nhẹ để đi học."
+        },
+        {
+          "en": "The teacher advised that we should limit screen time.",
+          "vi": "Cô giáo khuyên chúng em nên hạn chế thời gian dùng màn hình."
+        },
+        {
+          "en": "He recommended using headphones in the library.",
+          "vi": "Cậu ấy đề xuất dùng tai nghe khi ở trong thư viện."
+        },
+        {
+          "en": "My dad suggested that she should back up her files.",
+          "vi": "Bố em gợi ý rằng chị ấy nên sao lưu các tập tin."
+        }
+      ],
+      "commonMistake": {
+        "wrong": "I suggest to buy this tablet. / She recommended me to use this app.",
+        "right": "I suggest buying this tablet. / She recommended that I should use this app.",
+        "note": "KHÔNG dùng 'suggest + to V' hay 'suggest + O + to V'. Dùng 'suggest + V-ing' hoặc 'suggest (that) + S + (should) + V'."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "My friend suggested ___ a new smartwatch.",
+          "options": [
+            "buy",
+            "to buy",
+            "buying",
+            "bought"
+          ],
+          "answer": 2,
+          "explain": "Sau 'suggest' dùng trực tiếp V-ing -> 'buying'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "The doctor advised that he ___ his phone before bed.",
+          "options": [
+            "not use",
+            "doesn't use",
+            "didn't use",
+            "not using"
+          ],
+          "answer": 0,
+          "explain": "Sau 'advise that + S' dùng '(should) + V nguyên mẫu', phủ định là '(should) not + V' -> 'not use'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "She recommended ___ an e-reader for long trips.",
+          "options": [
+            "bring",
+            "to bring",
+            "bringing",
+            "brought"
+          ],
+          "answer": 2,
+          "explain": "Sau 'recommend' dùng V-ing -> 'bringing'."
+        },
+        {
+          "type": "fill",
+          "prompt": "I suggest ___ (turn) off the laptop when you don't use it.",
+          "answers": [
+            "turning"
+          ],
+          "explain": "'suggest + V-ing' -> 'turning'."
+        },
+        {
+          "type": "fill",
+          "prompt": "He advised that she should ___ (choose) a durable tablet.",
+          "answers": [
+            "choose"
+          ],
+          "explain": "Sau 'should' là động từ nguyên mẫu -> 'choose'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Cô ấy gợi ý dùng máy tính bảng.",
+          "tokens": [
+            "She",
+            "suggested",
+            "using",
+            "a",
+            "tablet."
+          ],
+          "explain": "Cấu trúc: S + suggested + V-ing (using) + a tablet."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Thầy khuyên chúng em nên đọc kỹ hướng dẫn.",
+          "tokens": [
+            "He",
+            "advised",
+            "that",
+            "we",
+            "should",
+            "read",
+            "carefully."
+          ],
+          "explain": "Cấu trúc: advise + that + S + should + V nguyên mẫu."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "My brother [suggested] [to] buy a [wireless] [printer].",
+          "options": [
+            "suggested",
+            "to",
+            "wireless",
+            "printer"
+          ],
+          "answer": 1,
+          "explain": "Sau 'suggest' không dùng 'to V' -> sửa 'to buy' thành 'buying'."
+        }
+      ]
+    },
+    {
+      "id": "u-12-adverbial-clauses",
+      "group": "global-success-9",
+      "order": 12,
+      "badge": "Unit 12",
+      "title": "Mệnh đề trạng từ chỉ nhượng bộ, kết quả & lý do",
+      "subtitle": "Career choices · although/though, so...that / such...that, because/since",
+      "summary": "Unit 12 tổng hợp 3 loại mệnh đề trạng từ rất thường gặp trong đề thi vào 10: Nhượng bộ (although/though = mặc dù), Lý do (because/since = vì), và Kết quả (so + adj + that / such + (a/an) adj + N + that = quá ... đến nỗi mà).",
+      "formulas": [
+        {
+          "label": "Nhượng bộ (Mặc dù)",
+          "formula": "Although / Though + S + V, S + V (KHÔNG dùng thêm 'but')"
+        },
+        {
+          "label": "Lý do (Bởi vì)",
+          "formula": "Because / Since + S + V, S + V (KHÔNG dùng thêm 'so')"
+        },
+        {
+          "label": "Kết quả (Quá... đến nỗi)",
+          "formula": "so + adj/adv + that + S + V · such + (a/an) + adj + N + that + S + V"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Although the job is demanding, she loves it.",
+          "vi": "Mặc dù công việc vất vả nhưng cô ấy vẫn yêu thích nó."
+        },
+        {
+          "en": "He chose to be a chef because he loves cooking.",
+          "vi": "Anh ấy chọn làm đầu bếp vì anh ấy yêu thích nấu ăn."
+        },
+        {
+          "en": "The exam was so hard that few students got ten.",
+          "vi": "Bài thi khó đến nỗi rất ít học sinh được điểm 10."
+        },
+        {
+          "en": "It was such a good opportunity that I accepted it immediately.",
+          "vi": "Đó là một cơ hội tốt đến nỗi tôi nhận lời ngay lập tức."
+        }
+      ],
+      "commonMistake": {
+        "wrong": "Although he was tired, but he finished his work. / Because it rained, so we stayed home.",
+        "right": "Although he was tired, he finished his work. / Because it rained, we stayed home.",
+        "note": "Trong tiếng Anh, đã có 'Although/Though' thì BỎ 'but'; đã có 'Because/Since' thì BỎ 'so'."
+      },
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "___ she had little experience, she got the job.",
+          "options": [
+            "Because",
+            "Although",
+            "So",
+            "But"
+          ],
+          "answer": 1,
+          "explain": "Hai vế trái ngược nhau (ít kinh nghiệm ↔ vẫn nhận được việc) nên dùng 'Although'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "The mechanic worked ___ carefully that the car ran smoothly again.",
+          "options": [
+            "such",
+            "so",
+            "too",
+            "very"
+          ],
+          "answer": 1,
+          "explain": "Trước trạng từ 'carefully' dùng cấu trúc 'so + adv + that'."
+        },
+        {
+          "type": "mcq",
+          "prompt": "She is ___ a creative designer that everyone admires her work.",
+          "options": [
+            "so",
+            "such",
+            "very",
+            "because"
+          ],
+          "answer": 1,
+          "explain": "Trước cụm danh từ 'a creative designer' dùng 'such + a/an + adj + N + that'."
+        },
+        {
+          "type": "fill",
+          "prompt": "Nam wants to be an architect ___ (because / although) he is good at drawing.",
+          "answers": [
+            "because",
+            "since"
+          ],
+          "explain": "Vế sau nêu lý do (giỏi vẽ) nên dùng 'because' (hoặc 'since')."
+        },
+        {
+          "type": "fill",
+          "prompt": "The course was ___ (so / such) useful that many students joined it.",
+          "answers": [
+            "so"
+          ],
+          "explain": "Trước tính từ 'useful' (không có danh từ theo sau) dùng 'so ... that'."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Mặc dù trời mưa, anh ấy vẫn đi làm.",
+          "tokens": [
+            "Although",
+            "it",
+            "rained,",
+            "he",
+            "went",
+            "to",
+            "work."
+          ],
+          "explain": "Although + S + V, S + V (không thêm 'but')."
+        },
+        {
+          "type": "reorder",
+          "prompt": "Sắp xếp thành câu đúng: Cô ấy chọn nghề này vì cô thích trẻ con.",
+          "tokens": [
+            "She",
+            "chose",
+            "this",
+            "job",
+            "because",
+            "she",
+            "loves",
+            "children."
+          ],
+          "explain": "Mệnh đề lý do đứng sau với liên từ 'because'."
+        },
+        {
+          "type": "error",
+          "prompt": "Tìm lỗi sai trong câu sau:",
+          "sentence": "[Although] the salary is [low], [but] he [enjoys] his career.",
+          "options": [
+            "Although",
+            "low",
+            "but",
+            "enjoys"
+          ],
+          "answer": 2,
+          "explain": "Đã có 'Although' ở đầu câu thì KHÔNG dùng 'but' ở vế sau -> bỏ 'but'."
+        }
+      ]
+    }
+  ]
+}

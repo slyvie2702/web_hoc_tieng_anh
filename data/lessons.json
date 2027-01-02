@@ -898,5 +898,185 @@
       }
     ],
     "cover": "assets/images/unit-10-cover.webp"
+  },
+  {
+    "id": "unit-11",
+    "title": "Unit 11: Electronic devices",
+    "subtitle": "Thiết bị điện tử · 8 từ",
+    "words": [
+      {
+        "id": "unit-11-smartphone",
+        "word": "smartphone",
+        "phonetic": "/ˈsmɑːtfəʊn/",
+        "meaning": "điện thoại thông minh",
+        "exampleEn": "I use my smartphone to look up new English words.",
+        "exampleVi": "Em dùng điện thoại thông minh để tra từ mới tiếng Anh.",
+        "image": "assets/images/unit-11-smartphone.webp",
+        "imageAlt": "Một chiếc điện thoại thông minh trên tay"
+      },
+      {
+        "id": "unit-11-tablet",
+        "word": "tablet",
+        "phonetic": "/ˈtæblət/",
+        "meaning": "máy tính bảng",
+        "exampleEn": "She reads e-books on her tablet every evening.",
+        "exampleVi": "Cô ấy đọc sách điện tử trên máy tính bảng mỗi tối.",
+        "image": "assets/images/unit-11-tablet.webp",
+        "imageAlt": "Một chiếc máy tính bảng màn hình lớn"
+      },
+      {
+        "id": "unit-11-laptop",
+        "word": "laptop",
+        "phonetic": "/ˈlæptɒp/",
+        "meaning": "máy tính xách tay",
+        "exampleEn": "My brother needs a laptop for his online classes.",
+        "exampleVi": "Anh trai em cần một chiếc máy tính xách tay cho lớp học trực tuyến.",
+        "image": "assets/images/unit-11-laptop.webp",
+        "imageAlt": "Một chiếc máy tính xách tay đang mở"
+      },
+      {
+        "id": "unit-11-smartwatch",
+        "word": "smartwatch",
+        "phonetic": "/ˈsmɑːtwɒtʃ/",
+        "meaning": "đồng hồ thông minh",
+        "exampleEn": "This smartwatch can count your steps every day.",
+        "exampleVi": "Chiếc đồng hồ thông minh này có thể đếm số bước chân của bạn mỗi ngày.",
+        "image": "assets/images/unit-11-smartwatch.webp",
+        "imageAlt": "Một chiếc đồng hồ thông minh"
+      },
+      {
+        "id": "unit-11-headphones",
+        "word": "headphones",
+        "phonetic": "/ˈhedfəʊnz/",
+        "meaning": "tai nghe chụp tai",
+        "exampleEn": "Please wear headphones when you listen to music.",
+        "exampleVi": "Hãy đeo tai nghe khi em nghe nhạc nhé.",
+        "image": "assets/images/unit-11-headphones.webp",
+        "imageAlt": "Một chiếc tai nghe chụp tai"
+      },
+      {
+        "id": "unit-11-printer",
+        "word": "printer",
+        "phonetic": "/ˈprɪntə(r)/",
+        "meaning": "máy in",
+        "exampleEn": "A 3D printer can make plastic models quickly.",
+        "exampleVi": "Một chiếc máy in 3D có thể tạo ra các mô hình nhựa rất nhanh.",
+        "image": "assets/images/unit-11-printer.webp",
+        "imageAlt": "Một chiếc máy in 3D đang hoạt động"
+      },
+      {
+        "id": "unit-11-camera",
+        "word": "camera",
+        "phonetic": "/ˈkæmrə/",
+        "meaning": "máy ảnh",
+        "exampleEn": "He took many clear photos with his new camera.",
+        "exampleVi": "Cậu ấy đã chụp nhiều bức ảnh rõ nét bằng chiếc máy ảnh mới.",
+        "image": "assets/images/unit-11-camera.webp",
+        "imageAlt": "Một chiếc máy ảnh kỹ thuật số"
+      },
+      {
+        "id": "unit-11-touchscreen",
+        "word": "touchscreen",
+        "phonetic": "/ˈtʌtʃskriːn/",
+        "meaning": "màn hình cảm ứng",
+        "exampleEn": "You can tap the touchscreen to open the app.",
+        "exampleVi": "Em có thể chạm vào màn hình cảm ứng để mở ứng dụng.",
+        "image": "assets/images/unit-11-touchscreen.webp",
+        "imageAlt": "Màn hình cảm ứng đang được sử dụng"
+      }
+    ],
+    "unit": 11,
+    "titleVi": "Thiết bị điện tử",
+    "cover": "assets/images/unit-11-cover.webp"
+  },
+  {
+    "id": "unit-12",
+    "title": "Unit 12: Career choices",
+    "subtitle": "Lựa chọn nghề nghiệp · 8 từ",
+    "words": [
+      {
+        "id": "unit-12-career",
+        "word": "career",
+        "phonetic": "/kəˈrɪə(r)/",
+        "meaning": "nghề nghiệp, sự nghiệp",
+        "exampleEn": "Choosing the right career is an important decision.",
+        "exampleVi": "Chọn đúng nghề nghiệp là một quyết định quan trọng.",
+        "image": "assets/images/unit-12-career.webp",
+        "imageAlt": "Sinh viên trong lễ tốt nghiệp chuẩn bị bước vào sự nghiệp"
+      },
+      {
+        "id": "unit-12-architect",
+        "word": "architect",
+        "phonetic": "/ˈɑːkɪtekt/",
+        "meaning": "kiến trúc sư",
+        "exampleEn": "An architect designs houses and public buildings.",
+        "exampleVi": "Một kiến trúc sư thiết kế nhà ở và các công trình công cộng.",
+        "image": "assets/images/unit-12-architect.webp",
+        "imageAlt": "Kiến trúc sư đang xem bản vẽ"
+      },
+      {
+        "id": "unit-12-mechanic",
+        "word": "mechanic",
+        "phonetic": "/məˈkænɪk/",
+        "meaning": "thợ sửa máy, thợ cơ khí",
+        "exampleEn": "The mechanic fixed my father's motorbike in an hour.",
+        "exampleVi": "Người thợ sửa máy đã sửa xong xe máy của bố em trong một giờ.",
+        "image": "assets/images/unit-12-mechanic.webp",
+        "imageAlt": "Thợ cơ khí đang sửa chữa ô tô"
+      },
+      {
+        "id": "unit-12-surgeon",
+        "word": "surgeon",
+        "phonetic": "/ˈsɜːdʒən/",
+        "meaning": "bác sĩ phẫu thuật",
+        "exampleEn": "A surgeon needs steady hands and great patience.",
+        "exampleVi": "Bác sĩ phẫu thuật cần đôi tay vững và sự kiên nhẫn cao.",
+        "image": "assets/images/unit-12-surgeon.webp",
+        "imageAlt": "Bác sĩ phẫu thuật trong bệnh viện"
+      },
+      {
+        "id": "unit-12-chef",
+        "word": "chef",
+        "phonetic": "/ʃef/",
+        "meaning": "đầu bếp",
+        "exampleEn": "My cousin wants to become a famous chef.",
+        "exampleVi": "Anh họ em muốn trở thành một đầu bếp nổi tiếng.",
+        "image": "assets/images/unit-12-chef.webp",
+        "imageAlt": "Đầu bếp đang làm việc trong bếp"
+      },
+      {
+        "id": "unit-12-programmer",
+        "word": "programmer",
+        "phonetic": "/ˈprəʊɡræmə(r)/",
+        "meaning": "lập trình viên",
+        "exampleEn": "A software programmer writes code for apps and websites.",
+        "exampleVi": "Lập trình viên phần mềm viết mã cho ứng dụng và trang web.",
+        "image": "assets/images/unit-12-programmer.webp",
+        "imageAlt": "Lập trình viên làm việc trên máy tính"
+      },
+      {
+        "id": "unit-12-tailor",
+        "word": "tailor",
+        "phonetic": "/ˈteɪlə(r)/",
+        "meaning": "thợ may",
+        "exampleEn": "The tailor made a new ao dai for my sister.",
+        "exampleVi": "Cô thợ may đã may một chiếc áo dài mới cho chị gái em.",
+        "image": "assets/images/unit-12-tailor.webp",
+        "imageAlt": "Thợ may đang may quần áo trong tiệm"
+      },
+      {
+        "id": "unit-12-designer",
+        "word": "designer",
+        "phonetic": "/dɪˈzaɪnə(r)/",
+        "meaning": "nhà thiết kế",
+        "exampleEn": "She works as a fashion designer in Ho Chi Minh City.",
+        "exampleVi": "Cô ấy làm nhà thiết kế thời trang ở Thành phố Hồ Chí Minh.",
+        "image": "assets/images/unit-12-designer.webp",
+        "imageAlt": "Nhà thiết kế thời trang đang chỉnh trang phục"
+      }
+    ],
+    "unit": 12,
+    "titleVi": "Lựa chọn nghề nghiệp",
+    "cover": "assets/images/unit-12-cover.webp"
   }
 ]
