@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'ta9-v6';
+const CACHE_VERSION = 'ta9-v7';
 const CORE_ASSETS = [
   "./",
   "./index.html",

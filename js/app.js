@@ -583,7 +583,6 @@
   }
 
   function speakText(text, activeBtn, secondaryBtn, feedbackTarget) {
-    window.AppSpeech.stopListening();
 
     const result = window.AppSpeech.speakWord(text, {
       slow: state.progress.settings.slowMode,
